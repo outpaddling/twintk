@@ -14,6 +14,8 @@
 # Default to ../local if PREFIX is not set
 : ${PREFIX:=../local}
 
+mkdir -p $PREFIX/lib
+
 PREFIX=$(realpath $PREFIX)
 export PREFIX
 
