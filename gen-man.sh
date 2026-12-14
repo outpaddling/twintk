@@ -1,21 +1,59 @@
-.TH Twin
+#!/bin/sh -e
+
+##########################################################################
+#   Description:
+#       
+##########################################################################
+
+usage()
+{
+    printf "Usage: $0 [--check]\n"
+    exit 64     # sysexits(3) EX_USAGE
+}
+
+
+##########################################################################
+#   Main
+##########################################################################
+
+check=no
+if [ $# == 1 ] && [ $1 == --check ]; then
+    check=yes
+elif [ $# != 0 ]; then
+    usage
+fi
+
+cat << EOM > scripts.md
+# twintk function list
+
+Each function below is documented by a man page.  To view the documentation,
+install twintk using your chosen package manager and run \`man script\`
+(e.g. \`man init_term\`).
+
+| Script | Purpose |
+|--------|---------|
+EOM
+
+# Man page
+cat << EOM > Man/twintk.3
+.TH twintk
 .SH NAME
 .PP
-Twin - Terminal independent text windows library
+twintk - Terminal independent text windows toolkit
 .SH SYNOPSIS
-#include <windows.h> or #include <direct.h>
+#include <twintk.h>
 
-cc prog.c -ltwin
+cc prog.c -ltwintk
 
 .SH DESCRIPTION
 
-Twin is a terminal independent text library for ascii terminals.
-It is intended as a substitute for curses(tm), but with greater
+Twintk is a terminal-independent text windowing library for ascii terminals.
+It is intended as a substitute for curses(3X), but with greater
 functionality and easy of use.
 
-Twin is an intellegent system which takes full advantage of terminal
+Twintk is an intellegent system which takes full advantage of terminal
 capabilities in the terminfo database in order to maximize both
-CPU and I/O efficiency.  Twin will carry out all of its functions
+CPU and I/O efficiency.  Twintk will carry out all of its functions
 on any ascii terminal, but will choose the most efficient method
 possible given the capabilities available.  For example, a home
 magic sequence will be used to home the cursor if possible, but
@@ -26,24 +64,25 @@ Curses output is done using writing to an image of the screen, and
 then calling refresh(), which attempts to update the physical
 screen in the most efficient way possible.  This method leads to
 minimal I/O bottlenecks, but with a rather high cost in CPU time.
-Twin functions immediately update the physical screen, so there
-is no need for CPU-expensive refresh() calls as in curses.  Twin does
+
+Twintk functions can immediately update the physical screen, so there
+is no need for CPU-expensive refresh() calls as in curses.  Twintk does
 provide a set of functions which update only the image, and a redraw()
 function, in case curses style programming is desired.  This will not
-generally improve output efficiency, however, and may in fact degrade.
+generally improve output efficiency, however, and may in fact degrade it.
 
-The Twin system uses a layered approach to managing a terminal
+The Twintk system uses a layered approach to managing a terminal
 screen.  Applications generally use the window management functions, which
 in turn call image and terminal functions.
 
 .nf
 
     Program --> Window -------> Terminal -----> Screen
-                Functions       Functions
-                   |               |
-                   v               v
-                Window          Screen
-                Image           Image
+		Functions       Functions
+		   |               |
+		   v               v
+		Window          Screen
+		Image           Image
     
 .fi
 
@@ -52,18 +91,18 @@ slightly more efficient code at the expense of window functionality.
 
 .nf
     Program --> Terminal -----> Screen
-                Functions
-                   |
-                   v
-                Screen
-                Image
+		Functions
+		   |
+		   v
+		Screen
+		Image
     
 .fi
 
-Twin does not use any implicit functions.  The terminal or window
+Twintk does not use any implicit objects.  The terminal or window
 to be effected is specified explicitly in each function call.
 There are no global variables to worry about behind the scenes.
-There is no special trick to accessing multiple terminals with Twin.
+There is no special trick to accessing multiple terminals with Twintk.
 Simply initialize each terminal with
 .cu
 init_term()
@@ -78,7 +117,7 @@ move around the image.
 
 The
 .B termios
-library is used by twin to control the serial port (tty) device driver.
+library is used by twintk to control the serial port (tty) device driver.
 ( See also termio, sgtty )
 
 .SH "FUNCTION SUMMARY"
@@ -217,4 +256,32 @@ screen_input()      Beginning of all data
 wgetenum()          Input an enumerated string
 wgetint()           Input an integer
 wgetstring()        Input a string
+EOM
 
+# auto-man2man is available in wip/auto-dev (FreeBSD ports and pkgsrc)
+auto-man2man Man/*.3 >> Man/twintk.3
+
+cat << EOM >> Man/twintk.3
+.ad
+.fi
+EOM
+
+# Debug
+man Man/twintk.3
+
+# For github
+for file in Man/*; do
+    if [ $file != Man/twintk.3 ] && ! echo $file | grep -q "_[gs]et_"; then
+	name_line=$(auto-man2man $file)
+	if [ -n "$name_line" ]; then
+	    printf "| ${name_line% - *} | ${name_line#* - } |\n" >> scripts.md
+	fi
+    fi
+done
+
+# Debug
+if [ $check = yes ]; then
+    more scripts.md
+    grip --export scripts.md
+    firefox ./scripts.html
+fi
