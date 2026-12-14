@@ -37,11 +37,11 @@ del_image (image_t *image, int subwin)
 
     if ( !subwin )
     {
-	for (l=0; l<ILINES(image); ++l)
-	{
-	    free(image->buff[l]);
-	    free(image->attr[l]);
-	}
+        for (l=0; l<ILINES(image); ++l)
+        {
+            free(image->buff[l]);
+            free(image->attr[l]);
+        }
     }
     free(image->buff);
     free(image->attr);
