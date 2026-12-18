@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -26,18 +27,15 @@
 */
 
 
- 
+
 #include "twintk_term.h"
 
-int 
-tset_startup_tty (term_t *terminal)
-
+int tset_startup_tty(term_t * terminal)
 {
-    int     stat;
-    
+    int stat;
+
     terminal->tty_mode = terminal->startup_tty_mode;
     TFLUSH_OUT(terminal);
-    stat = tcsetattr(fileno(terminal->fpin),TCSANOW,&terminal->tty_mode);
+    stat = tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);
     return stat;
 }
-

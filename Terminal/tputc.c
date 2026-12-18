@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -29,54 +30,58 @@
 #include <string.h>
 #include "twintk_term.h"
 
-void 
-tputc (term_t *terminal, int ch)
-
+void tputc(term_t * terminal, int ch)
 {
-    static int     wrapped = 0;
+    static int wrapped = 0;
 
 #if 0
     acs_missing = (ch & ACS_MISSING) && (TCUR_MODES(terminal) & ACS_MODE);
-    if ( acs_missing )
+    if (acs_missing)
     {
 	modes = TCUR_MODES(terminal);
-	tset_modes(terminal,modes&~ACS_MODE);
+	tset_modes(terminal, modes & ~ACS_MODE);
 	ch &= ~ACS_MISSING;     /* Strip off ACS_MISSING flag */
     }
 #endif
 
-    /* Check for insert mode */
-    if ( TINSERT_MODE_ON(terminal) )
+    /*
+     * Check for insert mode 
+     */
+    if (TINSERT_MODE_ON(terminal))
     {
-	tinsert_ch(terminal,ch);
-    }
-    else
+	tinsert_ch(terminal, ch);
+    } else
     {
-	/* Output to terminal */
-	putc(ch,terminal->fpout);
-    
-	/* Scroll manually if newline glitch */
-	if ( terminal->eat_newline_glitch )
+	/*
+	 * Output to terminal 
+	 */
+	putc(ch, terminal->fpout);
+
+	/*
+	 * Scroll manually if newline glitch 
+	 */
+	if (terminal->eat_newline_glitch)
 	{
-	    if ( wrapped && (ch == '\n') )
+	    if (wrapped && (ch == '\n'))
 	    {
-		if (TCUR_LINE(terminal) == TLINES(terminal)-1)
-		    raw_print(terminal,terminal->scroll_forward);
+		if (TCUR_LINE(terminal) == TLINES(terminal) - 1)
+		    raw_print(terminal, terminal->scroll_forward);
 		else
-		    putc('\n',terminal->fpout);
+		    putc('\n', terminal->fpout);
 	    }
-	    if (ICUR_COL(&terminal->image) == ICOLS(&terminal->image)-1) 
+	    if (ICUR_COL(&terminal->image) == ICOLS(&terminal->image) - 1)
 		wrapped = 1;
 	    else
 		wrapped = 0;
 	}
 
-	/* Update image - must be done AFTER screen update */
-	iputc(&terminal->image,ch);
+	/*
+	 * Update image - must be done AFTER screen update 
+	 */
+	iputc(&terminal->image, ch);
     }
 #if 0
-    if ( acs_missing )
-	tset_modes(terminal,modes);
+    if (acs_missing)
+	tset_modes(terminal, modes);
 #endif
 }
-

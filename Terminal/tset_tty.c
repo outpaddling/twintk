@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -26,7 +27,7 @@
 */
 
 
- 
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "twintk_term.h"
@@ -35,33 +36,30 @@
  * Set one or more tty modes using a termios call.
  */
 
-int 
-tset_tty (term_t *terminal, int flag, int mode)
-
+int tset_tty(term_t * terminal, int flag, int mode)
 {
-    switch(flag)
+    switch (flag)
     {
-        case    C_IFLAG:
-            terminal->tty_mode.c_iflag |= mode;
-            break;
-        case    C_OFLAG:
-            terminal->tty_mode.c_oflag |= mode;
-            break;
-        case    C_CFLAG:
-            terminal->tty_mode.c_cflag |= mode;
-            break;
-        case    C_LFLAG:
-            terminal->tty_mode.c_lflag |= mode;
-            break;
-#ifdef COHERENT         /* And possibly others - needs checking */
-        case    C_LINE:
-            terminal->tty_mode.c_line |= mode;
-            break;
+    case C_IFLAG:
+	terminal->tty_mode.c_iflag |= mode;
+	break;
+    case C_OFLAG:
+	terminal->tty_mode.c_oflag |= mode;
+	break;
+    case C_CFLAG:
+	terminal->tty_mode.c_cflag |= mode;
+	break;
+    case C_LFLAG:
+	terminal->tty_mode.c_lflag |= mode;
+	break;
+#ifdef COHERENT                 /* And possibly others - needs checking */
+    case C_LINE:
+	terminal->tty_mode.c_line |= mode;
+	break;
 #endif
-        default:
-            fprintf(terminal->fperr,"tset_tty(): Invalid flag.\n");
-            exit(1);
+    default:
+	fprintf(terminal->fperr, "tset_tty(): Invalid flag.\n");
+	exit(1);
     }
-    return tcsetattr(fileno(terminal->fpin),TCSANOW,&terminal->tty_mode);
+    return tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);
 }
-

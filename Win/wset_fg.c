@@ -1,16 +1,13 @@
 #include "twintk.h"
 
-int 
-tw_set_foreground (win_t *win, int color)
-
+int tw_set_foreground(win_t * win, int color)
 {
-    if ( TMAX_COLORS(win->terminal) != -1 )
+    if (TMAX_COLORS(win->terminal) != -1)
     {
-	ISET_FOREGROUND(&win->image,color);
+	ISET_FOREGROUND(&win->image, color);
 	return 0;
-    }
-    else
+    } else
     {
-	return(-1);
+	return (-1);
     }
 }

@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -27,22 +28,18 @@
 
 #include "twintk_term.h"
 
-int 
-tpush_event_mask (term_t *terminal)
-
+int tpush_event_mask(term_t * terminal)
 {
-    if ( terminal->event_top == MAX_EVENT_STACK )
+    if (terminal->event_top == MAX_EVENT_STACK)
 	return FAILURE;
     terminal->event_stack[terminal->event_top++] = terminal->event_mask;
     return SUCCESS;
 }
 
 
-int 
-tpop_event_mask (term_t *terminal)
-
+int tpop_event_mask(term_t * terminal)
 {
-    if ( terminal->event_top == 0 )
+    if (terminal->event_top == 0)
 	return FAILURE;
     terminal->event_mask = terminal->event_stack[--terminal->event_top];
     return SUCCESS;

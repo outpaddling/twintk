@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -29,55 +30,53 @@
 #include <stdlib.h>
 #include "twintk_term.h"
 
-int 
-tmove_to (term_t *terminal, int line, int col)
-
+int tmove_to(term_t * terminal, int line, int col)
 {
-    int     stat, old_modes;
+    int stat, old_modes;
 
     /*
-    if ( (TCUR_LINE(terminal) == line) && (TCUR_COL(terminal) == col) )
-	return SUCCESS;
-    */
-    
-    if ( terminal->cursor_address != NULL )
+     * if ( (TCUR_LINE(terminal) == line) && (TCUR_COL(terminal) == col) )
+     * return SUCCESS;
+     */
+
+    if (terminal->cursor_address != NULL)
     {
-	if ( (stat=imove_to(&terminal->image,line,col)) == SUCCESS )
+	if ((stat = imove_to(&terminal->image, line, col)) == SUCCESS)
 	{
-	    if ( !terminal->move_standout_mode )
+	    if (!terminal->move_standout_mode)
 	    {
 		old_modes = TCUR_MODES(terminal);
-		tset_modes(terminal,NORMAL_MODE);
-		raw_print(terminal,tparm(terminal->cursor_address,line,col));
-		tset_modes(terminal,old_modes);
+		tset_modes(terminal, NORMAL_MODE);
+		raw_print(terminal, tparm(terminal->cursor_address, line,
+		        col));
+		tset_modes(terminal, old_modes);
 	    }
 	    /*
-	    else if ( strcmp(terminal->term_type,"xterm-color") == 0 )
-	    {
-		int     fg,bg;
-		
-		fg = TCUR_FOREGROUND(terminal);
-		bg = TCUR_BACKGROUND(terminal);
-		tset_foreground(terminal,TFOREGROUND(terminal,
-			TCUR_LINE(terminal),TCUR_COL(terminal)));
-		tset_background(terminal,TBACKGROUND(terminal,
-			TCUR_LINE(terminal),TCUR_COL(terminal)));
-		raw_print(terminal,tparm(terminal->cursor_address,line,col));
-		TFLUSH_OUT(terminal);
-		tset_foreground(terminal,fg);
-		tset_background(terminal,bg);
-	    }
-	    */
+	     * else if ( strcmp(terminal->term_type,"xterm-color") == 0 )
+	     * {
+	     * int     fg,bg;
+	     * 
+	     * fg = TCUR_FOREGROUND(terminal);
+	     * bg = TCUR_BACKGROUND(terminal);
+	     * tset_foreground(terminal,TFOREGROUND(terminal,
+	     * TCUR_LINE(terminal),TCUR_COL(terminal)));
+	     * tset_background(terminal,TBACKGROUND(terminal,
+	     * TCUR_LINE(terminal),TCUR_COL(terminal)));
+	     * raw_print(terminal,tparm(terminal->cursor_address,line,col));
+	     * TFLUSH_OUT(terminal);
+	     * tset_foreground(terminal,fg);
+	     * tset_background(terminal,bg);
+	     * }
+	     */
 	    else
-		raw_print(terminal,tparm(terminal->cursor_address,line,col));
+		raw_print(terminal, tparm(terminal->cursor_address, line,
+	                col));
 
-	}
-	else
-	    fprintf(stderr,"tmove_to(): Cannot update image.");
-    }
-    else
-    {   
-	fprintf(stderr,"tmove_to(): Terminal cannot address cursor.\n");
+	} else
+	    fprintf(stderr, "tmove_to(): Cannot update image.");
+    } else
+    {
+	fprintf(stderr, "tmove_to(): Terminal cannot address cursor.\n");
 	exit(FAILURE);
     }
     return stat;

@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -26,16 +27,12 @@
 */
 
 
- 
+
 #include <stdio.h>
 #include "twintk_term.h"
 
-void 
-tputs (term_t *terminal, char *str)
-
+void tputs(term_t * terminal, char *str)
 {
-    while ( *str != '\0' )
-        tputc(terminal,*str++);
+    while (*str != '\0')
+	tputc(terminal, *str++);
 }
-
-    

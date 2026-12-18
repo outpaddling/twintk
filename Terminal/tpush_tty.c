@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -29,21 +30,18 @@
 #include <stdlib.h>
 #include "twintk_term.h"
 
-int 
-tpush_tty (term_t *terminal)
-
+int tpush_tty(term_t * terminal)
 {
-    node_t  *temp;
-    
+    node_t *temp;
+
     temp = terminal->mode_stack;
-    terminal->mode_stack = MALLOC(1,node_t);
-    if ( terminal->mode_stack == NULL )
+    terminal->mode_stack = MALLOC(1, node_t);
+    if (terminal->mode_stack == NULL)
     {
-	fprintf(stderr,"tpush_tty(): Out of memory.\n");
-	return(FAILURE);
+	fprintf(stderr, "tpush_tty(): Out of memory.\n");
+	return (FAILURE);
     }
     terminal->mode_stack->mode = terminal->tty_mode;
     terminal->mode_stack->next = temp;
-    return(SUCCESS);
+    return (SUCCESS);
 }
-

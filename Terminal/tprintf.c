@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -26,27 +27,26 @@
 */
 
 
- 
+
 #include <stdio.h>
 #include <stdarg.h>
 #include "twintk_term.h"
 
 #ifdef __STDC__
-int     tprintf(term_t *terminal,char *format,...)
+int tprintf(term_t * terminal, char *format, ...)
 #else
-int     tprintf(terminal,format)
-term_t  *terminal;
-char    *format;
+int tprintf(terminal, format)
+	term_t *terminal;
+	char *format;
 #endif
 
 {
     va_list arg;
-    char    temp[1024];
-    int     stat;
-    
-    va_start(arg,format);
-    stat = vsnprintf(temp,1024,format,arg);
-    tputs(terminal,temp);
-    return(stat);
-}
+    char temp[1024];
+    int stat;
 
+    va_start(arg, format);
+    stat = vsnprintf(temp, 1024, format, arg);
+    tputs(terminal, temp);
+    return (stat);
+}

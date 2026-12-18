@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -28,29 +29,32 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void 
-tredraw (term_t *terminal, int topline, int leftcol, int bottomline, int rightcol)
-
+void
+tredraw(term_t * terminal, int topline, int leftcol, int bottomline,
+    int rightcol)
 {
-    int    l,save_top,save_bottom,save_line,save_col;
-    int         save_mode;
-    
+    int l, save_top, save_bottom, save_line, save_col;
+    int save_mode;
+
     save_mode = TCUR_MODES(terminal);
     save_top = TSCROLL_TOP(terminal);
     save_bottom = TSCROLL_BOTTOM(terminal);
-    TFIND_CURSOR(terminal,save_line,save_col);
-    tchange_scroll_region(terminal,0,TLINES(terminal)-1);
-    
-    /* Redraw all but the bottom line of the terminal */
-    for (l = topline; (l <= bottomline) && (l < TLINES(terminal)-1); ++l)
-	tredraw_line_leave_cursor(terminal,l,leftcol,rightcol);
+    TFIND_CURSOR(terminal, save_line, save_col);
+    tchange_scroll_region(terminal, 0, TLINES(terminal) - 1);
 
-    /* Redraw bottom line, except last char to avoid scroll */
-    if ( l == TLINES(terminal)-1 )
-	tredraw_line_leave_cursor(terminal,l,leftcol,rightcol-1);
+    /*
+     * Redraw all but the bottom line of the terminal 
+     */
+    for (l = topline; (l <= bottomline) && (l < TLINES(terminal) - 1); ++l)
+	tredraw_line_leave_cursor(terminal, l, leftcol, rightcol);
 
-    tchange_scroll_region(terminal,save_top,save_bottom);
-    tmove_to(terminal,save_line,save_col);
-    tset_modes(terminal,save_mode);
+    /*
+     * Redraw bottom line, except last char to avoid scroll 
+     */
+    if (l == TLINES(terminal) - 1)
+	tredraw_line_leave_cursor(terminal, l, leftcol, rightcol - 1);
+
+    tchange_scroll_region(terminal, save_top, save_bottom);
+    tmove_to(terminal, save_line, save_col);
+    tset_modes(terminal, save_mode);
 }
-

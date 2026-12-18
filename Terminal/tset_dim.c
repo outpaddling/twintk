@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -27,11 +28,8 @@
 
 #include "twintk_term.h"
 
-void 
-tset_dimensions (term_t *terminal, int lines, int cols)
-
+void tset_dimensions(term_t * terminal, int lines, int cols)
 {
     terminal->lines = terminal->image.lines = lines;
     terminal->columns = terminal->image.cols = cols;
 }
-

@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -27,22 +28,20 @@
 
 #include "twintk_term.h"
 
-int 
-tmove_left (term_t *terminal)
-
+int tmove_left(term_t * terminal)
 {
-    int     stat,line,col;
-    
+    int stat, line, col;
+
     stat = imove_left(&terminal->image);
-    if ( stat == SUCCESS )
+    if (stat == SUCCESS)
     {
-	if ( terminal->cursor_left != NULL )
-	    raw_print(terminal,terminal->cursor_left);
+	if (terminal->cursor_left != NULL)
+	    raw_print(terminal, terminal->cursor_left);
 	else
 	{
-	    TFIND_CURSOR(terminal,line,col);
-	    raw_print(terminal,tparm(terminal->cursor_address,line,col));
+	    TFIND_CURSOR(terminal, line, col);
+	    raw_print(terminal, tparm(terminal->cursor_address, line, col));
 	}
     }
-    return(stat);
+    return (stat);
 }

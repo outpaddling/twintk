@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -26,7 +27,7 @@
 */
 
 
- 
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <termios.h>
@@ -35,31 +36,28 @@
 /*
  * Restore all tty modes to a previous mode popped from the stack.
  */
- 
-int 
-tpop_tty (term_t *terminal)
 
+int tpop_tty(term_t * terminal)
 {
-    node_t  *temp;
-    int     stat;
-    
-    if ( terminal->mode_stack != NULL )
+    node_t *temp;
+    int stat;
+
+    if (terminal->mode_stack != NULL)
     {
-        terminal->tty_mode = terminal->mode_stack->mode;
-        stat = tcsetattr(fileno(terminal->fpin),TCSADRAIN,&terminal->tty_mode);
-        /*
-        stat |= tcsetattr(fileno(terminal->fpout),TCSADRAIN,&terminal->tty_mode);
-        */
-        TFLUSH_OUT(terminal);
-        temp = terminal->mode_stack;
-        terminal->mode_stack = terminal->mode_stack->next;
-        free(temp);
-        return(stat);
-    }
-    else
+	terminal->tty_mode = terminal->mode_stack->mode;
+	stat =
+	    tcsetattr(fileno(terminal->fpin), TCSADRAIN, &terminal->tty_mode);
+	/*
+	 * stat |= tcsetattr(fileno(terminal->fpout),TCSADRAIN,&terminal->tty_mode);
+	 */
+	TFLUSH_OUT(terminal);
+	temp = terminal->mode_stack;
+	terminal->mode_stack = terminal->mode_stack->next;
+	free(temp);
+	return (stat);
+    } else
     {
-        fprintf(stderr,"tpop_tty(): Stack empty!");
-        return(FAILURE);
+	fprintf(stderr, "tpop_tty(): Stack empty!");
+	return (FAILURE);
     }
 }
-

@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -27,14 +28,11 @@
 
 #include "twintk_term.h"
 
-void 
-traw_mode (term_t *terminal)
-
+void traw_mode(term_t * terminal)
 {
     terminal->tty_mode.c_cc[VMIN] = 1;
     terminal->tty_mode.c_cc[VTIME] = 0;
-    tunset_tty(terminal,C_OFLAG,OPOST);
-    tunset_tty(terminal,C_LFLAG,IEXTEN|ICANON|ISIG|ECHO);
-    tunset_tty(terminal,C_IFLAG,IXON|IXOFF|ICRNL);
+    tunset_tty(terminal, C_OFLAG, OPOST);
+    tunset_tty(terminal, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+    tunset_tty(terminal, C_IFLAG, IXON | IXOFF | ICRNL);
 }
-

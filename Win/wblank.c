@@ -2,11 +2,9 @@
 #include <ctype.h>
 #include "twintk.h"
 
-void 
-tw_blank_field (win_t *win, int len)
-
+void tw_blank_field(win_t * win, int len)
 {
-    int     c, y, x;
+    int c, y, x;
 
     TW_FIND_CURSOR(win, y, x);
     for (c = 0; c < len; ++c)

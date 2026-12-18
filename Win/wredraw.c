@@ -1,20 +1,23 @@
 #include "twintk.h"
 
-void 
-tw_redraw (win_t *win, int topline, int leftcol, int bottomline, int rightcol)
-
+void
+tw_redraw(win_t * win, int topline, int leftcol, int bottomline, int rightcol)
 {
-    int     line, start_line, start_col, auto_scroll = TW_AUTO_SCROLL(win);
+    int line, start_line, start_col, auto_scroll = TW_AUTO_SCROLL(win);
 
     TW_FIND_CURSOR(win, start_line, start_col);
     TW_UNSET_AUTO_SCROLL(win);
 
-    /* Redraw all but bottom line on terminal */
+    /*
+     * Redraw all but bottom line on terminal 
+     */
     for (line = topline; (line <= bottomline) &&
-	 (line + win->screen_line < TLINES(win->terminal) - 1); ++line)
+        (line + win->screen_line < TLINES(win->terminal) - 1); ++line)
 	tw_redraw_line_leave_cursor(win, line, leftcol, rightcol);
 
-    /* Redraw all but last char on bottom of terminal to avoid scroll */
+    /*
+     * Redraw all but last char on bottom of terminal to avoid scroll 
+     */
     if (line == bottomline)
     {
 	if (win->screen_col + TW_COLS(win) == TCOLS(win->terminal))

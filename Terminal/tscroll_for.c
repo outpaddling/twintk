@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -28,33 +29,35 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void 
-tscroll_forward (term_t *terminal)
-
+void tscroll_forward(term_t * terminal)
 {
-    int     hard_scroll;
+    int hard_scroll;
 
-    /* Get current screen position */
+    /*
+     * Get current screen position 
+     */
     // TFIND_CURSOR(terminal,curline,curcol);
-    
-    /* Scroll screen image */
-    iscroll_forward(&terminal->image,TSCROLL_TOP(terminal),
-	TSCROLL_BOTTOM(terminal));
 
-    /* Scroll terminal */
+    /*
+     * Scroll screen image 
+     */
+    iscroll_forward(&terminal->image, TSCROLL_TOP(terminal),
+        TSCROLL_BOTTOM(terminal));
+
+    /*
+     * Scroll terminal 
+     */
     hard_scroll = (terminal->scroll_forward != NULL) &&
-		  ((terminal->change_scroll_region != NULL) ||
-		   ((TSCROLL_TOP(terminal) == 0) &&
-		   (TSCROLL_BOTTOM(terminal) == TLINES(terminal)-1)));
-    if ( hard_scroll )
+        ((terminal->change_scroll_region != NULL) ||
+        ((TSCROLL_TOP(terminal) == 0) &&
+            (TSCROLL_BOTTOM(terminal) == TLINES(terminal) - 1)));
+    if (hard_scroll)
     {
-	tmove_to(terminal,TSCROLL_BOTTOM(terminal),TCOLS(terminal)-1);
-	raw_print(terminal,terminal->scroll_forward);
-    }
-    else
+	tmove_to(terminal, TSCROLL_BOTTOM(terminal), TCOLS(terminal) - 1);
+	raw_print(terminal, terminal->scroll_forward);
+    } else
     {
-	tredraw(terminal,TSCROLL_TOP(terminal),0,
-		TSCROLL_BOTTOM(terminal),TCOLS(terminal)-1);
+	tredraw(terminal, TSCROLL_TOP(terminal), 0,
+	    TSCROLL_BOTTOM(terminal), TCOLS(terminal) - 1);
     }
 }
-

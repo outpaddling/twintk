@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -28,63 +29,64 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void 
-tredraw_line (term_t *terminal, int line, int leftcol, int rightcol)
-
+void tredraw_line(term_t * terminal, int line, int leftcol, int rightcol)
 {
-    int    save_line,save_col;
+    int save_line, save_col;
 
-    TFIND_CURSOR(terminal,save_line,save_col);
-    tredraw_line_leave_cursor(terminal,line,leftcol,rightcol);
-    tmove_to(terminal,save_line,save_col);
+    TFIND_CURSOR(terminal, save_line, save_col);
+    tredraw_line_leave_cursor(terminal, line, leftcol, rightcol);
+    tmove_to(terminal, save_line, save_col);
 }
 
 
-void 
-tredraw_line_leave_cursor (term_t *terminal, int line, int leftcol, int rightcol)
-
+void
+tredraw_line_leave_cursor(term_t * terminal, int line, int leftcol,
+    int rightcol)
 {
-    unsigned char    *cptr,*endcptr;
-    attr_t  *attrptr;
-    int     current_mode, current_fg, current_bg;
-    
-    tmove_to(terminal,line,leftcol);
-    attrptr = &TATTR(terminal,line,leftcol);
-    cptr = &TCHAR(terminal,line,leftcol);
-    endcptr = &TCHAR(terminal,line,rightcol);
-    
+    unsigned char *cptr, *endcptr;
+    attr_t *attrptr;
+    int current_mode, current_fg, current_bg;
+
+    tmove_to(terminal, line, leftcol);
+    attrptr = &TATTR(terminal, line, leftcol);
+    cptr = &TCHAR(terminal, line, leftcol);
+    endcptr = &TCHAR(terminal, line, rightcol);
+
     current_mode = TCUR_MODES(terminal);
     current_fg = TCUR_FOREGROUND(terminal);
     current_bg = TCUR_BACKGROUND(terminal);
-    
-    for ( ; cptr <= endcptr; ++cptr, ++attrptr)
+
+    for (; cptr <= endcptr; ++cptr, ++attrptr)
     {
-	if ( attrptr->foreground != current_fg )
+	if (attrptr->foreground != current_fg)
 	{
 	    current_fg = attrptr->foreground;
-	    tset_foreground(terminal,current_fg);
+	    tset_foreground(terminal, current_fg);
 	}
 
-	if ( attrptr->background != current_bg )
+	if (attrptr->background != current_bg)
 	{
 	    current_bg = attrptr->background;
-	    tset_background(terminal,current_bg);
+	    tset_background(terminal, current_bg);
 	}
-	
-	/* Check attribute mode */
-	if ( attrptr->mode != current_mode )
+
+	/*
+	 * Check attribute mode 
+	 */
+	if (attrptr->mode != current_mode)
 	{
 	    current_mode = attrptr->mode;
-	    tset_modes(terminal,current_mode);
+	    tset_modes(terminal, current_mode);
 	}
-	
-	/* Print character */
-	putc(*cptr,terminal->fpout);
-    }
-    
-    /*
-    if ( TMOUSE_LINE(terminal) == line )
-	tdisplay_mouse_pointer(terminal);
-    */
-}
 
+	/*
+	 * Print character 
+	 */
+	putc(*cptr, terminal->fpout);
+    }
+
+    /*
+     * if ( TMOUSE_LINE(terminal) == line )
+     * tdisplay_mouse_pointer(terminal);
+     */
+}

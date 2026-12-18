@@ -1,3 +1,4 @@
+
 /*
     Copyright (c) 1994-2003, Jason W. Bacon, Acadix Software Systems
     All rights reserved.
@@ -28,131 +29,145 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-int 
-tset_modes (term_t *terminal, int mode)
-
+int tset_modes(term_t * terminal, int mode)
 {
-    int     count = 0, fg, bg, save_mode = mode, color;
+    int count = 0, fg, bg, save_mode = mode, color;
 
-    /* Don't bother with cookie glitch terminals - screen flashes, etc. */
-    if ( (terminal->magic_cookie_glitch > 0) )
+    /*
+     * Don't bother with cookie glitch terminals - screen flashes, etc. 
+     */
+    if ((terminal->magic_cookie_glitch > 0))
     {
-	ISET_MODES(&terminal->image,save_mode);
+	ISET_MODES(&terminal->image, save_mode);
 	return 0;
     }
-    
-    /* Some terminals can't change modes in color */
+
+    /*
+     * Some terminals can't change modes in color 
+     */
     fg = TCUR_FOREGROUND(terminal);
     bg = TCUR_BACKGROUND(terminal);
     color = TCOLOR_TERM(terminal) && ((fg != WHITE) || (bg != BLACK));
 
-    /* Should be able to eliminate this */
-    /* Needed for BSD console */
-    if ( TCOLOR_TERM(terminal) )
+    /*
+     * Should be able to eliminate this 
+     */
+    /*
+     * Needed for BSD console 
+     */
+    if (TCOLOR_TERM(terminal))
     {
-	tset_foreground(terminal,WHITE);
-	tset_background(terminal,BLACK);
+	tset_foreground(terminal, WHITE);
+	tset_background(terminal, BLACK);
     }
-    
-    if ( mode & HIGHLIGHT_MODE )
+
+    if (mode & HIGHLIGHT_MODE)
     {
-	if ( terminal->enter_standout_mode != NULL )
+	if (terminal->enter_standout_mode != NULL)
 	    mode |= STANDOUT_MODE;
-	else if ( terminal->enter_reverse_mode != NULL )
+	else if (terminal->enter_reverse_mode != NULL)
 	    mode |= REVERSE_MODE;
-	else if ( terminal->enter_underline_mode != NULL )
+	else if (terminal->enter_underline_mode != NULL)
 	    mode |= UNDERLINE_MODE;
-	else if ( terminal->enter_blink_mode != NULL )
+	else if (terminal->enter_blink_mode != NULL)
 	    mode |= BLINK_MODE;
-	else if ( terminal->enter_bold_mode != NULL )
+	else if (terminal->enter_bold_mode != NULL)
 	    mode |= BOLD_MODE;
-	else if ( terminal->enter_dim_mode != NULL )
+	else if (terminal->enter_dim_mode != NULL)
 	    mode |= DIM_MODE;
     }
 
-    /* Shut off all current attribute modes: return to normal mode */
+    /*
+     * Shut off all current attribute modes: return to normal mode 
+     */
     if (terminal->exit_attribute_mode != NULL)
     {
 	++count;
-	raw_print(terminal,terminal->exit_attribute_mode);
-    }
-    else    /* Works around missing exit_attr code in some cases */
+	raw_print(terminal, terminal->exit_attribute_mode);
+    } else                      /* Works around missing exit_attr code in some cases */
     {
-	/* adm5 uses same sequence to enter and exit standout */
-	if ( (terminal->exit_standout_mode != NULL) &&
-	    (TCUR_MODES(terminal) != NORMAL_MODE) )
+	/*
+	 * adm5 uses same sequence to enter and exit standout 
+	 */
+	if ((terminal->exit_standout_mode != NULL) &&
+	    (TCUR_MODES(terminal) != NORMAL_MODE))
 	{
-	    raw_print(terminal,terminal->exit_standout_mode);
+	    raw_print(terminal, terminal->exit_standout_mode);
 	}
-	if ( (terminal->exit_underline_mode != NULL ) &&
-	    (TCUR_MODES(terminal)&UNDERLINE_MODE) )
+	if ((terminal->exit_underline_mode != NULL) &&
+	    (TCUR_MODES(terminal) & UNDERLINE_MODE))
 	{
-	    raw_print(terminal,terminal->exit_underline_mode);
+	    raw_print(terminal, terminal->exit_underline_mode);
 	}
     }
-    if ( terminal->exit_alt_charset_mode != NULL )
-	raw_print(terminal,terminal->exit_alt_charset_mode);
+    if (terminal->exit_alt_charset_mode != NULL)
+	raw_print(terminal, terminal->exit_alt_charset_mode);
 
-    /* SCO OS5 - ACS mode must come before REVERSE_MODE */
-    if ( (mode & ACS_MODE) && (terminal->enter_alt_charset_mode != NULL) )
+    /*
+     * SCO OS5 - ACS mode must come before REVERSE_MODE 
+     */
+    if ((mode & ACS_MODE) && (terminal->enter_alt_charset_mode != NULL))
     {
 	++count;
-	raw_print(terminal,terminal->enter_alt_charset_mode);
+	raw_print(terminal, terminal->enter_alt_charset_mode);
     }
 
-    /* Exit standout resets colors.  This is bad on xterm or rxvt
-       with a white on black scheme, since we want black on white
-       as a default */
-    if ( TCOLOR_TERM(terminal) )
+    /*
+     * Exit standout resets colors.  This is bad on xterm or rxvt
+     * with a white on black scheme, since we want black on white
+     * as a default 
+     */
+    if (TCOLOR_TERM(terminal))
     {
-	tset_foreground(terminal,fg);
-	tset_background(terminal,bg);
+	tset_foreground(terminal, fg);
+	tset_background(terminal, bg);
     }
-    
-    if ( (mode & REVERSE_MODE) && (terminal->enter_reverse_mode != NULL) &&
-	 !(color && TNCV(terminal,NCV_REVERSE)) )
-    {
-	++count;
-	raw_print(terminal,terminal->enter_reverse_mode);
-    }
-	
-    if ( (mode & BLINK_MODE) && (terminal->enter_blink_mode != NULL) &&
-	 !(color && TNCV(terminal,NCV_BLINK)) )
+
+    if ((mode & REVERSE_MODE) && (terminal->enter_reverse_mode != NULL) &&
+        !(color && TNCV(terminal, NCV_REVERSE)))
     {
 	++count;
-	raw_print(terminal,terminal->enter_blink_mode);
+	raw_print(terminal, terminal->enter_reverse_mode);
     }
-	
+
+    if ((mode & BLINK_MODE) && (terminal->enter_blink_mode != NULL) &&
+        !(color && TNCV(terminal, NCV_BLINK)))
+    {
+	++count;
+	raw_print(terminal, terminal->enter_blink_mode);
+    }
+
     if ((mode & BOLD_MODE) && (terminal->enter_bold_mode != NULL)
-	 && !(color && TNCV(terminal,NCV_BOLD)) )
+        && !(color && TNCV(terminal, NCV_BOLD)))
     {
 	++count;
-	/*if ( memcmp(terminal->term_type,"xterm",5) != 0 )*/
-	    raw_print(terminal,terminal->enter_bold_mode);
-    }
-	
-    if ( (mode & DIM_MODE) && (terminal->enter_dim_mode != NULL) &&
-	 !(color && TNCV(terminal,NCV_DIM)) )
-    {
-	++count;
-	raw_print(terminal,terminal->enter_dim_mode);
-    }
-	
-    if ( (mode & UNDERLINE_MODE) && (terminal->enter_underline_mode != NULL) &&
-	 !(color && TNCV(terminal,NCV_UNDERLINE)) )
-    {
-	++count;
-	raw_print(terminal,terminal->enter_underline_mode);
-    }
-	
-    if ( (mode & STANDOUT_MODE) && (terminal->enter_standout_mode != NULL) &&
-	 !(color && TNCV(terminal,NCV_STANDOUT)) )
-    {
-	++count;
-	raw_print(terminal,terminal->enter_standout_mode);
+	/*
+	 * if ( memcmp(terminal->term_type,"xterm",5) != 0 )
+	 */
+	raw_print(terminal, terminal->enter_bold_mode);
     }
 
-    ISET_MODES(&terminal->image,save_mode);
-    return(count);
+    if ((mode & DIM_MODE) && (terminal->enter_dim_mode != NULL) &&
+        !(color && TNCV(terminal, NCV_DIM)))
+    {
+	++count;
+	raw_print(terminal, terminal->enter_dim_mode);
+    }
+
+    if ((mode & UNDERLINE_MODE) && (terminal->enter_underline_mode != NULL) &&
+        !(color && TNCV(terminal, NCV_UNDERLINE)))
+    {
+	++count;
+	raw_print(terminal, terminal->enter_underline_mode);
+    }
+
+    if ((mode & STANDOUT_MODE) && (terminal->enter_standout_mode != NULL) &&
+        !(color && TNCV(terminal, NCV_STANDOUT)))
+    {
+	++count;
+	raw_print(terminal, terminal->enter_standout_mode);
+    }
+
+    ISET_MODES(&terminal->image, save_mode);
+    return (count);
 }
-
