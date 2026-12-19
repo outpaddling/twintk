@@ -917,31 +917,31 @@ typedef struct
 #define TSTARTUP_TTY_LFLAG(t)   ((t)->startup_tty_mode.c_lflag)
 
 #define TCAN_CLEAR_TO_EOL(t)    ((t)->clr_eol != NULL)
-#define TINSERT_MODE_ON(t)      IINSERT_MODE_ON(&(t)->image)
+#define TINSERT_MODE_ON(t)      TW_IINSERT_MODE_ON(&(t)->image)
 
 #define TLINES(t)               ((t)->lines)
 #define TCOLS(t)                ((t)->columns)
-#define TCUR_LINE(t)            ICUR_LINE(&(t)->image)
-#define TCUR_COL(t)             ICUR_COL(&(t)->image)
-#define TFIND_CURSOR(t,l,c)     IFIND_CURSOR(&(t)->image,l,c)
+#define TCUR_LINE(t)            TW_ICUR_LINE(&(t)->image)
+#define TCUR_COL(t)             TW_ICUR_COL(&(t)->image)
+#define TFIND_CURSOR(t,l,c)     TW_IFIND_CURSOR(&(t)->image,l,c)
 
-#define TADDC(t,line,col,c)     IADDC(&(t)->image,line,col,c)
-#define TCHAR(t,line,col)       ICHAR(&(t)->image,line,col)
-#define TATTR(t,line,col)       IATTR(&(t)->image,line,col)
-#define TMODES(t,line,col)      IMODES(&(t)->image,line,col)
+#define TADDC(t,line,col,c)     TW_IADDC(&(t)->image,line,col,c)
+#define TCHAR(t,line,col)       TW_ICHAR(&(t)->image,line,col)
+#define TATTR(t,line,col)       TW_IATTR(&(t)->image,line,col)
+#define TMODES(t,line,col)      TW_IMODES(&(t)->image,line,col)
 #define TFOREGROUND(t,line,col) IFOREGROUND(&(t)->image,line,col)
 #define TBACKGROUND(t,line,col) IBACKGROUND(&(t)->image,line,col)
 
-#define TCUR_FOREGROUND(t)      ICUR_FOREGROUND(&(t)->image)
-#define TCUR_BACKGROUND(t)      ICUR_BACKGROUND(&(t)->image)
-#define TCUR_MODES(t)           ICUR_MODES(&(t)->image)
-#define TCUR_ATTR(t)            ICUR_ATTR(&(t)->image)
+#define TCUR_FOREGROUND(t)      TW_ICUR_FOREGROUND(&(t)->image)
+#define TCUR_BACKGROUND(t)      TW_ICUR_BACKGROUND(&(t)->image)
+#define TCUR_MODES(t)           TW_ICUR_MODES(&(t)->image)
+#define TCUR_ATTR(t)            TW_ICUR_ATTR(&(t)->image)
 
-#define TSCROLL_TOP(t)          ISCROLL_TOP(&(t)->image)
-#define TSCROLL_BOTTOM(t)       ISCROLL_BOTTOM(&(t)->image)
-#define TAUTO_SCROLL(t)         IAUTO_SCROLL(&(t)->image)
-#define TSET_AUTO_SCROLL(t)     ISET_AUTO_SCROLL(&(t)->image)
-#define TUNSET_AUTO_SCROLL(t)   IUNSET_AUTO_SCROLL(&(t)->image)
+#define TSCROLL_TOP(t)          TW_ISCROLL_TOP(&(t)->image)
+#define TSCROLL_BOTTOM(t)       TW_ISCROLL_BOTTOM(&(t)->image)
+#define TAUTO_SCROLL(t)         TW_IAUTO_SCROLL(&(t)->image)
+#define TSET_AUTO_SCROLL(t)     TW_ISET_AUTO_SCROLL(&(t)->image)
+#define TUNSET_AUTO_SCROLL(t)   TW_IUNSET_AUTO_SCROLL(&(t)->image)
 
 /* Replace tset_modes with individual macros */
 #define TCURSOR_INVISIBLE(t)\

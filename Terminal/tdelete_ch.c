@@ -7,7 +7,7 @@ void tdelete_ch(term_t * terminal)
     /*
      * Update screen image 
      */
-    idelete_ch(&terminal->image);
+    tw_idelete_ch(&terminal->image);
 
     if ((terminal->delete_character != NULL) && (terminal->back_color_erase))
     {
@@ -21,9 +21,9 @@ void tdelete_ch(term_t * terminal)
 
         line = TCUR_LINE(terminal);
         col = TCOLS(terminal) - 1;
-        ch = ICHAR(&terminal->image, line, col);
+        ch = TW_ICHAR(&terminal->image, line, col);
         --col;
-        while ((ICHAR(&terminal->image, line, col) == ch)
+        while ((TW_ICHAR(&terminal->image, line, col) == ch)
             && (col > TCUR_COL(terminal)))
             --col;
         tredraw(terminal, TCUR_LINE(terminal), TCUR_COL(terminal),

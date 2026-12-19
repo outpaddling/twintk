@@ -92,7 +92,7 @@ typedef struct
     boolean     auto_scroll;    /* Scroll when bottom right reached */
     boolean     insert_mode;    /* Enable insert mode */
     boolean     wrap_on;        /* Enable wraparound right edge */
-    boolean     sub_image;      /* Image is a sub image */
+    boolean     tw_sub_image;      /* Image is a sub image */
 }   tw_image_t;
 
 extern int TERM_DEBUG;
@@ -160,94 +160,94 @@ extern int TERM_DEBUG;
 #define IFOREGROUND(i,line,col) ((i)->attr[line][col].foreground)
 #define IBACKGROUND(i,line,col) ((i)->attr[line][col].background)
 
-#define ICUR_FOREGROUND(i)      ((i)->cur_attr.foreground)
-#define ICUR_BACKGROUND(i)      ((i)->cur_attr.background)
+#define TW_ICUR_FOREGROUND(i)      ((i)->cur_attr.foreground)
+#define TW_ICUR_BACKGROUND(i)      ((i)->cur_attr.background)
 
-#define IADDC(i,l,c,ch)         ( (i)->buff[l][c] = ch,\
+#define TW_IADDC(i,l,c,ch)         ( (i)->buff[l][c] = ch,\
 				  (i)->attr[l][c] = (i)->cur_attr )
-#define IHOME(i)                ((i)->cur_line=0, (i)->cur_col=0)
-#define IINSERT_MODE_ON(i)      ((i)->insert_mode)
-#define IMODES(i,line,col)      ((i)->attr[line][col].mode)
-#define IATTR(i,line,col)       ((i)->attr[line][col])
-#define ISET_MODES(i,m)         ((i)->cur_attr.mode = (m))
-#define ICUR_MODES(i)           ((i)->cur_attr.mode)
-#define ICUR_ATTR(i)            ((i)->cur_attr)
-#define ICHAR(i,line,col)       ((i)->buff[line][col])
+#define TW_IHOME(i)                ((i)->cur_line=0, (i)->cur_col=0)
+#define TW_IINSERT_MODE_ON(i)      ((i)->insert_mode)
+#define TW_IMODES(i,line,col)      ((i)->attr[line][col].mode)
+#define TW_IATTR(i,line,col)       ((i)->attr[line][col])
+#define TW_ISET_MODES(i,m)         ((i)->cur_attr.mode = (m))
+#define TW_ICUR_MODES(i)           ((i)->cur_attr.mode)
+#define TW_ICUR_ATTR(i)            ((i)->cur_attr)
+#define TW_ICHAR(i,line,col)       ((i)->buff[line][col])
 
-#define ICOLS(i)                ((i)->cols)
-#define ILINES(i)               ((i)->lines)
-#define ICUR_COL(i)             ((i)->cur_col)
-#define ICUR_LINE(i)            ((i)->cur_line)
-#define IFIND_CURSOR(i,l,c)     ((l) = (i)->cur_line, (c) = (i)->cur_col)
-#define ISCROLL_TOP(i)          ((i)->scroll_top)
-#define ISCROLL_BOTTOM(i)       ((i)->scroll_bottom)
-#define ISET_AUTO_SCROLL(i)     ((i)->auto_scroll = 1)
-#define IUNSET_AUTO_SCROLL(i)   ((i)->auto_scroll = 0)
-#define IAUTO_SCROLL(i)         ((i)->auto_scroll)
-#define IS_SUB_IMAGE(i)         ((i)->sub_image)
+#define TW_ICOLS(i)                ((i)->cols)
+#define TW_ILINES(i)               ((i)->lines)
+#define TW_ICUR_COL(i)             ((i)->cur_col)
+#define TW_ICUR_LINE(i)            ((i)->cur_line)
+#define TW_IFIND_CURSOR(i,l,c)     ((l) = (i)->cur_line, (c) = (i)->cur_col)
+#define TW_ISCROLL_TOP(i)          ((i)->scroll_top)
+#define TW_ISCROLL_BOTTOM(i)       ((i)->scroll_bottom)
+#define TW_ISET_AUTO_SCROLL(i)     ((i)->auto_scroll = 1)
+#define TW_IUNSET_AUTO_SCROLL(i)   ((i)->auto_scroll = 0)
+#define TW_IAUTO_SCROLL(i)         ((i)->auto_scroll)
+#define TW_IS_SUB_IMAGE(i)         ((i)->tw_sub_image)
 
-/* ti_del_image.c */
-void ti_del_image (tw_image_t *image, int subwin);
+/* tw_idel_image.c */
+void tw_idel_image (tw_image_t *image, int subwin);
 
-/* iaddc.c */
-void iaddc (tw_image_t *image, int l, int c, int ch);
+/* tw_iaddc.c */
+void tw_iaddc (tw_image_t *image, int l, int c, int ch);
 
 /* ichange_sreg.c */
-int ichange_scroll_region (tw_image_t *image, int top, int bottom);
+int tw_ichange_scroll_region (tw_image_t *image, int top, int bottom);
 
-/* iclear_eol.c */
-void iclear_eol (tw_image_t *image);
+/* tw_iclear_eol.c */
+void tw_iclear_eol (tw_image_t *image);
 
-/* iclear_eos.c */
-void iclear_eos (tw_image_t *image);
+/* tw_iclear_eos.c */
+void tw_iclear_eos (tw_image_t *image);
 
 /* iclr_image.c */
-void iclear_image (tw_image_t *image);
+void tw_iclear_image (tw_image_t *image);
 
-/* idelete_ch.c */
-void idelete_ch (tw_image_t *image);
+/* tw_idelete_ch.c */
+void tw_idelete_ch (tw_image_t *image);
 
-/* idump.c */
-void idump (tw_image_t *image);
+/* tw_idump.c */
+void tw_idump (tw_image_t *image);
 
-/* iinsert_ch.c */
-void iinsert_ch (tw_image_t *image, int ch);
+/* tw_iinsert_ch.c */
+void tw_iinsert_ch (tw_image_t *image, int ch);
 
-/* imove_down.c */
-int imove_down (tw_image_t *image);
+/* tw_imove_down.c */
+int tw_imove_down (tw_image_t *image);
 
-/* imove_left.c */
-int imove_left (tw_image_t *image);
+/* tw_imove_left.c */
+int tw_imove_left (tw_image_t *image);
 
-/* imove_right.c */
-int imove_right (tw_image_t *image);
+/* tw_imove_right.c */
+int tw_imove_right (tw_image_t *image);
 
-/* imove_to.c */
-int imove_to (tw_image_t *image, int line, int col);
+/* tw_imove_to.c */
+int tw_imove_to (tw_image_t *image, int line, int col);
 
-/* imove_up.c */
-int imove_up (tw_image_t *image);
+/* tw_imove_up.c */
+int tw_imove_up (tw_image_t *image);
 
-/* inext_line.c */
-void inext_line (tw_image_t *image);
+/* tw_inext_line.c */
+void tw_inext_line (tw_image_t *image);
 
-/* init_image.c */
-void init_image (tw_image_t *image, int lines, int cols, int traits);
+/* tw_init_image.c */
+void tw_init_image (tw_image_t *image, int lines, int cols, int traits);
 
-/* iputc.c */
-void iputc (tw_image_t *image, int ch);
+/* tw_iputc.c */
+void tw_iputc (tw_image_t *image, int ch);
 
-/* iputs.c */
-void iputs (tw_image_t *image, char *str);
+/* tw_iputs.c */
+void tw_iputs (tw_image_t *image, char *str);
 
 /* iscroll_for.c */
-void iscroll_forward (tw_image_t *image, int topline, int bottomline);
+void tw_iscroll_forward (tw_image_t *image, int topline, int bottomline);
 
 /* iscroll_rev.c */
-void iscroll_reverse (tw_image_t *image, int topline, int bottomline);
+void tw_iscroll_reverse (tw_image_t *image, int topline, int bottomline);
 
-/* new_image.c */
-void new_image (tw_image_t *image, int lines, int cols, int traits);
+/* tw_new_image.c */
+void tw_new_image (tw_image_t *image, int lines, int cols, int traits);
 
-/* sub_image.c */
-void sub_image (tw_image_t *parent_image, tw_image_t *image, int lines, int cols, int parent_line, int parent_col, int traits);
+/* tw_sub_image.c */
+void tw_sub_image (tw_image_t *parent_image, tw_image_t *image, int lines, int cols, int parent_line, int parent_col, int traits);

@@ -7,7 +7,7 @@ void tclear_screen(term_t * terminal)
     /*
      * Clear image 
      */
-    iclear_image(&terminal->image);
+    tw_iclear_image(&terminal->image);
 
     /*
      * Clear physical screen 
@@ -19,7 +19,7 @@ void tclear_screen(term_t * terminal)
          */
     {
         raw_print(terminal, terminal->clear_screen);
-        imove_to(&terminal->image, 0, 0);
+        tw_imove_to(&terminal->image, 0, 0);
     } else
     {
         tredraw(terminal, 0, 0, TLINES(terminal) - 1, TCOLS(terminal) - 1);

@@ -94,7 +94,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
     /*
      * Set up window image 
      */
-    new_image(&win->image, lines, cols, traits);
+    tw_new_image(&win->image, lines, cols, traits);
 
     /*
      * Check for special position specifiers 
@@ -134,7 +134,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
     win->traits = traits;       /* OK? Was missing and causeing crash in
                                  * resize */
     default_win_attr(win);
-    iclear_image(&win->image);
+    tw_iclear_image(&win->image);
     return (win);
 }
 

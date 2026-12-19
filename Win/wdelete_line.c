@@ -2,7 +2,7 @@
 
 void tw_del_line(win_t * win)
 {
-    iscroll_forward(&win->image, TW_CUR_LINE(win), TW_LINES(win) - 1);
+    tw_iscroll_forward(&win->image, TW_CUR_LINE(win), TW_LINES(win) - 1);
 
     if (TW_FULL_WIDTH_VIEW(win))
     {

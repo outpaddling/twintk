@@ -13,7 +13,7 @@ int tgetc(term_t * terminal)
     ch = *buff;
     if (isascii(ch) && isprint(ch) && (terminal->tty_mode.c_lflag & ECHO))
     {
-        iputc(&terminal->image, ch);
+        tw_iputc(&terminal->image, ch);
         TFLUSH_OUT(terminal);
     }
     return (ch);

@@ -1,8 +1,8 @@
 #include "twintk_image.h"
 
-int imove_right(tw_image_t * image)
+int tw_imove_right(tw_image_t * image)
 {
-    if (ICUR_COL(image) < ICOLS(image) - 1)
+    if (TW_ICUR_COL(image) < TW_ICOLS(image) - 1)
     {
 	++image->cur_col;
 	return (TW_SUCCESS);

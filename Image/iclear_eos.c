@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void iclear_eos(tw_image_t * image)
+void tw_iclear_eos(tw_image_t * image)
 {
     int l, c;
 
@@ -9,7 +9,7 @@ void iclear_eos(tw_image_t * image)
     {
 	while (c < image->cols)
 	{
-	    IADDC(image, l, c, ' ');
+	    TW_IADDC(image, l, c, ' ');
 	    ++c;
 	}
 	c = 0;

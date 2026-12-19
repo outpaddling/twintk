@@ -36,7 +36,7 @@ void tscroll_reverse(term_t * terminal)
     /*
      * Scroll screen image 
      */
-    iscroll_reverse(&terminal->image, TSCROLL_TOP(terminal),
+    tw_iscroll_reverse(&terminal->image, TSCROLL_TOP(terminal),
         TSCROLL_BOTTOM(terminal));
 
     /*

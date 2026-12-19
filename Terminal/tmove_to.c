@@ -41,7 +41,7 @@ int tmove_to(term_t * terminal, int line, int col)
 
     if (terminal->cursor_address != NULL)
     {
-	if ((stat = imove_to(&terminal->image, line, col)) == TW_SUCCESS)
+	if ((stat = tw_imove_to(&terminal->image, line, col)) == TW_SUCCESS)
 	{
 	    if (!terminal->move_standout_mode)
 	    {

@@ -11,7 +11,7 @@ void tw_clear_to_eow(win_t * win)
      */
     if (TW_BOTTOM_OF_SCREEN(win) && TW_FULL_WIDTH_VIEW(win))
     {
-	iclear_eos(&win->image);
+	tw_iclear_eos(&win->image);
 	tclear_eos(win->terminal);
     } else
     {

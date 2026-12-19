@@ -50,7 +50,7 @@ void tw_putc(win_t * win, int ch)
     /*
      * Update image 
      */
-    iputc(&win->image, ch);
+    tw_iputc(&win->image, ch);
 
     /*
      * Print character on screen 
@@ -76,7 +76,7 @@ void tw_putc(win_t * win, int ch)
 	if ((start_line == TW_SCROLL_BOTTOM(win)) && TW_AUTO_SCROLL(win))
 	{
 	    /*
-	     * iputc() already scrolled image 
+	     * tw_iputc() already scrolled image 
 	     */
 	    /*
 	     * Watch for bottom line of terminal - terminal will auto

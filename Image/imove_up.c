@@ -1,8 +1,8 @@
 #include "twintk_image.h"
 
-int imove_up(tw_image_t * image)
+int tw_imove_up(tw_image_t * image)
 {
-    if (ICUR_LINE(image) > 0)
+    if (TW_ICUR_LINE(image) > 0)
     {
 	--image->cur_line;
 	return (TW_SUCCESS);

@@ -254,11 +254,11 @@ void display_strings(win_t * win, char *list[], int first_str)
     for (c = first_str; (c < total_strings) &&
         (c < first_str + MAX_DISPLAYED(win, maxlen)); ++c)
     {
-	imove_to(&win->image, LINE_POS(c), COL_POS(c));
+	tw_imove_to(&win->image, LINE_POS(c), COL_POS(c));
 	for (p = list[c]; (*p != '\0') && (p - list[c] < maxlen); ++p)
-	    iputc(&win->image, *p);
+	    tw_iputc(&win->image, *p);
 	while ((p++ - list[c]) <= maxlen)
-	    iputc(&win->image, ' ');
+	    tw_iputc(&win->image, ' ');
     }
 
     /*
@@ -266,9 +266,9 @@ void display_strings(win_t * win, char *list[], int first_str)
      */
     while (c < first_str + MAX_DISPLAYED(win, maxlen))
     {
-	imove_to(&win->image, LINE_POS(c), COL_POS(c));
+	tw_imove_to(&win->image, LINE_POS(c), COL_POS(c));
 	for (c2 = 0; c2 <= maxlen; ++c2)
-	    iputc(&win->image, ' ');
+	    tw_iputc(&win->image, ' ');
 	++c;
     }
     TW_RESTORE_WIN(win);

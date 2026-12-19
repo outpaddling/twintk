@@ -8,7 +8,7 @@ int tw_move_to(win_t * win, int line, int col)
     /*
      * Move virtual cursor 
      */
-    if ((stat = imove_to(&win->image, line, col)) == TW_SUCCESS)
+    if ((stat = tw_imove_to(&win->image, line, col)) == TW_SUCCESS)
     {
 	/*
 	 * Move physical cursor 
@@ -16,6 +16,6 @@ int tw_move_to(win_t * win, int line, int col)
 	tmove_to(win->terminal, TW_SCREEN_CUR_LINE(win),
 	    TW_SCREEN_CUR_COL(win));
     } else
-	fprintf(win->terminal->fperr, "tw_move_to(): imove_to failed.");
+	fprintf(win->terminal->fperr, "tw_move_to(): tw_imove_to failed.");
     return (stat);
 }

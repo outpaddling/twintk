@@ -36,7 +36,7 @@ win_t *tw_sub_win(win_t * parent_win, int wlines, int wcols, int parent_line,
 	tw_list_win(win, save_line, save_col);
 
 	/*
-	 * Set window traits (image traits set by sub_image()) 
+	 * Set window traits (image traits set by tw_sub_image()) 
 	 */
 	win->traits = traits;
 	default_win_attr(win);
@@ -44,7 +44,7 @@ win_t *tw_sub_win(win_t * parent_win, int wlines, int wcols, int parent_line,
 	/*
 	 * Set up window image 
 	 */
-	sub_image(&parent_win->image, &win->image, wlines, wcols,
+	tw_sub_image(&parent_win->image, &win->image, wlines, wcols,
 	    parent_line, parent_col, traits);
 
 	/*

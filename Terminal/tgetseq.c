@@ -20,7 +20,7 @@ int tgetseq(term_t * terminal, char seq[], size_t max_len)
     {
         if (terminal->tty_mode.c_lflag & ECHO)
         {
-            iputc(&terminal->image, ch);
+            tw_iputc(&terminal->image, ch);
             TFLUSH_OUT(terminal);
         }
     } else                      /* Check for terminfo sequence in keymap table:

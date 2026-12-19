@@ -10,7 +10,7 @@ void tw_clear_win(win_t * win)
     /*
      * Clear buffer 
      */
-    iclear_image(&win->image);
+    tw_iclear_image(&win->image);
 
     /*
      * Clear screen segment 

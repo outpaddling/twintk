@@ -2,7 +2,7 @@
 
 void tw_scroll_forward(win_t * win)
 {
-    iscroll_forward(&win->image, TW_SCROLL_TOP(win), TW_SCROLL_BOTTOM(win));
+    tw_iscroll_forward(&win->image, TW_SCROLL_TOP(win), TW_SCROLL_BOTTOM(win));
     ptw_scroll_forward(win);
 }
 

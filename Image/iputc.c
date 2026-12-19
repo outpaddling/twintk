@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void iputc(tw_image_t * image, int ch)
+void tw_iputc(tw_image_t * image, int ch)
 {
     int line, col;
 
@@ -10,7 +10,7 @@ void iputc(tw_image_t * image, int ch)
     switch (ch)
     {
     case '\n':
-	inext_line(image);
+	tw_inext_line(image);
 	break;
     case '\r':
 	image->cur_col = 0;
@@ -20,10 +20,10 @@ void iputc(tw_image_t * image, int ch)
 	    --image->cur_col;
 	break;
     default:
-	IFIND_CURSOR(image, line, col);
-	IADDC(image, line, col, ch);
+	TW_IFIND_CURSOR(image, line, col);
+	TW_IADDC(image, line, col, ch);
 	if (col == image->cols - 1)
-	    inext_line(image);
+	    tw_inext_line(image);
 	else
 	    ++image->cur_col;
     }

@@ -16,6 +16,6 @@ int tw_get_seq(win_t * win, char *sequence, size_t max_len)
      */
     ch = tgetseq(win->terminal, sequence, max_len);
     if (TTY_LFLAG_ON(win->terminal, ECHO) && isascii(ch) && isprint(ch))
-	iputc(&win->image, ch);
+	tw_iputc(&win->image, ch);
     return (ch);
 }

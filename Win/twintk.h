@@ -158,42 +158,42 @@ typedef struct
 
 extern int TWC_WIN_DEBUG;
 
-#define TW_COLS(win)              ICOLS(&(win)->image)
-#define TW_LINES(win)             ILINES(&(win)->image)
-#define TW_CUR_COL(win)           ICUR_COL(&(win)->image)
-#define TW_CUR_LINE(win)          ICUR_LINE(&(win)->image)
-#define TW_CUR_VIEW_COL(win)      ( ICUR_COL(&(win)->image) \
+#define TW_COLS(win)              TW_ICOLS(&(win)->image)
+#define TW_LINES(win)             TW_ILINES(&(win)->image)
+#define TW_CUR_COL(win)           TW_ICUR_COL(&(win)->image)
+#define TW_CUR_LINE(win)          TW_ICUR_LINE(&(win)->image)
+#define TW_CUR_VIEW_COL(win)      ( TW_ICUR_COL(&(win)->image) \
 				    - (win)->first_vis_col )
-#define TW_CUR_VIEW_LINE(win)     ( ICUR_LINE(&(win)->image) \
+#define TW_CUR_VIEW_LINE(win)     ( TW_ICUR_LINE(&(win)->image) \
 				    - (win)->first_vis_line )
 #define TW_SCREEN_LINE(win)       (win)->screen_line
 #define TW_SCREEN_COL(win)        (win)->screen_col
-#define TW_SCREEN_CUR_LINE(win)   (ICUR_LINE(&(win)->image) + (win)->screen_line )
-#define TW_SCREEN_CUR_COL(win)    (ICUR_COL(&(win)->image) + (win)->screen_col )
+#define TW_SCREEN_CUR_LINE(win)   (TW_ICUR_LINE(&(win)->image) + (win)->screen_line )
+#define TW_SCREEN_CUR_COL(win)    (TW_ICUR_COL(&(win)->image) + (win)->screen_col )
 #define TW_VIEW_LINES(win)        (win)->view_lines
 #define TW_VIEW_COLS(win)         (win)->view_cols
-#define TW_FIND_CURSOR(win,l,c)   IFIND_CURSOR(&(win)->image,l,c)
+#define TW_FIND_CURSOR(win,l,c)   TW_IFIND_CURSOR(&(win)->image,l,c)
 
-#define TW_SET_MODES(win,mode)    ISET_MODES(&(win)->image,mode)
-#define TW_CUR_MODES(win)         ICUR_MODES(&(win)->image)
-#define TW_CUR_FOREGROUND(win)    ICUR_FOREGROUND(&(win)->image)
-#define TW_CUR_BACKGROUND(win)    ICUR_BACKGROUND(&(win)->image)
-#define TW_CUR_ATTR(win)          ICUR_ATTR(&(win)->image)
+#define TW_SET_MODES(win,mode)    TW_ISET_MODES(&(win)->image,mode)
+#define TW_CUR_MODES(win)         TW_ICUR_MODES(&(win)->image)
+#define TW_CUR_FOREGROUND(win)    TW_ICUR_FOREGROUND(&(win)->image)
+#define TW_CUR_BACKGROUND(win)    TW_ICUR_BACKGROUND(&(win)->image)
+#define TW_CUR_ATTR(win)          TW_ICUR_ATTR(&(win)->image)
 
-#define TW_CHAR(win,l,c)          ICHAR(&(win)->image,l,c)
-#define TW_ATTR(win,l,c)          IATTR(&(win)->image,l,c)
-#define TW_MODES(win,l,c)         IMODES(&(win)->image,l,c)
+#define TW_CHAR(win,l,c)          TW_ICHAR(&(win)->image,l,c)
+#define TW_ATTR(win,l,c)          TW_IATTR(&(win)->image,l,c)
+#define TW_MODES(win,l,c)         TW_IMODES(&(win)->image,l,c)
 #define TW_FOREGROUND(win,l,c)    IFOREGROUND(&(win)->image,l,c)
 #define TW_BACKGROUND(win,l,c)    IBACKGROUND(&(win)->image,l,c)
 
-#define TW_INSERT_MODE_ON(win)    IINSERT_MODE_ON(&(win)->image)
+#define TW_INSERT_MODE_ON(win)    TW_IINSERT_MODE_ON(&(win)->image)
 #define TW_TTY_MODE_ON(win)       ITTY_MODE_ON(&(win)->image)
 
-#define TW_SCROLL_TOP(win)        ISCROLL_TOP(&(win)->image)
-#define TW_SCROLL_BOTTOM(win)     ISCROLL_BOTTOM(&(win)->image)
-#define TW_SET_AUTO_SCROLL(win)   ISET_AUTO_SCROLL(&(win)->image)
-#define TW_UNSET_AUTO_SCROLL(win) IUNSET_AUTO_SCROLL(&(win)->image)
-#define TW_AUTO_SCROLL(win)       IAUTO_SCROLL(&(win)->image)
+#define TW_SCROLL_TOP(win)        TW_ISCROLL_TOP(&(win)->image)
+#define TW_SCROLL_BOTTOM(win)     TW_ISCROLL_BOTTOM(&(win)->image)
+#define TW_SET_AUTO_SCROLL(win)   TW_ISET_AUTO_SCROLL(&(win)->image)
+#define TW_UNSET_AUTO_SCROLL(win) TW_IUNSET_AUTO_SCROLL(&(win)->image)
+#define TW_AUTO_SCROLL(win)       TW_IAUTO_SCROLL(&(win)->image)
 
 #define TW_REDRAW_WIN(win)        if ( TW_HAS_SHADOW((win)) || TW_HAS_OUTBORDER((win)) )\
 				    tw_redraw((win)->parent_win,0,0,TW_LINES((win)->parent_win)-1,TW_COLS((win)->parent_win)-1);\

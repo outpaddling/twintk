@@ -6,7 +6,7 @@ void tclear_eol(term_t * terminal)
     /*
      * Clear image to eol 
      */
-    iclear_eol(&terminal->image);
+    tw_iclear_eol(&terminal->image);
 
     /*
      * Use terminal magic sequence if possible 

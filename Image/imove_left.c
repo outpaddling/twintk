@@ -1,8 +1,8 @@
 #include "twintk_image.h"
 
-int imove_left(tw_image_t * image)
+int tw_imove_left(tw_image_t * image)
 {
-    if (ICUR_COL(image) > 0)
+    if (TW_ICUR_COL(image) > 0)
     {
 	--image->cur_col;
 	return (TW_SUCCESS);

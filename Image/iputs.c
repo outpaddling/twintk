@@ -1,7 +1,7 @@
 #include "twintk_image.h"
 
-void iputs(tw_image_t * image, char *str)
+void tw_iputs(tw_image_t * image, char *str)
 {
     while (*str)
-	iputc(image, *str++);
+	tw_iputc(image, *str++);
 }

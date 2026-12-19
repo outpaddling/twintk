@@ -4,7 +4,7 @@ void tw_insert_line(win_t * win)
 {
     int line, col;
 
-    iscroll_reverse(&win->image, TW_CUR_LINE(win), TW_LINES(win) - 1);
+    tw_iscroll_reverse(&win->image, TW_CUR_LINE(win), TW_LINES(win) - 1);
 
     TW_SYNC_COLORS(win);
     tw_sync_modes(win);

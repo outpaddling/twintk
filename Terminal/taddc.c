@@ -18,8 +18,8 @@ void taddc(term_t * terminal, int ch)
 
     TFIND_CURSOR(terminal, line, col);
     putc(ch, terminal->fpout);
-    iaddc(&terminal->image, line, col, ch);
-    ++ICUR_COL(&terminal->image);
+    tw_iaddc(&terminal->image, line, col, ch);
+    ++TW_ICUR_COL(&terminal->image);
 #if 0
     if (acs_missing)
         tset_modes(terminal, modes);

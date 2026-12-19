@@ -41,7 +41,7 @@ void tscroll_forward(term_t * terminal)
     /*
      * Scroll screen image 
      */
-    iscroll_forward(&terminal->image, TSCROLL_TOP(terminal),
+    tw_iscroll_forward(&terminal->image, TSCROLL_TOP(terminal),
         TSCROLL_BOTTOM(terminal));
 
     /*

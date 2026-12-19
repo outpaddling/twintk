@@ -5,7 +5,7 @@ void del_term(term_t ** term)
 {
     term_t *t = *term;
 
-    ti_del_image(&t->image, 0);
+    tw_idel_image(&t->image, 0);
     free(t);
     *term = NULL;
 }

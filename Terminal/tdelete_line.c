@@ -8,7 +8,7 @@ void tdelete_line(term_t * terminal)
     /*
      * Update image 
      */
-    iscroll_forward(&terminal->image, curline, lastline);
+    tw_iscroll_forward(&terminal->image, curline, lastline);
 
     /*
      * Update screen 

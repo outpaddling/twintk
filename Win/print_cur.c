@@ -52,7 +52,7 @@ void tw_print_current(win_t * win, tw_field_t * fields, int nfields)
 	    /*
 	     * Display border 
 	     */
-	    iclear_image(&fields[c].win->image);
+	    tw_iclear_image(&fields[c].win->image);
 	    tw_draw_border(fields[c].win);
 	    if (fields[c].win->bscroll_bar != NULL)
 		tw_draw_scroll_bar(fields[c].win->bscroll_bar);

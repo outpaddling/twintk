@@ -34,7 +34,7 @@ int tmove_right(term_t * terminal)
 {
     int stat, line, col;
 
-    stat = imove_right(&terminal->image);
+    stat = tw_imove_right(&terminal->image);
     if (stat == TW_SUCCESS)
     {
 	if (terminal->cursor_right != NULL)

@@ -7,7 +7,7 @@ void tinsert_ch(term_t * terminal, int ch)
     /*
      * Update screen image 
      */
-    iinsert_ch(&terminal->image, ch);
+    tw_iinsert_ch(&terminal->image, ch);
 
     /*
      * Update physical screen 
@@ -29,8 +29,8 @@ void tinsert_ch(term_t * terminal, int ch)
 
         line = TCUR_LINE(terminal);
         lastcol = TCOLS(terminal) - 2;
-        c = ICHAR(&terminal->image, line, lastcol + 1);
-        while ((ICHAR(&terminal->image, line, lastcol) == c) && (lastcol > 0))
+        c = TW_ICHAR(&terminal->image, line, lastcol + 1);
+        while ((TW_ICHAR(&terminal->image, line, lastcol) == c) && (lastcol > 0))
             --lastcol;
         tredraw_line(terminal, TCUR_LINE(terminal), TCUR_COL(terminal) - 1,
             lastcol);

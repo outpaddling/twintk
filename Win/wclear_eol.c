@@ -7,7 +7,7 @@ void tw_clear_to_eol(win_t * win)
     /*
      * Clear buffer to eol 
      */
-    iclear_eol(&win->image);
+    tw_iclear_eol(&win->image);
 
     /*
      * Clear to end of screen line 

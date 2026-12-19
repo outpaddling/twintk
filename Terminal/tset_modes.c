@@ -38,7 +38,7 @@ int tset_modes(term_t * terminal, int mode)
      */
     if ((terminal->magic_cookie_glitch > 0))
     {
-	ISET_MODES(&terminal->image, save_mode);
+	TW_ISET_MODES(&terminal->image, save_mode);
 	return 0;
     }
 
@@ -168,6 +168,6 @@ int tset_modes(term_t * terminal, int mode)
 	raw_print(terminal, terminal->enter_standout_mode);
     }
 
-    ISET_MODES(&terminal->image, save_mode);
+    TW_ISET_MODES(&terminal->image, save_mode);
     return (count);
 }

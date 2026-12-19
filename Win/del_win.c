@@ -35,7 +35,7 @@ void tw_del_win(win_t ** win)
 	 */
 	TW_SYNC_COLORS(w);
 	tw_sync_modes(w);
-	ti_del_image(&(w->image), TW_IS_SUBWIN(w));
+	tw_idel_image(&(w->image), TW_IS_SUBWIN(w));
 	free(w);
 	*win = NULL;
 

@@ -69,7 +69,7 @@ void tputc(term_t * terminal, int ch)
 		else
 		    putc('\n', terminal->fpout);
 	    }
-	    if (ICUR_COL(&terminal->image) == ICOLS(&terminal->image) - 1)
+	    if (TW_ICUR_COL(&terminal->image) == TW_ICOLS(&terminal->image) - 1)
 		wrapped = 1;
 	    else
 		wrapped = 0;
@@ -78,7 +78,7 @@ void tputc(term_t * terminal, int ch)
 	/*
 	 * Update image - must be done AFTER screen update 
 	 */
-	iputc(&terminal->image, ch);
+	tw_iputc(&terminal->image, ch);
     }
 #if 0
     if (acs_missing)

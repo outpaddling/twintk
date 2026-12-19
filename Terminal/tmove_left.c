@@ -32,7 +32,7 @@ int tmove_left(term_t * terminal)
 {
     int stat, line, col;
 
-    stat = imove_left(&terminal->image);
+    stat = tw_imove_left(&terminal->image);
     if (stat == TW_SUCCESS)
     {
 	if (terminal->cursor_left != NULL)

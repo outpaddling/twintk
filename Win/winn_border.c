@@ -18,7 +18,7 @@ void tw_draw_border(win_t * win)
         bottom_left = ACS_LLCORNER(win->terminal);
         left = ACS_VLINE(win->terminal);
         if (THAS_ACS(win->terminal))
-            ISET_MODES(image, original_mode | TW_MODE_ACS);
+            TW_ISET_MODES(image, original_mode | TW_MODE_ACS);
     } else
     {
         top_left = TW_BORDER_UPPER_LEFT(&image->border);
@@ -32,36 +32,36 @@ void tw_draw_border(win_t * win)
     }
 
     /*
-     * Should use IADDC instead of iputc 
+     * Should use TW_IADDC instead of tw_iputc 
      */
     /*
      * Draw top line 
      */
-    imove_to(image, 0, 0);
-    iputc(image, top_left);
-    for (c = 0; c < ICOLS(image) - 2; ++c)
-        iputc(image, top);
-    iputc(image, top_right);
+    tw_imove_to(image, 0, 0);
+    tw_iputc(image, top_left);
+    for (c = 0; c < TW_ICOLS(image) - 2; ++c)
+        tw_iputc(image, top);
+    tw_iputc(image, top_right);
 
     /*
      * Draw side lines 
      */
-    for (c = 0; c < ILINES(image) - 2; ++c)
+    for (c = 0; c < TW_ILINES(image) - 2; ++c)
     {
-        imove_to(image, c + 1, 0);
-        iputc(image, left);
-        imove_to(image, c + 1, ICOLS(image) - 1);
-        iputc(image, right);
+        tw_imove_to(image, c + 1, 0);
+        tw_iputc(image, left);
+        tw_imove_to(image, c + 1, TW_ICOLS(image) - 1);
+        tw_iputc(image, right);
     }
 
     /*
      * Draw bottom line 
      */
-    imove_to(image, ILINES(image) - 1, 0);
-    iputc(image, bottom_left);
-    for (c = 0; c < ICOLS(image) - 2; ++c)
-        iputc(image, bottom);
-    iputc(image, bottom_right);
+    tw_imove_to(image, TW_ILINES(image) - 1, 0);
+    tw_iputc(image, bottom_left);
+    for (c = 0; c < TW_ICOLS(image) - 2; ++c)
+        tw_iputc(image, bottom);
+    tw_iputc(image, bottom_right);
 
     /*
      * Restore original mode 

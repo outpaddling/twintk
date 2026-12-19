@@ -6,7 +6,7 @@ void tw_del_ch(win_t * win)
     /*
      * Update screen image 
      */
-    idelete_ch(&win->image);
+    tw_idelete_ch(&win->image);
 
     /*
      * Update physical screen 

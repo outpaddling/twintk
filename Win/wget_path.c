@@ -77,10 +77,10 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
 	TW_SET_MODES(names_win, TW_MODE_HIGHLIGHT);
 	TW_SET_MODES(dirs_win, TW_MODE_HIGHLIGHT);
     }
-    iclear_image(&win->image);
+    tw_iclear_image(&win->image);
     /*
-     * iclear_image(&names_win->image);
-     * iclear_image(&dirs_win->image);
+     * tw_iclear_image(&names_win->image);
+     * tw_iclear_image(&dirs_win->image);
      */
 
     /*

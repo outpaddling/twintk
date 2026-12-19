@@ -24,11 +24,11 @@ void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 		ISET_BACKGROUND(image, hlbg);
 		if (islower(ch = text[++c]))
 		    ch = toupper(ch);
-		iputc(image, ch);
+		tw_iputc(image, ch);
 		ISET_FOREGROUND(image, fg);
 		ISET_BACKGROUND(image, bg);
 	    } else
-		iputc(image, text[c]);
+		tw_iputc(image, text[c]);
 	}
     } else
     {
@@ -39,18 +39,18 @@ void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 	else
 	    mode = TW_MODE_HIGHLIGHT;
 
-	ISET_MODES(image, mode);
+	TW_ISET_MODES(image, mode);
 	for (c = 0; text[c] != '\0'; ++c)
 	{
 	    if (text[c] == '.')
 	    {
-		ISET_MODES(image, TW_MODE_BOLD);
+		TW_ISET_MODES(image, TW_MODE_BOLD);
 		if (islower(ch = text[++c]))
 		    ch = toupper(ch);
-		iputc(image, ch);
-		ISET_MODES(image, mode);
+		tw_iputc(image, ch);
+		TW_ISET_MODES(image, mode);
 	    } else
-		iputc(image, text[c]);
+		tw_iputc(image, text[c]);
 	}
     }
 }

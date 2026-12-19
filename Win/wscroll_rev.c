@@ -2,7 +2,7 @@
 
 void tw_scroll_reverse(win_t * win)
 {
-    iscroll_reverse(&win->image, TW_SCROLL_TOP(win), TW_SCROLL_BOTTOM(win));
+    tw_iscroll_reverse(&win->image, TW_SCROLL_TOP(win), TW_SCROLL_BOTTOM(win));
     ptw_scroll_reverse(win);
 }
 

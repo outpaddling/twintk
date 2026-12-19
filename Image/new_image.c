@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "twintk_image.h"
 
-void new_image(tw_image_t * image, int lines, int cols, int traits)
+void tw_new_image(tw_image_t * image, int lines, int cols, int traits)
 {
     int line;
 
@@ -13,7 +13,7 @@ void new_image(tw_image_t * image, int lines, int cols, int traits)
 
     if (image->buff == NULL)
     {
-	fprintf(stderr, "new_image(): Cannot allocate %d line image array.\n",
+	fprintf(stderr, "tw_new_image(): Cannot allocate %d line image array.\n",
 	    lines);
 	exit(1);
     }
@@ -21,7 +21,7 @@ void new_image(tw_image_t * image, int lines, int cols, int traits)
     if (image->attr == NULL)
     {
 	fprintf(stderr,
-	    "new_image(): Cannot allocate screen attribute array.\n");
+	    "tw_new_image(): Cannot allocate screen attribute array.\n");
 	exit(1);
     }
 
@@ -34,16 +34,16 @@ void new_image(tw_image_t * image, int lines, int cols, int traits)
 
 	if (image->buff[line] == NULL)
 	{
-	    fprintf(stderr, "new_image(): Cannot allocate screen buffer.\n");
+	    fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
 	    exit(1);
 	}
 	image->attr[line] = TW_MALLOC(cols, tw_attr_t);
 	if (image->attr[line] == NULL)
 	{
-	    fprintf(stderr, "new_image(): Cannot allocate screen buffer.\n");
+	    fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
 	    exit(1);
 	}
     }
-    init_image(image, lines, cols, traits);
-    image->sub_image = 0;
+    tw_init_image(image, lines, cols, traits);
+    image->tw_sub_image = 0;
 }

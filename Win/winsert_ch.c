@@ -6,7 +6,7 @@ void tw_insertc(win_t * win, int ch)
     /*
      * Update screen image 
      */
-    iinsert_ch(&win->image, ch);
+    tw_iinsert_ch(&win->image, ch);
 
     /*
      * Update physical screen 

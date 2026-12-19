@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk_image.h"
 
-void idelete_ch(tw_image_t * image)
+void tw_idelete_ch(tw_image_t * image)
 {
     int line = image->cur_line, col = image->cur_col, lastcol = image->cols;
     unsigned char *curchar;

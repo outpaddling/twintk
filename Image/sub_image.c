@@ -2,7 +2,7 @@
 #include "twintk_image.h"
 
 void
-sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
+tw_sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
     int parent_line, int parent_col, int traits)
 {
     int l;
@@ -18,6 +18,6 @@ sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
 	image->buff[l] = parent_image->buff[parent_line + l] + parent_col;
 	image->attr[l] = parent_image->attr[parent_line + l] + parent_col;
     }
-    init_image(image, lines, cols, traits);
-    image->sub_image = 1;
+    tw_init_image(image, lines, cols, traits);
+    image->tw_sub_image = 1;
 }

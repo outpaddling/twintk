@@ -1,13 +1,13 @@
 #include <string.h>
 #include "twintk_image.h"
 
-void iscroll_reverse(tw_image_t * image, int topline, int bottomline)
+void tw_iscroll_reverse(tw_image_t * image, int topline, int bottomline)
 {
     int l, c;
     unsigned char *tempbuff;
     tw_attr_t *tempattr;
 
-    if (!IS_SUB_IMAGE(image))
+    if (!TW_IS_SUB_IMAGE(image))
     {
 	/*
 	 * Scroll screen image 

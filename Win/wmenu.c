@@ -53,7 +53,7 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 	     * Reverse 
 	     */
 	    if (THAS_REVERSE_MODE(terminal))
-		TW_SET_MODES(win, TW_MODE_REVERSE);        /* Also for iputc below */
+		TW_SET_MODES(win, TW_MODE_REVERSE);        /* Also for tw_iputc below */
 	    else
 		TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
 	    tw_draw_border(win);
@@ -66,28 +66,28 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 	    {
 		if (THAS_ACS(terminal) && !no_acs)
 		{
-		    imove_to(image, s + 1, 0);
-		    cur_modes = ICUR_MODES(image);
-		    ISET_MODES(image, cur_modes | TW_MODE_ACS);
-		    iputc(image, ACS_LTEE(terminal));
+		    tw_imove_to(image, s + 1, 0);
+		    cur_modes = TW_ICUR_MODES(image);
+		    TW_ISET_MODES(image, cur_modes | TW_MODE_ACS);
+		    tw_iputc(image, ACS_LTEE(terminal));
 		    for (c = 0; c < TW_COLS(win) - 2; ++c)
-			iputc(image, ACS_HLINE(terminal));
-		    iputc(image, ACS_RTEE(terminal));
-		    ISET_MODES(image, cur_modes);
+			tw_iputc(image, ACS_HLINE(terminal));
+		    tw_iputc(image, ACS_RTEE(terminal));
+		    TW_ISET_MODES(image, cur_modes);
 		} else
 		{
-		    imove_to(image, s + 1, 0);
-		    iputc(image, TW_BORDER_LEFT_TEE(border));
+		    tw_imove_to(image, s + 1, 0);
+		    tw_iputc(image, TW_BORDER_LEFT_TEE(border));
 		    for (c = 0; c < TW_COLS(win) - 2; ++c)
-			iputc(image, TW_BORDER_DIVIDER(border));
-		    iputc(image, TW_BORDER_RIGHT_TEE(border));
+			tw_iputc(image, TW_BORDER_DIVIDER(border));
+		    tw_iputc(image, TW_BORDER_RIGHT_TEE(border));
 		}
 	    } else
 	    {
 		char *text_start;
 
-		imove_to(image, s + 1, 1);
-		iputc(image, ' ');
+		tw_imove_to(image, s + 1, 1);
+		tw_iputc(image, ' ');
 		if (memcmp(text[s], "SUBMENU", 7) == 0)
 		    text_start = text[s] + 8;
 		else
@@ -96,11 +96,11 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 		tw_high_print(win, foreground, background,
 		    hl_foreground, hl_background, text_start);
 		for (c = strlen(text_start); c < maxlen + 1; ++c)
-		    iputc(image, ' ');
+		    tw_iputc(image, ' ');
 		if (memcmp(text[s], "SUBMENU", 7) == 0)
-		    iputc(image, '>');
+		    tw_iputc(image, '>');
 		else
-		    iputc(image, ' ');
+		    tw_iputc(image, ' ');
 	    }
 	}
 	TW_REDRAW_WIN(win);

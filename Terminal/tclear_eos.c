@@ -22,7 +22,7 @@ void tclear_eos(term_t * terminal)
         /*
          * Clear image to eos 
          */
-        iclear_eos(&terminal->image);
+        tw_iclear_eos(&terminal->image);
     } else                      /* Brute force method */
     {
         TFIND_CURSOR(terminal, start_line, start_col);

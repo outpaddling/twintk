@@ -34,7 +34,7 @@ int tmove_down(term_t * terminal)
 {
     int stat, line, col;
 
-    stat = imove_down(&terminal->image);
+    stat = tw_imove_down(&terminal->image);
     if (stat == TW_SUCCESS)
     {
 	if (terminal->cursor_down != NULL)

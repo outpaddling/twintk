@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk_image.h"
 
-int imove_to(tw_image_t * image, int line, int col)
+int tw_imove_to(tw_image_t * image, int line, int col)
 {
     if (((unsigned)line < image->lines) && ((unsigned)col < image->cols))
     {
@@ -10,7 +10,7 @@ int imove_to(tw_image_t * image, int line, int col)
 	return (TW_SUCCESS);
     } else
     {
-	fprintf(stderr, "imove_to(): Line %u, Column %u is outside image.",
+	fprintf(stderr, "tw_imove_to(): Line %u, Column %u is outside image.",
 	    line, col);
 	return (TW_FAILURE);
     }

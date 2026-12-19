@@ -8,7 +8,7 @@ void tinsert_line(term_t * terminal)
     /*
      * Update image 
      */
-    iscroll_reverse(&terminal->image, curline, lastline);
+    tw_iscroll_reverse(&terminal->image, curline, lastline);
 
     /*
      * Update screen 

@@ -286,6 +286,6 @@ void resize_terminal(term_t * terminal)
     /*
      * Set up screen image buffer 
      */
-    new_image(&terminal->image, terminal->lines, terminal->columns, TW_IMAGE_PLAIN);
-    ISET_AUTO_SCROLL(&terminal->image);
+    tw_new_image(&terminal->image, terminal->lines, terminal->columns, TW_IMAGE_PLAIN);
+    TW_ISET_AUTO_SCROLL(&terminal->image);
 }
