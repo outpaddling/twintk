@@ -85,25 +85,25 @@ void raw_print(term_t * terminal, char *str)
         switch (cfgetospeed(&terminal->tty_mode))
         {
         case B1200:
-            pad_cnt = CEIL(.120 * delay);
+            pad_cnt = TW_CEIL(.120 * delay);
             break;
         case B2400:
-            pad_cnt = CEIL(.240 * delay);
+            pad_cnt = TW_CEIL(.240 * delay);
             break;
         case B4800:
-            pad_cnt = CEIL(.480 * delay);
+            pad_cnt = TW_CEIL(.480 * delay);
             break;
         case B9600:
-            pad_cnt = CEIL(.960 * delay);
+            pad_cnt = TW_CEIL(.960 * delay);
             break;
         case B19200:
-            pad_cnt = CEIL(1.92 * delay);
+            pad_cnt = TW_CEIL(1.92 * delay);
             break;
         case B38400:
-            pad_cnt = CEIL(3.84 * delay);
+            pad_cnt = TW_CEIL(3.84 * delay);
             break;
         default:
-            pad_cnt = CEIL(delay);
+            pad_cnt = TW_CEIL(delay);
         }
         /*
          * Send padding to implement delay 

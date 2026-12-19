@@ -42,7 +42,7 @@ int tw_get_enum(win_t * win, char *string, char *list[],
     if (cooked)
     {
 	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     tpush_event_mask(win->terminal);

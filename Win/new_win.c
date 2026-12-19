@@ -134,7 +134,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
     win->traits = traits;       /* OK? Was missing and causeing crash in
                                  * resize */
     default_win_attr(win);
-    tw_iclear_image(&win->image);
+    tw_clear_image(&win->image);
     return (win);
 }
 

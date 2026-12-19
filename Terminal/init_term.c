@@ -53,7 +53,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
             return (NULL);
         }
     }
-    strlcpy(terminal->term_type, termtype, MAX_TERM_NAME);
+    strlcpy(terminal->term_type, termtype, TW_MAX_TERM_NAME);
 
     /*
      * Load terminfo data 
@@ -138,13 +138,13 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      */
     TSELECT_INPUT(terminal, KEY_PRESS | BUTTON_PRESS | BUTTON_RELEASE);
 
-    if ((buff = TW_MALLOC(TBUFF_SIZE, char)) == NULL)
+    if ((buff = TW_MALLOC(TW_TBUFF_SIZE, char)) == NULL)
     {
         fprintf(fperr, "init_term(): Cannot malloc output buffer.\n");
         exit(1);
     }
     fflush(terminal->fpout);
-    setvbuf(terminal->fpout, buff, _IOFBF, TBUFF_SIZE);
+    setvbuf(terminal->fpout, buff, _IOFBF, TW_TBUFF_SIZE);
     if (flags & MOUSE_ON)
         tadd_key_mouse(terminal);
     init_keymap(terminal);

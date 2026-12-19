@@ -15,7 +15,7 @@ char *tparm(string)
 
 {
     int len, number, level, x, y, stack_index = 0, i;
-    stack_frame stack[STACKSIZE];
+    tw_stack_frame_t stack[TW_STACK_SIZE];
     static char buffer[BUFFER_LEN];     /* Must be static - address returned */
     static int param[10];
     static char *bufptr;
@@ -53,7 +53,7 @@ char *tparm(string)
 		break;
 
 	    case 'd':
-		snprintf(bufptr, BUFFER_LEN - (bufptr - buffer), "%d", npop());
+		snprintf(bufptr, BUFFER_LEN - (bufptr - buffer), "%d", TW_NPOP());
 		bufptr += strlen(bufptr);
 		break;
 
@@ -64,10 +64,10 @@ char *tparm(string)
 		{
 		    if (len == '2')
 			snprintf(bufptr, BUFFER_LEN - (bufptr - buffer),
-		            "%02d", npop());
+		            "%02d", TW_NPOP());
 		    else
 			snprintf(bufptr, BUFFER_LEN - (bufptr - buffer),
-		            "%03d", npop());
+		            "%03d", TW_NPOP());
 
 		    bufptr += strlen(bufptr);
 		}
@@ -78,7 +78,7 @@ char *tparm(string)
 		if (*string == 'd')
 		{
 		    snprintf(bufptr, BUFFER_LEN - (bufptr - buffer),
-		        "%2d", npop());
+		        "%2d", TW_NPOP());
 		    bufptr += strlen(bufptr);
 		}
 		break;
@@ -88,13 +88,13 @@ char *tparm(string)
 		if (*string == 'd')
 		{
 		    snprintf(bufptr, BUFFER_LEN - (bufptr - buffer),
-		        "%3d", npop());
+		        "%3d", TW_NPOP());
 		    bufptr += strlen(bufptr);
 		}
 		break;
 
 	    case 'c':
-		number = npop();
+		number = TW_NPOP();
 		/*
 		 * Escape special chars for raw_print() 
 		 */
@@ -104,7 +104,7 @@ char *tparm(string)
 		break;
 
 	    case 's':
-		if ((p = spop()) != NULL)
+		if ((p = TW_SPOP()) != NULL)
 		{
 		    strlcpy(bufptr, p, BUFFER_LEN - (bufptr - buffer));
 		    bufptr += strlen(bufptr);
@@ -115,25 +115,25 @@ char *tparm(string)
 		string++;
 		if (isdigit(*string))
 		{
-		    npush(param[*string - '1']);
+		    TW_NPUSH(param[*string - '1']);
 		}
 		break;
 
 	    case 'P':
 		string++;
 		if (islower(*string))
-		    variable[*string - 'a'] = npop();
+		    variable[*string - 'a'] = TW_NPOP();
 		break;
 
 	    case 'g':
 		string++;
 		if (islower(*string))
-		    npush(variable[*string - 'a']);
+		    TW_NPUSH(variable[*string - 'a']);
 		break;
 
 	    case '\'':
 		string++;
-		npush(*string);
+		TW_NPUSH(*string);
 		string++;
 		break;
 
@@ -145,84 +145,84 @@ char *tparm(string)
 		    number = number * 10 + *string - '0';
 		    string++;
 		}
-		npush(number);
+		TW_NPUSH(number);
 		break;
 
 	    case '+':
-		x = npop();
-		y = npop();
-		npush(x + y);
+		x = TW_NPOP();
+		y = TW_NPOP();
+		TW_NPUSH(x + y);
 		break;
 
 	    case '-':
-		y = npop();     /* Order of eval unpredictable */
-		x = npop();     /* so pop each in separate statement */
-		npush(x - y);
+		y = TW_NPOP();     /* Order of eval unpredictable */
+		x = TW_NPOP();     /* so pop each in separate statement */
+		TW_NPUSH(x - y);
 		break;
 
 	    case '*':
-		x = npop();
-		y = npop();
-		npush(x * y);
+		x = TW_NPOP();
+		y = TW_NPOP();
+		TW_NPUSH(x * y);
 		break;
 
 	    case '/':
-		y = npop();
-		x = npop();
-		npush(x / y);
+		y = TW_NPOP();
+		x = TW_NPOP();
+		TW_NPUSH(x / y);
 		break;
 
 	    case 'm':
-		y = npop();
-		x = npop();
-		npush(x % y);
+		y = TW_NPOP();
+		x = TW_NPOP();
+		TW_NPUSH(x % y);
 		break;
 
 	    case '&':
 		// FIXME: Why was this using *?
-		x = npop();
-		y = npop();
-		npush(x & y);
+		x = TW_NPOP();
+		y = TW_NPOP();
+		TW_NPUSH(x & y);
 		break;
 
 	    case '|':
-		x = npop();
-		y = npop();
-		npush(x | y);
+		x = TW_NPOP();
+		y = TW_NPOP();
+		TW_NPUSH(x | y);
 		break;
 
 	    case '^':
-		x = npop();
-		y = npop();
-		npush(x ^ y);
+		x = TW_NPOP();
+		y = TW_NPOP();
+		TW_NPUSH(x ^ y);
 		break;
 
 	    case '=':
-		y = npop();
-		x = npop();
-		npush(x == y);
+		y = TW_NPOP();
+		x = TW_NPOP();
+		TW_NPUSH(x == y);
 		break;
 
 	    case '<':
-		y = npop();
-		x = npop();
-		npush(x < y);
+		y = TW_NPOP();
+		x = TW_NPOP();
+		TW_NPUSH(x < y);
 		break;
 
 	    case '>':
-		y = npop();
-		x = npop();
-		npush(x > y);
+		y = TW_NPOP();
+		x = TW_NPOP();
+		TW_NPUSH(x > y);
 		break;
 
 	    case '!':
-		number = npop();
-		npush(!number);
+		number = TW_NPOP();
+		TW_NPUSH(!number);
 		break;
 
 	    case '~':
-		number = npop();
-		npush(~number);
+		number = TW_NPOP();
+		TW_NPUSH(~number);
 		break;
 
 	    case 'i':
@@ -234,7 +234,7 @@ char *tparm(string)
 		break;
 
 	    case 't':
-		x = npop();
+		x = TW_NPOP();
 		if (x)
 		{
 		    /*

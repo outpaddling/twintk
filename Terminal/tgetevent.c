@@ -50,7 +50,7 @@ int tgetevent(term_t * terminal, event_t * event)
         {
             FD_SET(MOUSE_FD(terminal->mouse), &readfds);
             fd_count =
-                MAX(fileno(terminal->fpin), MOUSE_FD(terminal->mouse)) + 1;
+                TW_MAX(fileno(terminal->fpin), MOUSE_FD(terminal->mouse)) + 1;
         } else
             fd_count = fileno(terminal->fpin) + 1;
 

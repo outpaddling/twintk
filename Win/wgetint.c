@@ -48,7 +48,7 @@ long tw_get_long(win_t * win, long incoming, long min, long max, int base,
     /*
      * Find maximum length of an input value 
      */
-    maxlen = MAX(strlen(xt_ltostrn(temp, max, base, 19)),
+    maxlen = TW_MAX(strlen(xt_ltostrn(temp, max, base, 19)),
         strlen(xt_ltostrn(temp, min, base, 19)));
 
     /*
@@ -77,7 +77,7 @@ unsigned long tw_get_ulong(win_t * win, unsigned long incoming,
     /*
      * Find maximum length of an input value 
      */
-    maxlen = MAX(strlen(xt_ltostrn(temp, max, base, 19)),
+    maxlen = TW_MAX(strlen(xt_ltostrn(temp, max, base, 19)),
         strlen(xt_ltostrn(temp, min, base, 19)));
 
     /*
@@ -112,7 +112,7 @@ void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
     if (cooked)
     {
 	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     tpush_event_mask(win->terminal);

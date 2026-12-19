@@ -6,7 +6,7 @@
 
 #define LINE_POS(c) (1 + ((c)-first_str) % (TW_LINES(win)-2))
 #define COL_POS(c)  (2 + ((c)-first_str) / (TW_LINES(win)-2) * (maxlen+1))
-#define MAX_DISPLAYED(w,ml) ( MAX((TW_COLS(w) - 4) / (ml + 1),1) *\
+#define MAX_DISPLAYED(w,ml) ( TW_MAX((TW_COLS(w) - 4) / (ml + 1),1) *\
 			    (TW_LINES(w) - 2))
 
 int
@@ -40,7 +40,7 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
     if (cooked)
     {
 	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     /*

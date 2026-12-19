@@ -36,20 +36,20 @@ int tunset_tty(term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {
-    case C_IFLAG:
+    case TW_C_IFLAG:
 	terminal->tty_mode.c_iflag &= ~mode;
 	break;
-    case C_OFLAG:
+    case TW_C_OFLAG:
 	terminal->tty_mode.c_oflag &= ~mode;
 	break;
-    case C_CFLAG:
+    case TW_C_CFLAG:
 	terminal->tty_mode.c_cflag &= ~mode;
 	break;
-    case C_LFLAG:
+    case TW_C_LFLAG:
 	terminal->tty_mode.c_lflag &= ~mode;
 	break;
 #ifdef COHERENT
-    case C_LINE:
+    case TW_C_LINE:
 	terminal->tty_mode.c_line &= ~mode;
 	break;
 #endif

@@ -49,12 +49,12 @@ struct tw_win_st
 /* tw_new_win() chooses screen_line and screen_col if given for line or col */
 #define TWC_CENTER_WIN    32767
 
-#ifndef MAX
-#define MAX(n1,n2)  ( ((n1) > (n2)) ? (n1) : (n2) )
+#ifndef TW_MAX
+#define TW_MAX(n1,n2)  ( ((n1) > (n2)) ? (n1) : (n2) )
 #endif
 
-#ifndef ABS
-#define ABS(n)      ( ((n) >= 0) ? (n) : -(n) )
+#ifndef TW_ABS
+#define TW_ABS(n)      ( ((n) >= 0) ? (n) : -(n) )
 #endif
 
 /* screen_input() related definitions */

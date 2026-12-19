@@ -23,7 +23,7 @@ int load_tinfo(char *term_name, term_t * terminal)
 {
     int fd = -1, bytes_read, num_strings, i;
     struct header header;
-    char ch, filename[PATH_MAX + 1], term_names[NAME_SIZE], *dir, *path,
+    char ch, filename[PATH_MAX + 1], term_names[TW_NAME_SIZE], *dir, *path,
         temp_path[PATH_MAX + 1] = "", message[PATH_MAX + 50];
     extern int errno;
 
@@ -69,7 +69,7 @@ int load_tinfo(char *term_name, term_t * terminal)
 
     if ((dir == NULL) || (fd == -1))
     {
-        dir = TERMINFO_DIR;
+        dir = TW_TERMINFO_DIR;
         /*
          * Work around case-insensitive filesystems by putting capitalized
          * terminal names in their own subdir
@@ -118,7 +118,7 @@ int load_tinfo(char *term_name, term_t * terminal)
     /*
      * Verify file is a terminfo binary 
      */
-    if (header.magic != TERM_MAGIC)
+    if (header.magic != TW_TERM_MAGIC)
     {
         close(fd);
         fprintf(stderr,

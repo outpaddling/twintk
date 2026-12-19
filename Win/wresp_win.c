@@ -17,7 +17,7 @@ tw_response_win(term_t * term, int line, int col, char *message[],
     for (p = buttons; *p != NULL; ++p)
 	width += strlen(*p) + 2;
     for (p = message; *p != NULL; ++p)
-	width = MAX(strlen(*p) + 8, width);
+	width = TW_MAX(strlen(*p) + 8, width);
     width = MIN(width, TCOLS(term) - 2);
     height = 6 + (p - message);
 

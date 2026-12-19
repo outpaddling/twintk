@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "twintk_image.h"
 
-void tw_idel_image(tw_image_t * image, int subwin)
+void tw_del_image(tw_image_t * image, int subwin)
 {
     int l;
 

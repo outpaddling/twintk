@@ -186,8 +186,8 @@ extern int TERM_DEBUG;
 #define TW_IAUTO_SCROLL(i)         ((i)->auto_scroll)
 #define TW_IS_SUB_IMAGE(i)         ((i)->tw_sub_image)
 
-/* tw_idel_image.c */
-void tw_idel_image (tw_image_t *image, int subwin);
+/* tw_del_image.c */
+void tw_del_image (tw_image_t *image, int subwin);
 
 /* tw_iaddc.c */
 void tw_iaddc (tw_image_t *image, int l, int c, int ch);
@@ -202,7 +202,7 @@ void tw_iclear_eol (tw_image_t *image);
 void tw_iclear_eos (tw_image_t *image);
 
 /* iclr_image.c */
-void tw_iclear_image (tw_image_t *image);
+void tw_clear_image (tw_image_t *image);
 
 /* tw_idelete_ch.c */
 void tw_idelete_ch (tw_image_t *image);

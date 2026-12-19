@@ -29,7 +29,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
     if (cooked)
     {
 	tpush_tty(term);
-	tunset_tty(term, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     tpush_event_mask(win->terminal);

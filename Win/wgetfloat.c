@@ -25,7 +25,7 @@ tw_get_double(win_t * win, double incoming, double min, double max,
      */
     maxlen = 19;
     /*
-     * MAX(strlen(xt_ltostrn(temp,max,base,19)),
+     * TW_MAX(strlen(xt_ltostrn(temp,max,base,19)),
      * strlen(xt_ltostrn(temp,min,base,19)));
      */
 
@@ -46,7 +46,7 @@ tw_get_double(win_t * win, double incoming, double min, double max,
     if (cooked)
     {
 	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     tpush_event_mask(win->terminal);

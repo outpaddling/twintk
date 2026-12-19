@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void tw_iclear_image(tw_image_t * image)
+void tw_clear_image(tw_image_t * image)
 {
     int l, c;
 

@@ -53,7 +53,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
     if (cooked)
     {
 	tpush_tty(term);
-	tunset_tty(term, C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
     tpush_event_mask(term);
     TIGNORE_EVENT(term, BUTTON_RELEASE);
@@ -71,7 +71,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
     TW_FIND_CURSOR(win, line, col);
     tw_move_to(win, line, col);
     tw_add_string(win, string, field_width);
-    tw_blank_field(win, MAX(field_width - len, 0));
+    tw_blank_field(win, TW_MAX(field_width - len, 0));
     tw_move_to(win, line, col);
 
     TIGNORE_EVENT(win->terminal, MOTION);

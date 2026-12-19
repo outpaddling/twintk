@@ -7,7 +7,7 @@ void tclear_screen(term_t * terminal)
     /*
      * Clear image 
      */
-    tw_iclear_image(&terminal->image);
+    tw_clear_image(&terminal->image);
 
     /*
      * Clear physical screen 

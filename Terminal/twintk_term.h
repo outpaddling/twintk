@@ -25,37 +25,37 @@
 #include "twintk_image.h"    /* Includes term.h and termios.h */
 #include "twintk_mouse.h"
 
-enum { C_IFLAG, C_OFLAG, C_CFLAG, C_LFLAG, C_LINE };
+enum { TW_C_IFLAG, TW_C_OFLAG, TW_C_CFLAG, TW_C_LFLAG, TW_C_LINE };
 
 /*****************/
 /* General stuff */
 
-#define TERMINFO_DIR    "share/twintk/terminfo"
+#define TW_TERMINFO_DIR    "share/twintk/terminfo"
 
-#define STACKSIZE       40
+#define TW_STACK_SIZE       40
 
-#define npush(x)    if (stack_index < STACKSIZE)\
+#define TW_NPUSH(x)    if (stack_index < TW_STACK_SIZE)\
 			stack[stack_index++].num = (x);
 
-#define npop()  ((stack_index > 0) ? stack[--stack_index].num : 0)
-#define spop()  ((stack_index > 0) ? stack[--stack_index].str : (char *) 0)
+#define TW_NPOP()  ((stack_index > 0) ? stack[--stack_index].num : 0)
+#define TW_SPOP()  ((stack_index > 0) ? stack[--stack_index].str : (char *) 0)
 
 typedef union
 {
 	int         num;
 	char        *str;
-}       stack_frame;
+}       tw_stack_frame_t;
 
-#ifndef MAX
-#define MAX(a,b)    ((a) > (b) ? (a) : (b))
+#ifndef TW_MAX
+#define TW_MAX(a,b)    ((a) > (b) ? (a) : (b))
 #endif
 
-#ifndef ABS
-#define ABS(a)      ((a) > 0 ? (a) : -(a))
+#ifndef TW_ABS
+#define TW_ABS(a)      ((a) > 0 ? (a) : -(a))
 #endif
 
-#ifndef CEIL
-#define CEIL(x) (int)((x)+1.0)
+#ifndef TW_CEIL
+#define TW_CEIL(x) (int)((x)+1.0)
 #endif
 
 /* Control chars that are modified on output in OPOST mode */
@@ -68,18 +68,13 @@ typedef union
 /******************/
 /* Terminfo stuff */
 
-#define ENV             NULL
+#define TW_ENV             NULL
 
-#define TBUFF_SIZE      4096
-#define MAX_TERM_NAME   40
+#define TW_TBUFF_SIZE      4096
+#define TW_MAX_TERM_NAME   40
 
-#define TERM_MAGIC      0432
-#define NAME_SIZE       128
-
-/* Don't change these without updating the term_t structure! */
-#define MAX_BOOLEANS    37
-#define MAX_NUMBERS     33
-#define MAX_STRINGS     392
+#define TW_TERM_MAGIC      0432
+#define TW_NAME_SIZE       128
 
 /* Terminfo binary header */
 struct header
@@ -387,14 +382,19 @@ struct winlist
 
 #define MAX_EVENT_STACK 20
 
+/* Don't change these without updating the term_t structure! */
+#define MAX_BOOLEANS    37
+#define MAX_NUMBERS     33
+#define MAX_STRINGS     392
+
 /**************************************/
 /* Terminal structure for t functions */
 
 typedef struct
 {
     /* Basic terminal characteristics */
-    char    term_type[MAX_TERM_NAME+1]; /* vt100, ansi, vp3ap, etc. */
-    char    buff[TBUFF_SIZE];
+    char    term_type[TW_MAX_TERM_NAME+1]; /* vt100, ansi, vp3ap, etc. */
+    char    buff[TW_TBUFF_SIZE];
     char    mouse_pipe[L_tmpnam+1];
     FILE    *fpin,*fpout,*fperr;
     mouse_t mouse;
@@ -427,6 +427,7 @@ typedef struct
     int     ul,up,ur,ri,lr,lo,ll,le;
     
     /* Terminfo capabilities */
+    /* Don't add or delete fields below without updating the constants above! */
     boolean auto_left_margin;
     boolean auto_right_margin;
     boolean no_esc_ctlc;
