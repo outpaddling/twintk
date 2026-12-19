@@ -44,7 +44,7 @@ tredraw_line_leave_cursor(term_t * terminal, int line, int leftcol,
     int rightcol)
 {
     unsigned char *cptr, *endcptr;
-    attr_t *attrptr;
+    tw_attr_t *attrptr;
     int current_mode, current_fg, current_bg;
 
     tmove_to(terminal, line, leftcol);

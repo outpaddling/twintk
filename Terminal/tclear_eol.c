@@ -14,7 +14,7 @@ void tclear_eol(term_t * terminal)
     if ((terminal->clr_eol != NULL) && (!TCOLOR_TERM(terminal) ||
             terminal->back_color_erase))
         /*
-         * || (TCUR_BACKGROUND(terminal) == BLACK)) )
+         * || (TCUR_BACKGROUND(terminal) == TW_BLACK)) )
          */
     {
         raw_print(terminal, terminal->clr_eol);

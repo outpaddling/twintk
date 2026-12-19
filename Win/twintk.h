@@ -6,9 +6,9 @@
 
 typedef struct
 {
-    attr_t      normal;
-    attr_t      highlight;
-}   tw_attr_t;
+    tw_attr_t      normal;
+    tw_attr_t      highlight;
+}   tw_tw_attr_t;
 
 /* Window stuff */
 /* win_t typedefed in direct.h for winlist */
@@ -30,8 +30,8 @@ struct tw_win_st
     win_t   *lscroll_bar;
     term_t *terminal;           /* Link to parent terminal */
     int traits;            /* Window traits */
-    tw_attr_t  win_attr;          /* Parameters to use for menus, etc. */
-    image_t image;
+    tw_tw_attr_t  win_attr;          /* Parameters to use for menus, etc. */
+    tw_image_t image;
 };
 
 /* tw_get_item stuff */
@@ -216,10 +216,10 @@ extern int TWC_WIN_DEBUG;
 #define TW_SET_TRAIT(win,t)       ((win)->traits |= (t))
 #define TW_UNSET_TRAIT(win,t)     ((win)->traits &= ~(t))
 
-#define TW_HAS_SHADOW(win)        ((win)->traits & SHADOW)
-#define TW_HAS_OUTBORDER(win)     ((win)->traits & OUT_BORDER)
-#define TW_NO_COLOR(win)          ((win)->traits & NO_COLOR)
-#define TW_NO_ACS(win)            ((win)->traits & NO_ACS)
+#define TW_HAS_SHADOW(win)        ((win)->traits & TW_IMAGE_SHADOW)
+#define TW_HAS_OUTBORDER(win)     ((win)->traits & TW_IMAGE_OUT_BORDER)
+#define TW_NO_COLOR(win)          ((win)->traits & TW_IMAGE_NO_COLOR)
+#define TW_NO_ACS(win)            ((win)->traits & TW_IMAGE_NO_ACS)
 
 #define TW_IS_SUBWIN(win)         ((win)->parent_win != NULL)
 
@@ -290,14 +290,14 @@ extern int TWC_WIN_DEBUG;
 
 /* Quick scroll bars for windows with an inner border */
 #define TW_NEW_RIGHT_SCROLL_BAR(win)\
-	    ((win)->rscroll_bar = tw_sub_win(win, TW_LINES(win) - 2, 1, 1, TW_COLS(win)-1, NO_AUTO_SCROLL))
+	    ((win)->rscroll_bar = tw_sub_win(win, TW_LINES(win) - 2, 1, 1, TW_COLS(win)-1, TW_IMAGE_NO_AUTO_SCROLL))
 #define TW_NEW_BOTTOM_SCROLL_BAR(win)\
-	    ((win)->bscroll_bar = tw_sub_win(win, 1, TW_COLS(win)-2, TW_LINES(win)-1, 1, NO_AUTO_SCROLL))
+	    ((win)->bscroll_bar = tw_sub_win(win, 1, TW_COLS(win)-2, TW_LINES(win)-1, 1, TW_IMAGE_NO_AUTO_SCROLL))
 
 #define TW_NEW_LEFT_SCROLL_BAR(win)\
-	    ((win)->lscroll_bar = tw_sub_win(win, TW_LINES(win) - 2, 1, 1, 0, NO_AUTO_SCROLL))
+	    ((win)->lscroll_bar = tw_sub_win(win, TW_LINES(win) - 2, 1, 1, 0, TW_IMAGE_NO_AUTO_SCROLL))
 #define TW_NEW_TOP_SCROLL_BAR(win)\
-	    ((win)->tscroll_bar = tw_sub_win(win, 1, TW_COLS(win)-2, 0, 1, NO_AUTO_SCROLL))
+	    ((win)->tscroll_bar = tw_sub_win(win, 1, TW_COLS(win)-2, 0, 1, TW_IMAGE_NO_AUTO_SCROLL))
 
 /* del_win.c */
 void tw_del_win(win_t **win);
@@ -405,7 +405,7 @@ void tw_insert_line(win_t *win);
 /* wlist_win.c */
 void tw_list_win(win_t *win, int parent_line, int parent_col);
 /* wmenu.c */
-win_t *tw_menu(term_t *terminal, int row, int col, char *text[], border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
+win_t *tw_menu(term_t *terminal, int row, int col, char *text[], tw_border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
 /* wmouseinwin.c */
 int tw_mouse_in_win(win_t *win, win_t *event_win, event_t *event);
 /* wmove_down.c */
@@ -441,7 +441,7 @@ void tw_redraw_all(term_t *terminal);
 void tw_redraw_line(win_t *win, int line, int leftcol, int rightcol);
 void tw_redraw_line_leave_cursor(win_t *win, int line, int leftcol, int rightcol);
 /* wresp_win.c */
-int tw_response_win(term_t *term, int line, int col, char *message[], char *buttons[], int extra_flags, border_t *border);
+int tw_response_win(term_t *term, int line, int col, char *message[], char *buttons[], int extra_flags, tw_border_t *border);
 /* wrestore.c */
 void tw_restore(win_t *win, int topline, int leftcol, int bottomline, int rightcol);
 /* wrestore_lin.c */

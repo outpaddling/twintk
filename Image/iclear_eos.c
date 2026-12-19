@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void iclear_eos(image_t * image)
+void iclear_eos(tw_image_t * image)
 {
     int l, c;
 

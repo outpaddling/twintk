@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void inext_line(image_t * image)
+void inext_line(tw_image_t * image)
 {
     if (image->cur_line == image->scroll_bottom)
     {

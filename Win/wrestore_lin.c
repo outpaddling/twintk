@@ -15,7 +15,7 @@ void
 tw_restore_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
 {
     unsigned char *char_ptr, *last_char_ptr, *tchar_ptr;
-    attr_t *attr_ptr, *last_attr_ptr, *tattr_ptr;
+    tw_attr_t *attr_ptr, *last_attr_ptr, *tattr_ptr;
     term_t *terminal;
 
     terminal = win->terminal;

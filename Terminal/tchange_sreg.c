@@ -27,5 +27,5 @@ int tchange_scroll_region(term_t * terminal, int top, int bottom)
      * Change image 
      */
     ichange_scroll_region(&terminal->image, top, bottom);
-    return (SUCCESS);
+    return (TW_SUCCESS);
 }

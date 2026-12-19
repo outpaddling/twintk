@@ -37,9 +37,9 @@ int     main()
     
     tclear_screen(terminal);
     tmove_to(terminal,12,35);
-    tset_modes(terminal,BLINK_MODE);
+    tset_modes(terminal,TW_MODE_BLINK);
     tputs(terminal,"Hello, world!");
-    tset_modes(terminal,NORMAL_MODE);
+    tset_modes(terminal,TW_MODE_NORMAL);
     tgetc(terminal);
     return(0);
 }

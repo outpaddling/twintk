@@ -10,7 +10,7 @@ void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 {
     int c, ch;
     term_t *terminal = win->terminal;
-    image_t *image = &win->image;
+    tw_image_t *image = &win->image;
 
     if (TCOLOR_TERM(terminal) && !TW_NO_COLOR(win))
     {
@@ -35,16 +35,16 @@ void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 	int mode;
 
 	if (THAS_REVERSE_MODE(terminal))
-	    mode = REVERSE_MODE;
+	    mode = TW_MODE_REVERSE;
 	else
-	    mode = HIGHLIGHT_MODE;
+	    mode = TW_MODE_HIGHLIGHT;
 
 	ISET_MODES(image, mode);
 	for (c = 0; text[c] != '\0'; ++c)
 	{
 	    if (text[c] == '.')
 	    {
-		ISET_MODES(image, BOLD_MODE);
+		ISET_MODES(image, TW_MODE_BOLD);
 		if (islower(ch = text[++c]))
 		    ch = toupper(ch);
 		iputc(image, ch);

@@ -40,9 +40,9 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
      * Create subwindows with same attributes, minus drop tw_shadows 
      */
     names_win = tw_sub_win(win, TW_LINES(win) - 8,
-        TW_COLS(win) - 20, 1, 1, NO_AUTO_SCROLL);
+        TW_COLS(win) - 20, 1, 1, TW_IMAGE_NO_AUTO_SCROLL);
     dirs_win = tw_sub_win(win, TW_LINES(win) - 8, 18, 1,
-        TW_COLS(win) - 19, NO_AUTO_SCROLL);
+        TW_COLS(win) - 19, TW_IMAGE_NO_AUTO_SCROLL);
     /*
      * Give subwindows the same default attributes as the main window 
      */
@@ -68,14 +68,14 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
 	tw_set_background(dirs_win, TW_CUR_BACKGROUND(win));
     } else if (THAS_REVERSE_MODE(win->terminal))
     {
-	TW_SET_MODES(win, REVERSE_MODE);
-	TW_SET_MODES(names_win, REVERSE_MODE);
-	TW_SET_MODES(dirs_win, REVERSE_MODE);
+	TW_SET_MODES(win, TW_MODE_REVERSE);
+	TW_SET_MODES(names_win, TW_MODE_REVERSE);
+	TW_SET_MODES(dirs_win, TW_MODE_REVERSE);
     } else
     {
-	TW_SET_MODES(win, HIGHLIGHT_MODE);
-	TW_SET_MODES(names_win, HIGHLIGHT_MODE);
-	TW_SET_MODES(dirs_win, HIGHLIGHT_MODE);
+	TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
+	TW_SET_MODES(names_win, TW_MODE_HIGHLIGHT);
+	TW_SET_MODES(dirs_win, TW_MODE_HIGHLIGHT);
     }
     iclear_image(&win->image);
     /*

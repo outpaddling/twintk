@@ -12,9 +12,9 @@ void tw_draw_button(win_t * win, int line, int col, char *button)
     while (!isalnum(*button) && (*button != '\0'))
 	tw_putc(win, *button++);
     if (THAS_UNDERLINE_MODE(win->terminal))
-	TW_SET_MODES(win, save | UNDERLINE_MODE);
+	TW_SET_MODES(win, save | TW_MODE_UNDERLINE);
     else
-	TW_SET_MODES(win, save | BOLD_MODE);
+	TW_SET_MODES(win, save | TW_MODE_BOLD);
     tw_putc(win, *button++);
     TW_SET_MODES(win, save);
     while (*button != '\0')
@@ -51,7 +51,7 @@ int tw_button_response(win_t * win, int button_line, char *buttons[])
      */
     center = TW_COLS(win) / 2;
     first_col = center - total_len / 2;
-    TW_SET_MODES(win, REVERSE_MODE);
+    TW_SET_MODES(win, TW_MODE_REVERSE);
     for (c = 1; (buttons[c] != NULL) && (c < MAX_BUTTONS); ++c)
 	tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
 
@@ -63,13 +63,13 @@ int tw_button_response(win_t * win, int button_line, char *buttons[])
     TIGNORE_EVENT(win->terminal, MOTION);
     do
     {
-	TW_SET_MODES(win, NORMAL_MODE);
+	TW_SET_MODES(win, TW_MODE_NORMAL);
 	tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
 
 	TW_CURSOR_INVISIBLE(win);
 	ch = tw_get_event(win, &event);
 	TW_CURSOR_NORMAL(win);
-	TW_SET_MODES(win, REVERSE_MODE);
+	TW_SET_MODES(win, TW_MODE_REVERSE);
 
 	/*
 	 * slackware 3.2 isupper() doesn't verify isascii 

@@ -15,7 +15,7 @@ int tw_print_at(win, line, col, format)
     char temp[1024];
     int numchars;
 
-    if (tw_move_to(win, line, col) == SUCCESS)
+    if (tw_move_to(win, line, col) == TW_SUCCESS)
     {
 	va_start(list, format);
 	numchars = vsnprintf(temp, 1024, format, list);

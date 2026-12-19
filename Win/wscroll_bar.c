@@ -4,9 +4,9 @@ void tw_draw_scroll_bar(win_t * bar_win)
 {
     int line, col;
 
-    tw_set_foreground(bar_win, WHITE);
-    tw_set_background(bar_win, BLACK);
-    TW_SET_MODES(bar_win, ACS_MODE);
+    tw_set_foreground(bar_win, TW_WHITE);
+    tw_set_background(bar_win, TW_BLACK);
+    TW_SET_MODES(bar_win, TW_MODE_ACS);
 
     if (TW_LINES(bar_win) == 1) /* Horizontal */
     {
@@ -43,7 +43,7 @@ int tw_move_scroll_bar(win_t * bar_win, int numerator, int denominator)
 
     if (numerator < denominator)
     {
-	TW_SET_MODES(bar_win, ACS_MODE);
+	TW_SET_MODES(bar_win, TW_MODE_ACS);
 	if (TW_LINES(bar_win) == 1)     /* Horizontal */
 	{
 	    pos = TW_HBAR_POS(bar_win, numerator, denominator);
@@ -69,9 +69,9 @@ int tw_move_scroll_bar(win_t * bar_win, int numerator, int denominator)
 		TW_RESTORE_WIN(bar_win);        /* Shouldn't be needed! */
 	    }
 	}
-	status = SUCCESS;
+	status = TW_SUCCESS;
     } else
-	status = FAILURE;
+	status = TW_FAILURE;
     return status;
 }
 
@@ -83,7 +83,7 @@ void tw_draw_block(win_t * win)
     if (block_ch == (ACS_MISSING | ' '))
     {
 	modes = TW_CUR_MODES(win);
-	TW_SET_MODES(win, modes | REVERSE_MODE);
+	TW_SET_MODES(win, modes | TW_MODE_REVERSE);
 	tw_putc(win, block_ch);
 	TW_FLUSH_OUT(win);
 	TW_SET_MODES(win, modes);

@@ -21,7 +21,7 @@ win_t *tw_new_win(term_t * terminal,    /* The terminal in which the window shou
      * Shut off shadow and outborder for shadow or border win
      * to avoid problems with TW_REDRAW_WIN() 
      */
-    int shadow_traits = (traits & ~(SHADOW | OUT_BORDER)) | NO_AUTO_SCROLL;
+    int shadow_traits = (traits & ~(TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER)) | TW_IMAGE_NO_AUTO_SCROLL;
 
     /*
      * Check for special position specifiers 
@@ -31,19 +31,19 @@ win_t *tw_new_win(term_t * terminal,    /* The terminal in which the window shou
     border_col =
         screen_col == TWC_CENTER_WIN ? TWC_CENTER_WIN : screen_col - 1;
 
-    switch (traits & (SHADOW | OUT_BORDER))
+    switch (traits & (TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER))
     {
-    case SHADOW | OUT_BORDER:
+    case TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER:
 	temp_win = simple_win(terminal, lines + 3, cols + 3,
 	    border_line, border_col, shadow_traits);
 	win = tw_sub_win(temp_win, lines, cols, 1, 1, traits);
 	break;
-    case OUT_BORDER:
+    case TW_IMAGE_OUT_BORDER:
 	temp_win = simple_win(terminal, lines + 2, cols + 2,
 	    border_line, border_col, shadow_traits);
 	win = tw_sub_win(temp_win, lines, cols, 1, 1, traits);
 	break;
-    case SHADOW:
+    case TW_IMAGE_SHADOW:
 	temp_win = simple_win(terminal, lines + 1, cols + 1,
 	    screen_line, screen_col, shadow_traits);
 	win = tw_sub_win(temp_win, lines, cols, 0, 0, traits);
@@ -168,19 +168,19 @@ check_position(int *line_ptr, int *col_ptr, int lines, int cols,
 
 void default_win_attr(win_t * win)
 {
-    win->win_attr.normal.foreground = WHITE;
-    win->win_attr.normal.background = BLACK;
-    win->win_attr.highlight.foreground = BLUE;
-    win->win_attr.highlight.background = BLACK;
+    win->win_attr.normal.foreground = TW_WHITE;
+    win->win_attr.normal.background = TW_BLACK;
+    win->win_attr.highlight.foreground = TW_BLUE;
+    win->win_attr.highlight.background = TW_BLACK;
 
     if (THAS_BOLD_MODE(win->terminal))
-	win->win_attr.normal.mode = BOLD_MODE;
+	win->win_attr.normal.mode = TW_MODE_BOLD;
     else
-	win->win_attr.normal.mode = NORMAL_MODE;
+	win->win_attr.normal.mode = TW_MODE_NORMAL;
     if (THAS_REVERSE_MODE(win->terminal))
-	win->win_attr.highlight.mode = REVERSE_MODE;
+	win->win_attr.highlight.mode = TW_MODE_REVERSE;
     else
-	win->win_attr.highlight.mode = HIGHLIGHT_MODE;
+	win->win_attr.highlight.mode = TW_MODE_HIGHLIGHT;
 }
 
 

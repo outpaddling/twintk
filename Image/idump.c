@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk_image.h"
 
-void idump(image_t * image)
+void idump(tw_image_t * image)
 {
     fprintf(stderr, "buff=%p\n,attr=%p\n", image->buff, image->attr);
     fprintf(stderr, "lines=%d\ncols=%d\ncur_line=%d\ncur_col=%d\n",

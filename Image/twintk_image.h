@@ -4,27 +4,27 @@
 
 #define __IMAGE_H__
 
-#define SUCCESS 0
-#define FAILURE -1
+#define TW_SUCCESS 0
+#define TW_FAILURE -1
 
 #ifndef MIN
 #define MIN(a,b)    ((a) < (b) ? (a) : (b))
 #endif
 
-#ifndef MALLOC
-#define MALLOC(nelem,type)   (type *)malloc(nelem*sizeof(type))
+#ifndef TW_MALLOC
+#define TW_MALLOC(nelem,type)   (type *)malloc(nelem*sizeof(type))
 #endif
 
-#ifndef REALLOC
-#define REALLOC(ptr,nelem,type) ((type *)realloc((ptr),(nelem)*sizeof(type)))
+#ifndef TW_REALLOC
+#define TW_REALLOC(ptr,nelem,type) ((type *)realloc((ptr),(nelem)*sizeof(type)))
 #endif
 
-#ifndef FALSE
-#define FALSE 0
+#ifndef TW_FALSE
+#define TW_FALSE 0
 #endif
 
-#ifndef TRUE
-#define TRUE -1     /* All bits 1 */
+#ifndef TW_TRUE
+#define TW_TRUE -1     /* All bits 1 */
 #endif
 
 typedef int boolean;
@@ -34,14 +34,14 @@ typedef struct
     short  mode;           /* Underline, bright, etc. */
     char   foreground;     /* Foreground color */
     char   background;     /* Background color */
-}   attr_t;
+}   tw_attr_t;
 
-typedef struct node_st node_t;
+typedef struct tw_node_st tw_node_t;
 
-struct node_st
+struct tw_node_st
 {   
     struct termios  mode;
-    node_t          *next;
+    tw_node_t          *next;
 };
 
 /* upper_left should be first and right_tee last to stay compatible
@@ -59,24 +59,24 @@ typedef struct
     unsigned char   divider;
     unsigned char   left_tee;
     unsigned char   right_tee;      /* Keep this one last for looping. */
-}   border_t;
+}   tw_border_t;
 
-#define UPPER_LEFT(b)   ((b)->upper_left)
-#define UPPER(b)        ((b)->upper)
-#define UPPER_RIGHT(b)  ((b)->upper_right)
-#define RIGHT(b)        ((b)->right)
-#define LOWER_RIGHT(b)  ((b)->lower_right)
-#define LOWER(b)        ((b)->lower)
-#define LOWER_LEFT(b)   ((b)->lower_left)
-#define LEFT(b)         ((b)->left)
-#define DIVIDER(b)      ((b)->divider)
-#define LEFT_TEE(b)     ((b)->left_tee)
-#define RIGHT_TEE(b)    ((b)->right_tee)
+#define TW_BORDER_UPPER_LEFT(b)   ((b)->upper_left)
+#define TW_BORDER_UPPER(b)        ((b)->upper)
+#define TW_BORDER_UPPER_RIGHT(b)  ((b)->upper_right)
+#define TW_BORDER_RIGHT(b)        ((b)->right)
+#define TW_BORDER_LOWER_RIGHT(b)  ((b)->lower_right)
+#define TW_BORDER_LOWER(b)        ((b)->lower)
+#define TW_BORDER_LOWER_LEFT(b)   ((b)->lower_left)
+#define TW_BORDER_LEFT(b)         ((b)->left)
+#define TW_BORDER_DIVIDER(b)      ((b)->divider)
+#define TW_BORDER_LEFT_TEE(b)     ((b)->left_tee)
+#define TW_BORDER_RIGHT_TEE(b)    ((b)->right_tee)
 
 typedef struct
 {
     unsigned char   **buff;     /* 2-D array for screen image */
-    attr_t          **attr;
+    tw_attr_t          **attr;
 
     int    lines;               /* terminal screen/window dimensions */
     int    cols;
@@ -87,13 +87,13 @@ typedef struct
     int    scroll_top;          /* Scroll region */
     int    scroll_bottom;
 
-    border_t    border;         /* Border characters ASCII codes */
-    attr_t      cur_attr;       /* Current color and attributes */
+    tw_border_t    border;         /* Border characters ASCII codes */
+    tw_attr_t      cur_attr;       /* Current color and attributes */
     boolean     auto_scroll;    /* Scroll when bottom right reached */
     boolean     insert_mode;    /* Enable insert mode */
     boolean     wrap_on;        /* Enable wraparound right edge */
     boolean     sub_image;      /* Image is a sub image */
-}   image_t;
+}   tw_image_t;
 
 extern int TERM_DEBUG;
 
@@ -102,58 +102,58 @@ extern int TERM_DEBUG;
  **********************/
 
 /* Color */
-#define BLACK   0
-#define RED     1
-#define GREEN   2
-#define YELLOW  3
-#define BLUE    4
-#define MAGENTA 5
-#define CYAN    6
-#define WHITE   7
+#define TW_BLACK   0
+#define TW_RED     1
+#define TW_GREEN   2
+#define TW_YELLOW  3
+#define TW_BLUE    4
+#define TW_MAGENTA 5
+#define TW_CYAN    6
+#define TW_WHITE   7
 
 /* Window and image traits */
-#define PLAIN             0x0000
-#define NO_AUTO_SCROLL    0x0001
-#define NO_WRAP           0x0002
-#define INSERT_MODE       0x0004
-#define OUT_BORDER        0x0008
-#define IN_BORDER         0x0010
-#define SHADOW            0x0020
-#define NO_ACS            0x0040
-#define NO_COLOR          0x0080
+#define TW_IMAGE_PLAIN             0x0000
+#define TW_IMAGE_NO_AUTO_SCROLL    0x0001
+#define TW_IMAGE_NO_WRAP           0x0002
+#define TW_IMAGE_INSERT_MODE       0x0004
+#define TW_IMAGE_OUT_BORDER        0x0008
+#define TW_IMAGE_IN_BORDER         0x0010
+#define TW_IMAGE_SHADOW            0x0020
+#define TW_IMAGE_NO_ACS            0x0040
+#define TW_IMAGE_NO_COLOR          0x0080
 
-#define BOOL_TO_NO_AUTO_SCROLL(b)  ((b!=0)*NO_AUTO_SCROLL)
-#define BOOL_TO_NO_WRAP(b)         ((b!=0)*NO_WRAP)
-#define BOOL_TO_NO_ACS(b)          ((b!=0)*NO_ACS)
-#define BOOL_TO_NO_COLOR(b)        ((b!=0)*NO_COLOR)
+#define TW_BOOL_TO_NO_AUTO_SCROLL(b)  ((b!=0)*TW_IMAGE_NO_AUTO_SCROLL)
+#define TW_BOOL_TO_NO_WRAP(b)         ((b!=0)*TW_IMAGE_NO_WRAP)
+#define TW_BOOL_TO_NO_ACS(b)          ((b!=0)*TW_IMAGE_NO_ACS)
+#define TW_BOOL_TO_NO_COLOR(b)        ((b!=0)*TW_IMAGE_NO_COLOR)
 
-/* Attributes.  draw_modes_bar() depends on NORMAL_MODE being first and
-   HIGHLIGHT_MODE last */
-#define NORMAL_MODE      0x0001
-#define BLINK_MODE       0x0002
-#define REVERSE_MODE     0x0004
-#define BRIGHT_MODE      0x0008
-#define HALF_BRIGHT_MODE 0x0010
-#define UNDERLINE_MODE   0x0020
-#define STANDOUT_MODE    0x0040
-#define HIGHLIGHT_MODE   0x0080
-#define ACS_MODE         0x0100
+/* Attributes.  draw_modes_bar() depends on TW_MODE_NORMAL being first and
+   TW_MODE_HIGHLIGHT last */
+#define TW_MODE_NORMAL      0x0001
+#define TW_MODE_BLINK       0x0002
+#define TW_MODE_REVERSE     0x0004
+#define TW_MODE_BRIGHT      0x0008
+#define TW_MODE_HALF_BRIGHT 0x0010
+#define TW_MODE_UNDERLINE   0x0020
+#define TW_MODE_STANDOUT    0x0040
+#define TW_MODE_HIGHLIGHT   0x0080
+#define TW_MODE_ACS         0x0100
 
 /* Bit masks for terminfo ncv (no color video capability) */
-#define NCV_STANDOUT      0x01
-#define NCV_UNDERLINE     0x02
-#define NCV_REVERSE       0x04
-#define NCV_BLINK         0x08
-#define NCV_DIM           0x10
-#define NCV_BOLD          0x20
-#define NCV_INVIS         0x40
-#define NCV_PROTECT       0x80
-#define NCV_ACS           0x100
+#define TW_NCV_STANDOUT      0x01
+#define TW_NCV_UNDERLINE     0x02
+#define TW_NCV_REVERSE       0x04
+#define TW_NCV_BLINK         0x08
+#define TW_NCV_DIM           0x10
+#define TW_NCV_BOLD          0x20
+#define TW_NCV_INVIS         0x40
+#define TW_NCV_PROTECT       0x80
+#define TW_NCV_ACS           0x100
 
 /* Synonyms */
-#define BOLD_MODE        BRIGHT_MODE
-#define DIM_MODE         HALF_BRIGHT_MODE
-#define FLASH_MODE       BLINK_MODE
+#define TW_MODE_BOLD        TW_MODE_BRIGHT
+#define TW_MODE_DIM         TW_MODE_HALF_BRIGHT
+#define TW_MODE_FLASH       TW_MODE_BLINK
 
 #define ISET_FOREGROUND(i,c)     ((i)->cur_attr.foreground = (c))
 #define ISET_BACKGROUND(i,c)     ((i)->cur_attr.background = (c))
@@ -187,67 +187,67 @@ extern int TERM_DEBUG;
 #define IS_SUB_IMAGE(i)         ((i)->sub_image)
 
 /* ti_del_image.c */
-void ti_del_image (image_t *image, int subwin);
+void ti_del_image (tw_image_t *image, int subwin);
 
 /* iaddc.c */
-void iaddc (image_t *image, int l, int c, int ch);
+void iaddc (tw_image_t *image, int l, int c, int ch);
 
 /* ichange_sreg.c */
-int ichange_scroll_region (image_t *image, int top, int bottom);
+int ichange_scroll_region (tw_image_t *image, int top, int bottom);
 
 /* iclear_eol.c */
-void iclear_eol (image_t *image);
+void iclear_eol (tw_image_t *image);
 
 /* iclear_eos.c */
-void iclear_eos (image_t *image);
+void iclear_eos (tw_image_t *image);
 
 /* iclr_image.c */
-void iclear_image (image_t *image);
+void iclear_image (tw_image_t *image);
 
 /* idelete_ch.c */
-void idelete_ch (image_t *image);
+void idelete_ch (tw_image_t *image);
 
 /* idump.c */
-void idump (image_t *image);
+void idump (tw_image_t *image);
 
 /* iinsert_ch.c */
-void iinsert_ch (image_t *image, int ch);
+void iinsert_ch (tw_image_t *image, int ch);
 
 /* imove_down.c */
-int imove_down (image_t *image);
+int imove_down (tw_image_t *image);
 
 /* imove_left.c */
-int imove_left (image_t *image);
+int imove_left (tw_image_t *image);
 
 /* imove_right.c */
-int imove_right (image_t *image);
+int imove_right (tw_image_t *image);
 
 /* imove_to.c */
-int imove_to (image_t *image, int line, int col);
+int imove_to (tw_image_t *image, int line, int col);
 
 /* imove_up.c */
-int imove_up (image_t *image);
+int imove_up (tw_image_t *image);
 
 /* inext_line.c */
-void inext_line (image_t *image);
+void inext_line (tw_image_t *image);
 
 /* init_image.c */
-void init_image (image_t *image, int lines, int cols, int traits);
+void init_image (tw_image_t *image, int lines, int cols, int traits);
 
 /* iputc.c */
-void iputc (image_t *image, int ch);
+void iputc (tw_image_t *image, int ch);
 
 /* iputs.c */
-void iputs (image_t *image, char *str);
+void iputs (tw_image_t *image, char *str);
 
 /* iscroll_for.c */
-void iscroll_forward (image_t *image, int topline, int bottomline);
+void iscroll_forward (tw_image_t *image, int topline, int bottomline);
 
 /* iscroll_rev.c */
-void iscroll_reverse (image_t *image, int topline, int bottomline);
+void iscroll_reverse (tw_image_t *image, int topline, int bottomline);
 
 /* new_image.c */
-void new_image (image_t *image, int lines, int cols, int traits);
+void new_image (tw_image_t *image, int lines, int cols, int traits);
 
 /* sub_image.c */
-void sub_image (image_t *parent_image, image_t *image, int lines, int cols, int parent_line, int parent_col, int traits);
+void sub_image (tw_image_t *parent_image, tw_image_t *image, int lines, int cols, int parent_line, int parent_col, int traits);

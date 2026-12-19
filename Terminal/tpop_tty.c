@@ -39,7 +39,7 @@
 
 int tpop_tty(term_t * terminal)
 {
-    node_t *temp;
+    tw_node_t *temp;
     int stat;
 
     if (terminal->mode_stack != NULL)
@@ -58,6 +58,6 @@ int tpop_tty(term_t * terminal)
     } else
     {
 	fprintf(stderr, "tpop_tty(): Stack empty!");
-	return (FAILURE);
+	return (TW_FAILURE);
     }
 }

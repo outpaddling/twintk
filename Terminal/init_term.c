@@ -27,7 +27,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Allocate terminal structure 
      */
-    if ((terminal = MALLOC(1, term_t)) == NULL)
+    if ((terminal = TW_MALLOC(1, term_t)) == NULL)
     {
         fprintf(stderr, "init_term(): Cannot allocate structure.\n");
         exit(EX_UNAVAILABLE);
@@ -117,7 +117,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     INIT_MOUSE(terminal->mouse);
     terminal->mouse_pid = -1;
     *terminal->mouse_pipe = '\0';
-    terminal->mouse_pointer_visible = TRUE;
+    terminal->mouse_pointer_visible = TW_TRUE;
 
     /*
      * Init mouse position 
@@ -131,14 +131,14 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      * Init keymap 
      */
     terminal->max_keys = INITIAL_KEYS;
-    terminal->keymap = MALLOC(terminal->max_keys, sequ_t);
+    terminal->keymap = TW_MALLOC(terminal->max_keys, sequ_t);
 
     /*
      * Init input mask 
      */
     TSELECT_INPUT(terminal, KEY_PRESS | BUTTON_PRESS | BUTTON_RELEASE);
 
-    if ((buff = MALLOC(TBUFF_SIZE, char)) == NULL)
+    if ((buff = TW_MALLOC(TBUFF_SIZE, char)) == NULL)
     {
         fprintf(fperr, "init_term(): Cannot malloc output buffer.\n");
         exit(1);
@@ -163,8 +163,8 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Set terminal to white on black 
      */
-    tset_foreground(terminal, WHITE);
-    tset_background(terminal, BLACK);
+    tset_foreground(terminal, TW_WHITE);
+    tset_background(terminal, TW_BLACK);
 
     TENABLE_ACS(terminal);
     return (terminal);
@@ -258,15 +258,15 @@ void resize_terminal(term_t * terminal)
     {
         if (ioctl(1, TIOCGWINSZ, &wsize) != -1)
         {
-            still_no_size = FALSE;
+            still_no_size = TW_FALSE;
             if (wsize.ws_row)
                 terminal->lines = wsize.ws_row;
             if (wsize.ws_col)
                 terminal->columns = wsize.ws_col;
         } else
-            still_no_size = TRUE;
+            still_no_size = TW_TRUE;
     } else
-        still_no_size = FALSE;
+        still_no_size = TW_FALSE;
 
     /*
      * Check TERMCAP variable for xterm size.  This is the least reliable
@@ -286,6 +286,6 @@ void resize_terminal(term_t * terminal)
     /*
      * Set up screen image buffer 
      */
-    new_image(&terminal->image, terminal->lines, terminal->columns, PLAIN);
+    new_image(&terminal->image, terminal->lines, terminal->columns, TW_IMAGE_PLAIN);
     ISET_AUTO_SCROLL(&terminal->image);
 }

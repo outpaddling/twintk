@@ -8,7 +8,7 @@ int tw_move_to(win_t * win, int line, int col)
     /*
      * Move virtual cursor 
      */
-    if ((stat = imove_to(&win->image, line, col)) == SUCCESS)
+    if ((stat = imove_to(&win->image, line, col)) == TW_SUCCESS)
     {
 	/*
 	 * Move physical cursor 

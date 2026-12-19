@@ -11,25 +11,25 @@ int     main(int argc,char *argv[])
 	return 1;
     }
     
-    tset_modes(terminal, NORMAL_MODE);
-    tset_foreground(terminal, WHITE);
-    tset_background(terminal, BLUE);
+    tset_modes(terminal, TW_MODE_NORMAL);
+    tset_foreground(terminal, TW_WHITE);
+    tset_background(terminal, TW_BLUE);
     tclear_screen(terminal);
     tgetc(terminal);
     
-    tset_foreground(terminal, WHITE);
-    tset_background(terminal, GREEN);
+    tset_foreground(terminal, TW_WHITE);
+    tset_background(terminal, TW_GREEN);
     tclear_screen(terminal);
     tgetc(terminal);
     
-    tset_foreground(terminal, WHITE);
-    tset_background(terminal, BLACK);
+    tset_foreground(terminal, TW_WHITE);
+    tset_background(terminal, TW_BLACK);
     tclear_screen(terminal);
     tputs(terminal, "Hello, world!");
     tgetc(terminal);
     
-    tset_foreground(terminal, BLACK);
-    tset_background(terminal, WHITE);
+    tset_foreground(terminal, TW_BLACK);
+    tset_background(terminal, TW_WHITE);
     tclear_screen(terminal);
     tputs(terminal, "Hello, world!");
     tgetc(terminal);

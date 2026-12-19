@@ -15,7 +15,7 @@ void tclear_screen(term_t * terminal)
     if ((terminal->clear_screen != NULL) && (terminal->back_color_erase ||
             !TCOLOR_TERM(terminal)))
         /*
-         * || (TCUR_BACKGROUND(terminal) == BLACK)) )
+         * || (TCUR_BACKGROUND(terminal) == TW_BLACK)) )
          */
     {
         raw_print(terminal, terminal->clear_screen);

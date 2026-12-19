@@ -36,17 +36,17 @@ int tmove_to(term_t * terminal, int line, int col)
 
     /*
      * if ( (TCUR_LINE(terminal) == line) && (TCUR_COL(terminal) == col) )
-     * return SUCCESS;
+     * return TW_SUCCESS;
      */
 
     if (terminal->cursor_address != NULL)
     {
-	if ((stat = imove_to(&terminal->image, line, col)) == SUCCESS)
+	if ((stat = imove_to(&terminal->image, line, col)) == TW_SUCCESS)
 	{
 	    if (!terminal->move_standout_mode)
 	    {
 		old_modes = TCUR_MODES(terminal);
-		tset_modes(terminal, NORMAL_MODE);
+		tset_modes(terminal, TW_MODE_NORMAL);
 		raw_print(terminal, tparm(terminal->cursor_address, line,
 		        col));
 		tset_modes(terminal, old_modes);
@@ -77,7 +77,7 @@ int tmove_to(term_t * terminal, int line, int col)
     } else
     {
 	fprintf(stderr, "tmove_to(): Terminal cannot address cursor.\n");
-	exit(FAILURE);
+	exit(TW_FAILURE);
     }
     return stat;
 }

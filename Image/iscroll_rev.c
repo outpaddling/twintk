@@ -1,11 +1,11 @@
 #include <string.h>
 #include "twintk_image.h"
 
-void iscroll_reverse(image_t * image, int topline, int bottomline)
+void iscroll_reverse(tw_image_t * image, int topline, int bottomline)
 {
     int l, c;
     unsigned char *tempbuff;
-    attr_t *tempattr;
+    tw_attr_t *tempattr;
 
     if (!IS_SUB_IMAGE(image))
     {
@@ -27,7 +27,7 @@ void iscroll_reverse(image_t * image, int topline, int bottomline)
 	{
 	    memcpy(image->buff[l], image->buff[l - 1], image->cols);
 	    memcpy(image->attr[l], image->attr[l - 1],
-	        image->cols * sizeof(attr_t));
+	        image->cols * sizeof(tw_attr_t));
 	}
     }
 

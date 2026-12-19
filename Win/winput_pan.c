@@ -7,9 +7,9 @@
 void goto_field(win_t * win, tw_field_t * field, int original_mode)
 {
     tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));
-    if (!TNO_COLOR_VIDEO(win->terminal, NCV_BOLD))
+    if (!TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
     {
-	TW_SET_MODES(win, original_mode | BOLD_MODE);
+	TW_SET_MODES(win, original_mode | TW_MODE_BOLD);
     }
     TCURSOR_NORMAL(win->terminal);
 }
@@ -17,9 +17,9 @@ void goto_field(win_t * win, tw_field_t * field, int original_mode)
 /* FIXME: Remove after fully testing goto_field() above
 #define GOTO_FIELD(win,field)\
     tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));\
-    if ( !TNO_COLOR_VIDEO(win->terminal,NCV_BOLD) )\
+    if ( !TNO_COLOR_VIDEO(win->terminal,TW_NCV_BOLD) )\
     {\
-	TW_SET_MODES(win,original_mode|BOLD_MODE);\
+	TW_SET_MODES(win,original_mode|TW_MODE_BOLD);\
     }\
     TCURSOR_NORMAL(win->terminal)
 */
@@ -219,37 +219,37 @@ void tw_init_fields(tw_field_t fields[], int menu_str_link[], int nfields)
 	case TWC_STRING:
 	case TWC_ENUM:
 	    fields[c].temp_data.string_ptr =
-	        MALLOC(fields[c].string_len + 1, char);
+	        TW_MALLOC(fields[c].string_len + 1, char);
 	    strlcpy(fields[c].temp_data.string_ptr,
 	        fields[c].data.string_ptr, fields[c].string_len);
 	    break;
 	case TWC_LONG:
-	    fields[c].temp_data.long_ptr = MALLOC(1, long);
+	    fields[c].temp_data.long_ptr = TW_MALLOC(1, long);
 
 	    *fields[c].temp_data.long_ptr = *fields[c].data.long_ptr;
 	    break;
 	case TWC_INT:
-	    fields[c].temp_data.int_ptr = MALLOC(1, int);
+	    fields[c].temp_data.int_ptr = TW_MALLOC(1, int);
 
 	    *fields[c].temp_data.int_ptr = *fields[c].data.int_ptr;
 	    break;
 	case TWC_UINT:
-	    fields[c].temp_data.uint_ptr = MALLOC(1, unsigned int);
+	    fields[c].temp_data.uint_ptr = TW_MALLOC(1, unsigned int);
 
 	    *fields[c].temp_data.uint_ptr = *fields[c].data.uint_ptr;
 	    break;
 	case TWC_SHORT:
-	    fields[c].temp_data.short_ptr = MALLOC(1, short);
+	    fields[c].temp_data.short_ptr = TW_MALLOC(1, short);
 
 	    *fields[c].temp_data.short_ptr = *fields[c].data.short_ptr;
 	    break;
 	case TWC_FLOAT:
-	    fields[c].temp_data.float_ptr = MALLOC(1, float);
+	    fields[c].temp_data.float_ptr = TW_MALLOC(1, float);
 
 	    *fields[c].temp_data.float_ptr = *fields[c].data.float_ptr;
 	    break;
 	case TWC_DOUBLE:
-	    fields[c].temp_data.double_ptr = MALLOC(1, double);
+	    fields[c].temp_data.double_ptr = TW_MALLOC(1, double);
 
 	    *fields[c].temp_data.double_ptr = *fields[c].data.double_ptr;
 	    break;

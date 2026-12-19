@@ -7,7 +7,7 @@ int tw_dump_win(win_t * win, char *filename)
 
     fp = fopen(filename, "w");
     if (fp == NULL)
-	return FAILURE;
+	return TW_FAILURE;
     for (line = 0; line < TW_LINES(win); ++line)
     {
 	for (col = 0; col < TW_COLS(win); ++col)
@@ -15,5 +15,5 @@ int tw_dump_win(win_t * win, char *filename)
 	putc('\n', fp);
     }
     fclose(fp);
-    return SUCCESS;
+    return TW_SUCCESS;
 }

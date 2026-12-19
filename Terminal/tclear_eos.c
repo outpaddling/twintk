@@ -11,7 +11,7 @@ void tclear_eos(term_t * terminal)
     if ((terminal->clr_eos != NULL) && (terminal->back_color_erase ||
             !TCOLOR_TERM(terminal)))
         /*
-         * || (TCUR_BACKGROUND(terminal) == BLACK)) )
+         * || (TCUR_BACKGROUND(terminal) == TW_BLACK)) )
          */
     {
         /*

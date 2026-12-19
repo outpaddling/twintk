@@ -7,7 +7,7 @@ int tdump(term_t * term, char *filename)
 
     fp = fopen(filename, "w");
     if (fp == NULL)
-        return FAILURE;
+        return TW_FAILURE;
     for (line = 0; line < TLINES(term); ++line)
     {
         for (col = 0; col < TCOLS(term); ++col)
@@ -15,5 +15,5 @@ int tdump(term_t * term, char *filename)
         putc('\n', fp);
     }
     fclose(fp);
-    return SUCCESS;
+    return TW_SUCCESS;
 }

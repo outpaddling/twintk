@@ -2,14 +2,14 @@
 #include <stdlib.h>
 #include "twintk_image.h"
 
-void new_image(image_t * image, int lines, int cols, int traits)
+void new_image(tw_image_t * image, int lines, int cols, int traits)
 {
     int line;
 
     /*
      * Set up screen image buffer 
      */
-    image->buff = MALLOC(lines, unsigned char *);
+    image->buff = TW_MALLOC(lines, unsigned char *);
 
     if (image->buff == NULL)
     {
@@ -17,7 +17,7 @@ void new_image(image_t * image, int lines, int cols, int traits)
 	    lines);
 	exit(1);
     }
-    image->attr = MALLOC(lines, attr_t *);
+    image->attr = TW_MALLOC(lines, tw_attr_t *);
     if (image->attr == NULL)
     {
 	fprintf(stderr,
@@ -30,14 +30,14 @@ void new_image(image_t * image, int lines, int cols, int traits)
      */
     for (line = 0; line < lines; ++line)
     {
-	image->buff[line] = MALLOC(cols, unsigned char);
+	image->buff[line] = TW_MALLOC(cols, unsigned char);
 
 	if (image->buff[line] == NULL)
 	{
 	    fprintf(stderr, "new_image(): Cannot allocate screen buffer.\n");
 	    exit(1);
 	}
-	image->attr[line] = MALLOC(cols, attr_t);
+	image->attr[line] = TW_MALLOC(cols, tw_attr_t);
 	if (image->attr[line] == NULL)
 	{
 	    fprintf(stderr, "new_image(): Cannot allocate screen buffer.\n");

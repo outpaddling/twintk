@@ -286,7 +286,7 @@ void tdisplay_mouse_pointer(term_t * terminal)
 {
     int mouse_line = TMOUSE_LINE(terminal),
         mouse_col = TMOUSE_COL(terminal), curline, curcol;
-    int save_modes, save_fg, save_bg, use_attr, fg = WHITE, bg = BLACK, modes;
+    int save_modes, save_fg, save_bg, use_attr, fg = TW_WHITE, bg = TW_BLACK, modes;
 
     if (!terminal->mouse_pointer_visible)
         return;
@@ -303,7 +303,7 @@ void tdisplay_mouse_pointer(term_t * terminal)
     {
         fg = TFOREGROUND(terminal, mouse_line, mouse_col);
         bg = TBACKGROUND(terminal, mouse_line, mouse_col);
-        use_attr = (fg == WHITE) && (bg == BLACK);
+        use_attr = (fg == TW_WHITE) && (bg == TW_BLACK);
     } else
         use_attr = 1;
 
@@ -312,15 +312,15 @@ void tdisplay_mouse_pointer(term_t * terminal)
         save_modes = TCUR_MODES(terminal);
         if (TCOLOR_TERM(terminal))
         {
-            if (TCUR_FOREGROUND(terminal) != WHITE)
-                tset_foreground(terminal, WHITE);
-            if (TCUR_BACKGROUND(terminal) != BLACK)
-                tset_background(terminal, BLACK);
+            if (TCUR_FOREGROUND(terminal) != TW_WHITE)
+                tset_foreground(terminal, TW_WHITE);
+            if (TCUR_BACKGROUND(terminal) != TW_BLACK)
+                tset_background(terminal, TW_BLACK);
         }
-        if (modes & REVERSE_MODE)
-            tset_modes(terminal, NORMAL_MODE | (modes & ACS_MODE));
+        if (modes & TW_MODE_REVERSE)
+            tset_modes(terminal, TW_MODE_NORMAL | (modes & TW_MODE_ACS));
         else
-            tset_modes(terminal, REVERSE_MODE | (modes & ACS_MODE));
+            tset_modes(terminal, TW_MODE_REVERSE | (modes & TW_MODE_ACS));
 
         /*
          * Display on screen without changing attributes in image 
@@ -334,7 +334,7 @@ void tdisplay_mouse_pointer(term_t * terminal)
         save_bg = TCUR_BACKGROUND(terminal);
         tset_foreground(terminal, bg);
         tset_background(terminal, fg);
-        tset_modes(terminal, modes & ACS_MODE);
+        tset_modes(terminal, modes & TW_MODE_ACS);
 
         putc(TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
 
@@ -357,7 +357,7 @@ void tdisplay_mouse_pointer(term_t * terminal)
 void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
 {
     int curline, curcol;
-    int save_modes, save_fg, save_bg, use_attr, fg = WHITE, bg = BLACK;
+    int save_modes, save_fg, save_bg, use_attr, fg = TW_WHITE, bg = TW_BLACK;
 
     if (!terminal->mouse_pointer_visible)
         return;
@@ -369,7 +369,7 @@ void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
     {
         fg = TFOREGROUND(terminal, mouse_line, mouse_col);
         bg = TBACKGROUND(terminal, mouse_line, mouse_col);
-        use_attr = (fg == WHITE) && (bg == BLACK);
+        use_attr = (fg == TW_WHITE) && (bg == TW_BLACK);
     } else
         use_attr = 1;
 
@@ -382,10 +382,10 @@ void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
         save_modes = TCUR_MODES(terminal);
         if (TCOLOR_TERM(terminal))
         {
-            if (TCUR_FOREGROUND(terminal) != WHITE)
-                tset_foreground(terminal, WHITE);
-            if (TCUR_BACKGROUND(terminal) != BLACK)
-                tset_background(terminal, BLACK);
+            if (TCUR_FOREGROUND(terminal) != TW_WHITE)
+                tset_foreground(terminal, TW_WHITE);
+            if (TCUR_BACKGROUND(terminal) != TW_BLACK)
+                tset_background(terminal, TW_BLACK);
         }
         tset_modes(terminal, TMODES(terminal, mouse_line, mouse_col));
 

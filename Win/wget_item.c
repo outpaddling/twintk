@@ -17,7 +17,7 @@ int
 tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
     int reverse_menu, char selected_text[])
 {
-    int line = *start_line, old_line = -1, save_line, ch, cooked, done = FALSE;
+    int line = *start_line, old_line = -1, save_line, ch, cooked, done = TW_FALSE;
     char *dot_ptr;
     static int last_key = 0;
     term_t *term = win->terminal;
@@ -60,7 +60,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 		if (ch == TWC_OUTSIDE_WIN)
 		{
 		    if (event->type == BUTTON1_PRESS)
-			done = TRUE;
+			done = TW_TRUE;
 		} else if (ch != TWC_HIT_HLINE)
 		{
 		    if (event->mouse_line != line)
@@ -119,7 +119,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 	    dot_ptr = strchr(menu_text[line - 1], '.');
 	    if (dot_ptr != NULL)
 		ch = dot_ptr[1];
-	    done = TRUE;
+	    done = TW_TRUE;
 	    break;
 	case KEY_LEFT:
 	case KEY_RIGHT:
@@ -127,7 +127,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 	case MOVE_RIGHT:
 	case TW_ESC:
 	case ' ':
-	    done = TRUE;
+	    done = TW_TRUE;
 	    break;
 	default:
 	    /*
@@ -139,7 +139,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 		if (((dot_ptr = strchr(menu_text[line], '.')) != NULL)
 		    && (tolower(dot_ptr[1]) == tolower(ch)))
 		{
-		    done = TRUE;
+		    done = TW_TRUE;
 		    ++line;
 		    break;
 		}

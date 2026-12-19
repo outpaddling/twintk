@@ -4,10 +4,10 @@
 
 int
 tw_response_win(term_t * term, int line, int col, char *message[],
-    char *buttons[], int extra_flags, border_t * border)
+    char *buttons[], int extra_flags, tw_border_t * border)
 {
     win_t *win;
-    int ch, flags = IN_BORDER | SHADOW | NO_AUTO_SCROLL | extra_flags;
+    int ch, flags = TW_IMAGE_IN_BORDER | TW_IMAGE_SHADOW | TW_IMAGE_NO_AUTO_SCROLL | extra_flags;
     size_t width = 4, height, l;
     char **p;
 
@@ -22,7 +22,7 @@ tw_response_win(term_t * term, int line, int col, char *message[],
     height = 6 + (p - message);
 
     win = tw_new_win(term, height, width, line, col, flags);
-    TW_SET_MODES(win, REVERSE_MODE);
+    TW_SET_MODES(win, TW_MODE_REVERSE);
     TW_SET_BORDER(win, *border);
     tw_clear_win(win);
     tw_draw_border(win);

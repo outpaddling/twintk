@@ -113,7 +113,7 @@ int load_tinfo(char *term_name, term_t * terminal)
         header.str_count = SWAP(header.str_count);
         header.str_size = SWAP(header.str_size);
     }
-    str_table = MALLOC(header.str_size, char);
+    str_table = TW_MALLOC(header.str_size, char);
 
     /*
      * Verify file is a terminfo binary 

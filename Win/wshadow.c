@@ -23,7 +23,7 @@ void tw_shadow(win_t * win)
 void tw_checker_shadow(win_t * win)
 {
     win_t *shadow_win = win->parent_win;
-    image_t *image = &win->parent_win->image;
+    tw_image_t *image = &win->parent_win->image;
     int c, shadow = ACS_CKBOARD(win->terminal);
     int original_mode = ICUR_MODES(image);
 
@@ -61,14 +61,14 @@ void tw_checker_shadow(win_t * win)
      * Checker shadow 
      */
     if (THAS_ACS(win->terminal))
-	ISET_MODES(image, /*ICUR_MODES(image)| */ ACS_MODE);
+	ISET_MODES(image, /*ICUR_MODES(image)| */ TW_MODE_ACS);
     else
-	ISET_MODES(image, NORMAL_MODE);
+	ISET_MODES(image, TW_MODE_NORMAL);
     for (c = 0; c < TW_COLS(shadow_win) - 1; ++c)
     {
 	iputc(image, shadow);
     }
-    ISET_MODES(image, NORMAL_MODE);
+    ISET_MODES(image, TW_MODE_NORMAL);
 
     /*
      * Side shadow 
@@ -105,9 +105,9 @@ void tw_checker_shadow(win_t * win)
 	            TW_SCREEN_LINE(shadow_win) + 1 + c,
 	            TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
 	} else
-	    ISET_MODES(image, NORMAL_MODE);
+	    ISET_MODES(image, TW_MODE_NORMAL);
 	if (THAS_ACS(win->terminal))
-	    ISET_MODES(image, ICUR_MODES(image) | ACS_MODE);
+	    ISET_MODES(image, ICUR_MODES(image) | TW_MODE_ACS);
 	iaddc(image, c + 1, TW_COLS(shadow_win) - 1, shadow);
     }
     ISET_MODES(image, original_mode);
@@ -119,7 +119,7 @@ void tw_checker_shadow(win_t * win)
 void tw_blank_shadow(win_t * win)
 {
     win_t *shadow_win = win->parent_win;
-    image_t *image = &win->parent_win->image;
+    tw_image_t *image = &win->parent_win->image;
     int c, shadow = ' ', save_bg = ICUR_BACKGROUND(image);
     int original_mode = ICUR_MODES(image);
 
@@ -139,8 +139,8 @@ void tw_blank_shadow(win_t * win)
             TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
             TW_SCREEN_COL(shadow_win)));
 
-    ISET_MODES(image, NORMAL_MODE);
-    ISET_BACKGROUND(image, BLACK);
+    ISET_MODES(image, TW_MODE_NORMAL);
+    ISET_BACKGROUND(image, TW_BLACK);
     for (c = 0; c < TW_COLS(shadow_win) - 1; ++c)
 	iputc(image, shadow);
 
@@ -152,8 +152,8 @@ void tw_blank_shadow(win_t * win)
     iputc(image, TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
             TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
 
-    ISET_MODES(image, NORMAL_MODE);
-    ISET_BACKGROUND(image, BLACK);
+    ISET_MODES(image, TW_MODE_NORMAL);
+    ISET_BACKGROUND(image, TW_BLACK);
     for (c = 0; c < TW_LINES(shadow_win) - 1; ++c)
 	iaddc(image, c + 1, TW_COLS(shadow_win) - 1, shadow);
 
@@ -165,7 +165,7 @@ void tw_blank_shadow(win_t * win)
 void tw_dim_shadow(win_t * win)
 {
     win_t *shadow_win = win->parent_win;
-    image_t *image = &win->parent_win->image;
+    tw_image_t *image = &win->parent_win->image;
     term_t *terminal = win->terminal;
     int c, tline, tcol;
     int original_mode = ICUR_MODES(image);
@@ -185,13 +185,13 @@ void tw_dim_shadow(win_t * win)
     iputc(image, TCHAR(win->terminal,
             TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
             TW_SCREEN_COL(shadow_win)));
-    ISET_FOREGROUND(image, WHITE);
-    ISET_BACKGROUND(image, BLACK);
+    ISET_FOREGROUND(image, TW_WHITE);
+    ISET_BACKGROUND(image, TW_BLACK);
     tline = TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1;
     for (c = 0; c < TW_COLS(shadow_win) - 1; ++c)
     {
 	tcol = TW_SCREEN_COL(shadow_win) + c + 1;
-	ISET_MODES(image, IMODES(&terminal->image, tline, tcol) | DIM_MODE);
+	ISET_MODES(image, IMODES(&terminal->image, tline, tcol) | TW_MODE_DIM);
 	iputc(image, TCHAR(win->terminal, tline, tcol));
     }
 
@@ -202,13 +202,13 @@ void tw_dim_shadow(win_t * win)
     tw_match_term_ch(shadow_win, 0, TW_COLS(shadow_win) - 1);
     iputc(image, TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
             TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
-    ISET_FOREGROUND(image, WHITE);
-    ISET_BACKGROUND(image, BLACK);
+    ISET_FOREGROUND(image, TW_WHITE);
+    ISET_BACKGROUND(image, TW_BLACK);
     tcol = TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1;
     for (c = 0; c < TW_LINES(shadow_win) - 1; ++c)
     {
 	tline = TW_SCREEN_LINE(shadow_win) + c + 1;
-	ISET_MODES(image, IMODES(&terminal->image, tline, tcol) | DIM_MODE);
+	ISET_MODES(image, IMODES(&terminal->image, tline, tcol) | TW_MODE_DIM);
 	iaddc(image, c + 1, TW_COLS(shadow_win) - 1, TCHAR(win->terminal,
 	        tline, tcol));
     }

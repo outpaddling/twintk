@@ -1,6 +1,6 @@
 #include "twintk_image.h"
 
-void iputc(image_t * image, int ch)
+void iputc(tw_image_t * image, int ch)
 {
     int line, col;
 

@@ -418,10 +418,10 @@ typedef struct
 
     /* Terminal settings */
     struct termios  tty_mode,startup_tty_mode;
-    node_t          *mode_stack;
+    tw_node_t          *mode_stack;
 
     /* Screen image and control */
-    image_t     image;
+    tw_image_t     image;
 
     /* border characters */
     int     ul,up,ur,ri,lr,lo,ll,le;
@@ -986,9 +986,9 @@ typedef struct
 #define TMOUSE_LINE(t)          ((t)->scaled_mouse_line / (t)->mouse_y_scale)
 #define TMOUSE_COL(t)           ((t)->scaled_mouse_col / (t)->mouse_x_scale)
 #define TMOUSE_POINTER_INVISIBLE(t)\
-				((t)->mouse_pointer_visible = FALSE)
+				((t)->mouse_pointer_visible = TW_FALSE)
 #define TMOUSE_POINTER_VISIBLE(t)\
-				((t)->mouse_pointer_visible = TRUE)
+				((t)->mouse_pointer_visible = TW_TRUE)
 #define TRESET_MOUSE(t)         (t)->button_down =\
 				(t)->scaled_mouse_line =\
 				(t)->scaled_mouse_col = 0;\

@@ -104,7 +104,7 @@ void tw_insert_line(win_t *win);
 /* wlist_win.c */
 void tw_list_win(win_t *win, int parent_line, int parent_col);
 /* wmenu.c */
-win_t *tw_menu(term_t *terminal, int row, int col, char *text[], border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
+win_t *tw_menu(term_t *terminal, int row, int col, char *text[], tw_border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
 /* wmouseinwin.c */
 int tw_mouse_in_win(win_t *win, win_t *event_win, event_t *event);
 /* wmove_down.c */
@@ -140,7 +140,7 @@ void tw_redraw_all(term_t *terminal);
 void tw_redraw_line(win_t *win, int line, int leftcol, int rightcol);
 void tw_redraw_line_leave_cursor(win_t *win, int line, int leftcol, int rightcol);
 /* wresp_win.c */
-int tw_response_win(term_t *term, int line, int col, char *message[], char *buttons[], int extra_flags, border_t *border);
+int tw_response_win(term_t *term, int line, int col, char *message[], char *buttons[], int extra_flags, tw_border_t *border);
 /* wrestore.c */
 void tw_restore(win_t *win, int topline, int leftcol, int bottomline, int rightcol);
 /* wrestore_lin.c */

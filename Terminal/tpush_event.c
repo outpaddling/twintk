@@ -31,16 +31,16 @@
 int tpush_event_mask(term_t * terminal)
 {
     if (terminal->event_top == MAX_EVENT_STACK)
-	return FAILURE;
+	return TW_FAILURE;
     terminal->event_stack[terminal->event_top++] = terminal->event_mask;
-    return SUCCESS;
+    return TW_SUCCESS;
 }
 
 
 int tpop_event_mask(term_t * terminal)
 {
     if (terminal->event_top == 0)
-	return FAILURE;
+	return TW_FAILURE;
     terminal->event_mask = terminal->event_stack[--terminal->event_top];
-    return SUCCESS;
+    return TW_SUCCESS;
 }

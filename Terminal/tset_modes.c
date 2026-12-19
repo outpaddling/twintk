@@ -47,7 +47,7 @@ int tset_modes(term_t * terminal, int mode)
      */
     fg = TCUR_FOREGROUND(terminal);
     bg = TCUR_BACKGROUND(terminal);
-    color = TCOLOR_TERM(terminal) && ((fg != WHITE) || (bg != BLACK));
+    color = TCOLOR_TERM(terminal) && ((fg != TW_WHITE) || (bg != TW_BLACK));
 
     /*
      * Should be able to eliminate this 
@@ -57,24 +57,24 @@ int tset_modes(term_t * terminal, int mode)
      */
     if (TCOLOR_TERM(terminal))
     {
-	tset_foreground(terminal, WHITE);
-	tset_background(terminal, BLACK);
+	tset_foreground(terminal, TW_WHITE);
+	tset_background(terminal, TW_BLACK);
     }
 
-    if (mode & HIGHLIGHT_MODE)
+    if (mode & TW_MODE_HIGHLIGHT)
     {
 	if (terminal->enter_standout_mode != NULL)
-	    mode |= STANDOUT_MODE;
+	    mode |= TW_MODE_STANDOUT;
 	else if (terminal->enter_reverse_mode != NULL)
-	    mode |= REVERSE_MODE;
+	    mode |= TW_MODE_REVERSE;
 	else if (terminal->enter_underline_mode != NULL)
-	    mode |= UNDERLINE_MODE;
+	    mode |= TW_MODE_UNDERLINE;
 	else if (terminal->enter_blink_mode != NULL)
-	    mode |= BLINK_MODE;
+	    mode |= TW_MODE_BLINK;
 	else if (terminal->enter_bold_mode != NULL)
-	    mode |= BOLD_MODE;
+	    mode |= TW_MODE_BOLD;
 	else if (terminal->enter_dim_mode != NULL)
-	    mode |= DIM_MODE;
+	    mode |= TW_MODE_DIM;
     }
 
     /*
@@ -90,12 +90,12 @@ int tset_modes(term_t * terminal, int mode)
 	 * adm5 uses same sequence to enter and exit standout 
 	 */
 	if ((terminal->exit_standout_mode != NULL) &&
-	    (TCUR_MODES(terminal) != NORMAL_MODE))
+	    (TCUR_MODES(terminal) != TW_MODE_NORMAL))
 	{
 	    raw_print(terminal, terminal->exit_standout_mode);
 	}
 	if ((terminal->exit_underline_mode != NULL) &&
-	    (TCUR_MODES(terminal) & UNDERLINE_MODE))
+	    (TCUR_MODES(terminal) & TW_MODE_UNDERLINE))
 	{
 	    raw_print(terminal, terminal->exit_underline_mode);
 	}
@@ -104,9 +104,9 @@ int tset_modes(term_t * terminal, int mode)
 	raw_print(terminal, terminal->exit_alt_charset_mode);
 
     /*
-     * SCO OS5 - ACS mode must come before REVERSE_MODE 
+     * SCO OS5 - ACS mode must come before TW_MODE_REVERSE 
      */
-    if ((mode & ACS_MODE) && (terminal->enter_alt_charset_mode != NULL))
+    if ((mode & TW_MODE_ACS) && (terminal->enter_alt_charset_mode != NULL))
     {
 	++count;
 	raw_print(terminal, terminal->enter_alt_charset_mode);
@@ -123,22 +123,22 @@ int tset_modes(term_t * terminal, int mode)
 	tset_background(terminal, bg);
     }
 
-    if ((mode & REVERSE_MODE) && (terminal->enter_reverse_mode != NULL) &&
-        !(color && TNCV(terminal, NCV_REVERSE)))
+    if ((mode & TW_MODE_REVERSE) && (terminal->enter_reverse_mode != NULL) &&
+        !(color && TNCV(terminal, TW_NCV_REVERSE)))
     {
 	++count;
 	raw_print(terminal, terminal->enter_reverse_mode);
     }
 
-    if ((mode & BLINK_MODE) && (terminal->enter_blink_mode != NULL) &&
-        !(color && TNCV(terminal, NCV_BLINK)))
+    if ((mode & TW_MODE_BLINK) && (terminal->enter_blink_mode != NULL) &&
+        !(color && TNCV(terminal, TW_NCV_BLINK)))
     {
 	++count;
 	raw_print(terminal, terminal->enter_blink_mode);
     }
 
-    if ((mode & BOLD_MODE) && (terminal->enter_bold_mode != NULL)
-        && !(color && TNCV(terminal, NCV_BOLD)))
+    if ((mode & TW_MODE_BOLD) && (terminal->enter_bold_mode != NULL)
+        && !(color && TNCV(terminal, TW_NCV_BOLD)))
     {
 	++count;
 	/*
@@ -147,22 +147,22 @@ int tset_modes(term_t * terminal, int mode)
 	raw_print(terminal, terminal->enter_bold_mode);
     }
 
-    if ((mode & DIM_MODE) && (terminal->enter_dim_mode != NULL) &&
-        !(color && TNCV(terminal, NCV_DIM)))
+    if ((mode & TW_MODE_DIM) && (terminal->enter_dim_mode != NULL) &&
+        !(color && TNCV(terminal, TW_NCV_DIM)))
     {
 	++count;
 	raw_print(terminal, terminal->enter_dim_mode);
     }
 
-    if ((mode & UNDERLINE_MODE) && (terminal->enter_underline_mode != NULL) &&
-        !(color && TNCV(terminal, NCV_UNDERLINE)))
+    if ((mode & TW_MODE_UNDERLINE) && (terminal->enter_underline_mode != NULL) &&
+        !(color && TNCV(terminal, TW_NCV_UNDERLINE)))
     {
 	++count;
 	raw_print(terminal, terminal->enter_underline_mode);
     }
 
-    if ((mode & STANDOUT_MODE) && (terminal->enter_standout_mode != NULL) &&
-        !(color && TNCV(terminal, NCV_STANDOUT)))
+    if ((mode & TW_MODE_STANDOUT) && (terminal->enter_standout_mode != NULL) &&
+        !(color && TNCV(terminal, TW_NCV_STANDOUT)))
     {
 	++count;
 	raw_print(terminal, terminal->enter_standout_mode);

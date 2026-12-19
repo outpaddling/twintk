@@ -13,8 +13,8 @@ void tw_print_current(win_t * win, tw_field_t * fields, int nfields)
 	{
 	    tw_move_to(win, fields[c].line, fields[c].col);
 	    tw_puts(win, fields[c].prompt);
-	    if (!TNO_COLOR_VIDEO(win->terminal, NCV_BOLD))
-		TW_SET_MODES(win, original_modes | BOLD_MODE);
+	    if (!TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
+		TW_SET_MODES(win, original_modes | TW_MODE_BOLD);
 	}
 	switch (fields[c].data_type)
 	{

@@ -32,16 +32,16 @@
 
 int tpush_tty(term_t * terminal)
 {
-    node_t *temp;
+    tw_node_t *temp;
 
     temp = terminal->mode_stack;
-    terminal->mode_stack = MALLOC(1, node_t);
+    terminal->mode_stack = TW_MALLOC(1, tw_node_t);
     if (terminal->mode_stack == NULL)
     {
 	fprintf(stderr, "tpush_tty(): Out of memory.\n");
-	return (FAILURE);
+	return (TW_FAILURE);
     }
     terminal->mode_stack->mode = terminal->tty_mode;
     terminal->mode_stack->next = temp;
-    return (SUCCESS);
+    return (TW_SUCCESS);
 }

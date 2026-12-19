@@ -21,7 +21,7 @@ win_t *tw_message_win(term_t * term, char *message[], int fg, int bg, int attr)
      * Open new window 
      */
     win = tw_new_win(term, lines + 2, cols + 4, (TLINES(term) - lines) / 2 - 1,
-        (TCOLS(term) - cols) / 2 - 1, PLAIN);
+        (TCOLS(term) - cols) / 2 - 1, TW_IMAGE_PLAIN);
     if (win != NULL)
     {
 	tw_set_foreground(win, fg);

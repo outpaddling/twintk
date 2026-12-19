@@ -2,12 +2,12 @@
 #include "twintk.h"
 
 win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
-    border_t * border, int no_acs, int no_color, int foreground,
+    tw_border_t * border, int no_acs, int no_color, int foreground,
     int background, int hl_foreground, int hl_background)
 {
     win_t *win;
-    int s, lines, c, len, maxlen, cur_modes, flags = NO_AUTO_SCROLL | SHADOW;
-    image_t *image;
+    int s, lines, c, len, maxlen, cur_modes, flags = TW_IMAGE_NO_AUTO_SCROLL | TW_IMAGE_SHADOW;
+    tw_image_t *image;
 
     maxlen = strlen(text[0]);
 
@@ -23,16 +23,16 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
     }
 
     if (no_color)
-	flags |= NO_COLOR;
+	flags |= TW_IMAGE_NO_COLOR;
     if (no_acs)
-	flags |= NO_ACS;
+	flags |= TW_IMAGE_NO_ACS;
     if ((win =
             tw_new_win(terminal, lines + 2, maxlen + 4, row, col,
                 flags)) == NULL)
 	return NULL;
 
-    tw_set_win_attr(win, REVERSE_MODE, foreground, background,
-        BOLD_MODE, hl_foreground, hl_background);
+    tw_set_win_attr(win, TW_MODE_REVERSE, foreground, background,
+        TW_MODE_BOLD, hl_foreground, hl_background);
     tw_shadow(win);
     TW_SET_BORDER(win, *border);
 
@@ -53,9 +53,9 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 	     * Reverse 
 	     */
 	    if (THAS_REVERSE_MODE(terminal))
-		TW_SET_MODES(win, REVERSE_MODE);        /* Also for iputc below */
+		TW_SET_MODES(win, TW_MODE_REVERSE);        /* Also for iputc below */
 	    else
-		TW_SET_MODES(win, HIGHLIGHT_MODE);
+		TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
 	    tw_draw_border(win);
 	}
 
@@ -68,7 +68,7 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 		{
 		    imove_to(image, s + 1, 0);
 		    cur_modes = ICUR_MODES(image);
-		    ISET_MODES(image, cur_modes | ACS_MODE);
+		    ISET_MODES(image, cur_modes | TW_MODE_ACS);
 		    iputc(image, ACS_LTEE(terminal));
 		    for (c = 0; c < TW_COLS(win) - 2; ++c)
 			iputc(image, ACS_HLINE(terminal));
@@ -77,10 +77,10 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 		} else
 		{
 		    imove_to(image, s + 1, 0);
-		    iputc(image, LEFT_TEE(border));
+		    iputc(image, TW_BORDER_LEFT_TEE(border));
 		    for (c = 0; c < TW_COLS(win) - 2; ++c)
-			iputc(image, DIVIDER(border));
-		    iputc(image, RIGHT_TEE(border));
+			iputc(image, TW_BORDER_DIVIDER(border));
+		    iputc(image, TW_BORDER_RIGHT_TEE(border));
 		}
 	    } else
 	    {

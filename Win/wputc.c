@@ -18,11 +18,11 @@ void tw_putc(win_t * win, int ch)
     static int start_line, start_col, modes;
     static int acs_missing;
 
-    acs_missing = (ch & ACS_MISSING) && (TW_CUR_MODES(win) & ACS_MODE);
+    acs_missing = (ch & ACS_MISSING) && (TW_CUR_MODES(win) & TW_MODE_ACS);
     if (acs_missing)
     {
 	modes = TW_CUR_MODES(win);
-	TW_SET_MODES(win, modes & ~ACS_MODE);
+	TW_SET_MODES(win, modes & ~TW_MODE_ACS);
 	ch &= ~ACS_MISSING;     /* Strip off ACS_MISSING flag */
     }
 

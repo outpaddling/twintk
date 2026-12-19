@@ -5,7 +5,7 @@ int tw_move_up(win_t * win)
     int stat;
 
     stat = imove_up(&win->image);
-    if (stat == SUCCESS)
+    if (stat == TW_SUCCESS)
 	tmove_up(win->terminal);
     return (stat);
 }
