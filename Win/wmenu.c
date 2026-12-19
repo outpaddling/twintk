@@ -69,10 +69,10 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 		    tw_imove_to(image, s + 1, 0);
 		    cur_modes = TW_ICUR_MODES(image);
 		    TW_ISET_MODES(image, cur_modes | TW_MODE_ACS);
-		    tw_iputc(image, ACS_LTEE(terminal));
+		    tw_iputc(image, TW_ACS_LTEE(terminal));
 		    for (c = 0; c < TW_COLS(win) - 2; ++c)
-			tw_iputc(image, ACS_HLINE(terminal));
-		    tw_iputc(image, ACS_RTEE(terminal));
+			tw_iputc(image, TW_ACS_HLINE(terminal));
+		    tw_iputc(image, TW_ACS_RTEE(terminal));
 		    TW_ISET_MODES(image, cur_modes);
 		} else
 		{

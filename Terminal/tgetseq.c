@@ -27,7 +27,7 @@ int tgetseq(term_t * terminal, char seq[], size_t max_len)
                                  * DG200 and viewpoint use \n in wierd ways */
     {
         code = get_seq(terminal->keymap, ch, terminal->fpin, seq, max_len);
-        if ((code != SEQ_TOO_LONG) && (code != UNDEFINED_KEY))
+        if ((code != TW_SEQ_TOO_LONG) && (code != TW_UNDEFINED_KEY))
             ch = code;
     }
     return (ch);

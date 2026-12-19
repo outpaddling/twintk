@@ -130,7 +130,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Init keymap 
      */
-    terminal->max_keys = INITIAL_KEYS;
+    terminal->max_keys = TW_INITIAL_KEYS;
     terminal->keymap = TW_MALLOC(terminal->max_keys, sequ_t);
 
     /*
@@ -184,36 +184,36 @@ void init_acsmap(term_t * terminal)
      * Init to defaults in case ACS char not present 
      */
     for (c = 0; c < 256; ++c)
-        terminal->acs_map[c] = ACS_MISSING;
+        terminal->acs_map[c] = TW_ACS_MISSING;
 
     /*
      * Some default look-alikes for common ACS chars 
      */
-    ACS_ULCORNER(terminal) |= '*';
-    ACS_LLCORNER(terminal) |= '*';
-    ACS_URCORNER(terminal) |= '*';
-    ACS_LRCORNER(terminal) |= '*';
-    ACS_RTEE(terminal) |= '|';
-    ACS_LTEE(terminal) |= '|';
-    ACS_BTEE(terminal) |= '-';
-    ACS_TTEE(terminal) |= '-';
-    ACS_HLINE(terminal) |= '-';
-    ACS_VLINE(terminal) |= '|';
-    ACS_PLUS(terminal) |= '+';
-    ACS_S1(terminal) |= '-';
-    ACS_S9(terminal) |= '_';
-    ACS_DIAMOND(terminal) |= '*';
-    ACS_CKBOARD(terminal) |= '#';
-    ACS_DEGREE(terminal) |= '`';
-    ACS_PLMINUS(terminal) |= '~';
-    ACS_BULLET(terminal) |= 'o';
-    ACS_LARROW(terminal) |= '<';
-    ACS_RARROW(terminal) |= '>';
-    ACS_UARROW(terminal) |= '^';
-    ACS_DARROW(terminal) |= 'v';
-    ACS_BOARD(terminal) |= '#';
-    ACS_LANTERN(terminal) |= '&';
-    ACS_BLOCK(terminal) |= ' ';
+    TW_ACS_ULCORNER(terminal) |= '*';
+    TW_ACS_LLCORNER(terminal) |= '*';
+    TW_ACS_URCORNER(terminal) |= '*';
+    TW_ACS_LRCORNER(terminal) |= '*';
+    TW_ACS_RTEE(terminal) |= '|';
+    TW_ACS_LTEE(terminal) |= '|';
+    TW_ACS_BTEE(terminal) |= '-';
+    TW_ACS_TTEE(terminal) |= '-';
+    TW_ACS_HLINE(terminal) |= '-';
+    TW_ACS_VLINE(terminal) |= '|';
+    TW_ACS_PLUS(terminal) |= '+';
+    TW_ACS_S1(terminal) |= '-';
+    TW_ACS_S9(terminal) |= '_';
+    TW_ACS_DIAMOND(terminal) |= '*';
+    TW_ACS_CKBOARD(terminal) |= '#';
+    TW_ACS_DEGREE(terminal) |= '`';
+    TW_ACS_PLMINUS(terminal) |= '~';
+    TW_ACS_BULLET(terminal) |= 'o';
+    TW_ACS_LARROW(terminal) |= '<';
+    TW_ACS_RARROW(terminal) |= '>';
+    TW_ACS_UARROW(terminal) |= '^';
+    TW_ACS_DARROW(terminal) |= 'v';
+    TW_ACS_BOARD(terminal) |= '#';
+    TW_ACS_LANTERN(terminal) |= '&';
+    TW_ACS_BLOCK(terminal) |= ' ';
 
     if (terminal->acs_chars != NULL)
     {

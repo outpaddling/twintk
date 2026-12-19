@@ -77,7 +77,7 @@ typedef union
 #define TW_NAME_SIZE       128
 
 /* Terminfo binary header */
-struct header
+struct tinfo_header
 {
     short   magic;              /* Magic Number (0432)                  */
     short   name_size;          /* Size of names section                */
@@ -87,50 +87,50 @@ struct header
     short   str_size;           /* Size of string table                 */
 };
 
-#define SWAP(x)     ( (x<<8) | ((unsigned short)x >> 8 ))
-#define ODD(x)      ( (x) % 2 )
+#define TW_SWAP(x)     ( (x<<8) | ((unsigned short)x >> 8 ))
+#define TW_ODD(x)      ( (x) % 2 )
 
 /***************************************/
 /* Portable alternate character macros */
 
-#define ACS_MISSING         0x100   /* Bit 8 is flag for missing ACS codes */
+#define TW_ACS_MISSING         0x100   /* Bit 8 is flag for missing ACS codes */
 
-#define ACS_ULCORNER(term) ((term)->acs_map['l'])  /* upper left corner */
-#define ACS_LLCORNER(term) ((term)->acs_map['m'])  /* lower left corner */
-#define ACS_URCORNER(term) ((term)->acs_map['k'])  /* upper right corner */
-#define ACS_LRCORNER(term) ((term)->acs_map['j'])  /* lower right corner */
-#define ACS_RTEE(term)     ((term)->acs_map['u'])  /* right tee */
-#define ACS_LTEE(term)     ((term)->acs_map['t'])  /* left tee */
-#define ACS_BTEE(term)     ((term)->acs_map['v'])  /* bottom tee */
-#define ACS_TTEE(term)     ((term)->acs_map['w'])  /* top tee */
-#define ACS_HLINE(term)    ((term)->acs_map['q'])  /* horizontal line */
-#define ACS_VLINE(term)    ((term)->acs_map['x'])  /* vertical line */
-#define ACS_PLUS(term)     ((term)->acs_map['n'])  /* plus */
-#define ACS_S1(term)       ((term)->acs_map['o'])  /* scan line 1 */
-#define ACS_S9(term)       ((term)->acs_map['s'])  /* scan line 9 */
-#define ACS_DIAMOND(term)  ((term)->acs_map['`'])  /* diamond */
-#define ACS_CKBOARD(term)  ((term)->acs_map['a'])  /* checker board (stipple) */
-#define ACS_DEGREE(term)   ((term)->acs_map['f'])  /* degree symbol */
-#define ACS_PLMINUS(term)  ((term)->acs_map['g'])  /* plus/minus */
-#define ACS_BULLET(term)   ((term)->acs_map['~'])  /* bullet */
-#define ACS_LARROW(term)   ((term)->acs_map[','])  /* arrow pointing left */
-#define ACS_RARROW(term)   ((term)->acs_map['+'])  /* arrow pointing right */
-#define ACS_DARROW(term)   ((term)->acs_map['.'])  /* arrow pointing down */
-#define ACS_UARROW(term)   ((term)->acs_map['-'])  /* arrow pointing up */
-#define ACS_BOARD(term)    ((term)->acs_map['h'])  /* board of squares */
-#define ACS_LANTERN(term)  ((term)->acs_map['i'])  /* lantern symbol */
-#define ACS_BLOCK(term)    ((term)->acs_map['0'])  /* solid square block */
+#define TW_ACS_ULCORNER(term) ((term)->acs_map['l'])  /* upper left corner */
+#define TW_ACS_LLCORNER(term) ((term)->acs_map['m'])  /* lower left corner */
+#define TW_ACS_URCORNER(term) ((term)->acs_map['k'])  /* upper right corner */
+#define TW_ACS_LRCORNER(term) ((term)->acs_map['j'])  /* lower right corner */
+#define TW_ACS_RTEE(term)     ((term)->acs_map['u'])  /* right tee */
+#define TW_ACS_LTEE(term)     ((term)->acs_map['t'])  /* left tee */
+#define TW_ACS_BTEE(term)     ((term)->acs_map['v'])  /* bottom tee */
+#define TW_ACS_TTEE(term)     ((term)->acs_map['w'])  /* top tee */
+#define TW_ACS_HLINE(term)    ((term)->acs_map['q'])  /* horizontal line */
+#define TW_ACS_VLINE(term)    ((term)->acs_map['x'])  /* vertical line */
+#define TW_ACS_PLUS(term)     ((term)->acs_map['n'])  /* plus */
+#define TW_ACS_S1(term)       ((term)->acs_map['o'])  /* scan line 1 */
+#define TW_ACS_S9(term)       ((term)->acs_map['s'])  /* scan line 9 */
+#define TW_ACS_DIAMOND(term)  ((term)->acs_map['`'])  /* diamond */
+#define TW_ACS_CKBOARD(term)  ((term)->acs_map['a'])  /* checker board (stipple) */
+#define TW_ACS_DEGREE(term)   ((term)->acs_map['f'])  /* degree symbol */
+#define TW_ACS_PLMINUS(term)  ((term)->acs_map['g'])  /* plus/minus */
+#define TW_ACS_BULLET(term)   ((term)->acs_map['~'])  /* bullet */
+#define TW_ACS_LARROW(term)   ((term)->acs_map[','])  /* arrow pointing left */
+#define TW_ACS_RARROW(term)   ((term)->acs_map['+'])  /* arrow pointing right */
+#define TW_ACS_DARROW(term)   ((term)->acs_map['.'])  /* arrow pointing down */
+#define TW_ACS_UARROW(term)   ((term)->acs_map['-'])  /* arrow pointing up */
+#define TW_ACS_BOARD(term)    ((term)->acs_map['h'])  /* board of squares */
+#define TW_ACS_LANTERN(term)  ((term)->acs_map['i'])  /* lantern symbol */
+#define TW_ACS_BLOCK(term)    ((term)->acs_map['0'])  /* solid square block */
 
 
 /******************************/
 /* Sequences for keys, screen */
 
-#define SEQ_LEN         64      /* Sequence strings are strduped(), so this
+#define TW_SEQ_LEN         64      /* Sequence strings are strduped(), so this
 				   can be way bigger than necessary */
-#define INITIAL_KEYS    256     /* Start count for term->max_keys */
-#define MORE_KEYS       32      /* Increment for expanding term->max_keys */
-#define UNDEFINED_KEY   -2
-#define SEQ_TOO_LONG    -3
+#define TW_INITIAL_KEYS    256     /* Start count for term->max_keys */
+#define TW_MORE_KEYS       32      /* Increment for expanding term->max_keys */
+#define TW_UNDEFINED_KEY   -2
+#define TW_SEQ_TOO_LONG    -3
 
 /* add_seq() errors */
 #define SEQ_TABLE_FULL  -1
@@ -205,7 +205,7 @@ typedef struct
     short       value;
     char        mouse_line;
     char        mouse_col;
-    char        seq[SEQ_LEN+1];
+    char        seq[TW_SEQ_LEN+1];
 }   event_t;
 
 #define EVENT_INIT  {0,-1,0,0,0,""}

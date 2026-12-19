@@ -92,7 +92,7 @@ typedef struct
     boolean     auto_scroll;    /* Scroll when bottom right reached */
     boolean     insert_mode;    /* Enable insert mode */
     boolean     wrap_on;        /* Enable wraparound right edge */
-    boolean     tw_sub_image;      /* Image is a sub image */
+    boolean     sub_image;      /* Image is a sub image */
 }   tw_image_t;
 
 extern int TERM_DEBUG;
@@ -184,7 +184,7 @@ extern int TERM_DEBUG;
 #define TW_ISET_AUTO_SCROLL(i)     ((i)->auto_scroll = 1)
 #define TW_IUNSET_AUTO_SCROLL(i)   ((i)->auto_scroll = 0)
 #define TW_IAUTO_SCROLL(i)         ((i)->auto_scroll)
-#define TW_IS_SUB_IMAGE(i)         ((i)->tw_sub_image)
+#define TW_IS_SUB_IMAGE(i)         ((i)->sub_image)
 
 /* tw_del_image.c */
 void tw_del_image (tw_image_t *image, int subwin);

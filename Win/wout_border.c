@@ -16,14 +16,14 @@ void tw_outer_border(win_t * win)
      */
     if (!TW_NO_ACS(win))
     {
-        ul = ACS_ULCORNER(win->terminal);
-        up = ACS_HLINE(win->terminal);
-        ur = ACS_URCORNER(win->terminal);
-        ri = ACS_VLINE(win->terminal);
-        lr = ACS_LRCORNER(win->terminal);
-        lo = ACS_HLINE(win->terminal);
-        ll = ACS_LLCORNER(win->terminal);
-        le = ACS_VLINE(win->terminal);
+        ul = TW_ACS_ULCORNER(win->terminal);
+        up = TW_ACS_HLINE(win->terminal);
+        ur = TW_ACS_URCORNER(win->terminal);
+        ri = TW_ACS_VLINE(win->terminal);
+        lr = TW_ACS_LRCORNER(win->terminal);
+        lo = TW_ACS_HLINE(win->terminal);
+        ll = TW_ACS_LLCORNER(win->terminal);
+        le = TW_ACS_VLINE(win->terminal);
         if (THAS_ACS(win->terminal))
             tset_modes(win->terminal, TW_MODE_ACS | original_mode);
     } else

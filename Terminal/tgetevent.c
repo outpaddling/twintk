@@ -164,7 +164,7 @@ int tget_key_event(term_t * terminal, event_t * event)
 {
     static int last_press = 0;
 
-    event->value = tgetseq(terminal, event->seq, SEQ_LEN);
+    event->value = tgetseq(terminal, event->seq, TW_SEQ_LEN);
     switch (event->value)
     {
         /*

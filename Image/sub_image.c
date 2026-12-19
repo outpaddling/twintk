@@ -15,9 +15,9 @@ tw_sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
     image->attr = TW_MALLOC(lines, tw_attr_t *);
     for (l = 0; l < lines; ++l)
     {
-	image->buff[l] = parent_image->buff[parent_line + l] + parent_col;
-	image->attr[l] = parent_image->attr[parent_line + l] + parent_col;
+        image->buff[l] = parent_image->buff[parent_line + l] + parent_col;
+        image->attr[l] = parent_image->attr[parent_line + l] + parent_col;
     }
     tw_init_image(image, lines, cols, traits);
-    image->tw_sub_image = 1;
+    image->sub_image = 1;
 }

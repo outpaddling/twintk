@@ -24,7 +24,7 @@ void tw_checker_shadow(win_t * win)
 {
     win_t *shadow_win = win->parent_win;
     tw_image_t *image = &win->parent_win->image;
-    int c, shadow = ACS_CKBOARD(win->terminal);
+    int c, shadow = TW_ACS_CKBOARD(win->terminal);
     int original_mode = TW_ICUR_MODES(image);
 
     if (!TW_HAS_SHADOW(win))

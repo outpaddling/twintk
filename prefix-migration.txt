@@ -1,0 +1,7 @@
+Most symbols simply prefixed with tw_ or TW_.
+
+UPPER_LEFT -> TW_BORDER_UPPER_LEFT, etc.
+
+PLAIN -> TW_IMAGE_PLAIN, etc.
+
+NORMAL_MODE -> TW_MODE_NORMAL, etc.

@@ -57,7 +57,7 @@ get_seq(sequ_t table[], int first, FILE * stream, char key_seq[],
         } else                  /* If no match, quit now */
         {
             key_seq[len] = '\0';
-            return (UNDEFINED_KEY);
+            return (TW_UNDEFINED_KEY);
         }
     }
 
@@ -66,7 +66,7 @@ get_seq(sequ_t table[], int first, FILE * stream, char key_seq[],
      */
     key_seq[len] = '\0';
     if (len == max_len)
-        return SEQ_TOO_LONG;
+        return TW_SEQ_TOO_LONG;
     else
-        return UNDEFINED_KEY;
+        return TW_UNDEFINED_KEY;
 }

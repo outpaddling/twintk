@@ -13,7 +13,7 @@ int taddseq(term_t * term, char *new_str, int value)
     status = add_seq(term->keymap, new_str, value, term->max_keys);
     if (status == SEQ_TABLE_FULL)
     {
-        term->max_keys += MORE_KEYS;
+        term->max_keys += TW_MORE_KEYS;
         term->keymap = TW_REALLOC(term->keymap, term->max_keys, sequ_t);
         status = add_seq(term->keymap, new_str, value, term->max_keys);
     }

@@ -9,14 +9,14 @@ void tw_draw_border(win_t * win)
 
     if (!TW_NO_ACS(win))
     {
-        top_left = ACS_ULCORNER(win->terminal);
-        top = ACS_HLINE(win->terminal);
-        top_right = ACS_URCORNER(win->terminal);
-        right = ACS_VLINE(win->terminal);
-        bottom_right = ACS_LRCORNER(win->terminal);
-        bottom = ACS_HLINE(win->terminal);
-        bottom_left = ACS_LLCORNER(win->terminal);
-        left = ACS_VLINE(win->terminal);
+        top_left = TW_ACS_ULCORNER(win->terminal);
+        top = TW_ACS_HLINE(win->terminal);
+        top_right = TW_ACS_URCORNER(win->terminal);
+        right = TW_ACS_VLINE(win->terminal);
+        bottom_right = TW_ACS_LRCORNER(win->terminal);
+        bottom = TW_ACS_HLINE(win->terminal);
+        bottom_left = TW_ACS_LLCORNER(win->terminal);
+        left = TW_ACS_VLINE(win->terminal);
         if (THAS_ACS(win->terminal))
             TW_ISET_MODES(image, original_mode | TW_MODE_ACS);
     } else

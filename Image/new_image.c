@@ -13,16 +13,16 @@ void tw_new_image(tw_image_t * image, int lines, int cols, int traits)
 
     if (image->buff == NULL)
     {
-	fprintf(stderr, "tw_new_image(): Cannot allocate %d line image array.\n",
-	    lines);
-	exit(1);
+        fprintf(stderr, "tw_new_image(): Cannot allocate %d line image array.\n",
+            lines);
+        exit(1);
     }
     image->attr = TW_MALLOC(lines, tw_attr_t *);
     if (image->attr == NULL)
     {
-	fprintf(stderr,
-	    "tw_new_image(): Cannot allocate screen attribute array.\n");
-	exit(1);
+        fprintf(stderr,
+            "tw_new_image(): Cannot allocate screen attribute array.\n");
+        exit(1);
     }
 
     /*
@@ -30,20 +30,20 @@ void tw_new_image(tw_image_t * image, int lines, int cols, int traits)
      */
     for (line = 0; line < lines; ++line)
     {
-	image->buff[line] = TW_MALLOC(cols, unsigned char);
+        image->buff[line] = TW_MALLOC(cols, unsigned char);
 
-	if (image->buff[line] == NULL)
-	{
-	    fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
-	    exit(1);
-	}
-	image->attr[line] = TW_MALLOC(cols, tw_attr_t);
-	if (image->attr[line] == NULL)
-	{
-	    fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
-	    exit(1);
-	}
+        if (image->buff[line] == NULL)
+        {
+            fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
+            exit(1);
+        }
+        image->attr[line] = TW_MALLOC(cols, tw_attr_t);
+        if (image->attr[line] == NULL)
+        {
+            fprintf(stderr, "tw_new_image(): Cannot allocate screen buffer.\n");
+            exit(1);
+        }
     }
     tw_init_image(image, lines, cols, traits);
-    image->tw_sub_image = 0;
+    image->sub_image = 0;
 }

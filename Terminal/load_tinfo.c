@@ -22,7 +22,7 @@ const short Split = 1;
 int load_tinfo(char *term_name, term_t * terminal)
 {
     int fd = -1, bytes_read, num_strings, i;
-    struct header header;
+    struct tinfo_header header;
     char ch, filename[PATH_MAX + 1], term_names[TW_NAME_SIZE], *dir, *path,
         temp_path[PATH_MAX + 1] = "", message[PATH_MAX + 50];
     extern int errno;
@@ -106,12 +106,12 @@ int load_tinfo(char *term_name, term_t * terminal)
     read(fd, &header, sizeof(header));
     if (MUST_SWAP)
     {
-        header.magic = SWAP(header.magic);
-        header.name_size = SWAP(header.name_size);
-        header.bool_count = SWAP(header.bool_count);
-        header.num_count = SWAP(header.num_count);
-        header.str_count = SWAP(header.str_count);
-        header.str_size = SWAP(header.str_size);
+        header.magic = TW_SWAP(header.magic);
+        header.name_size = TW_SWAP(header.name_size);
+        header.bool_count = TW_SWAP(header.bool_count);
+        header.num_count = TW_SWAP(header.num_count);
+        header.str_count = TW_SWAP(header.str_count);
+        header.str_size = TW_SWAP(header.str_size);
     }
     str_table = TW_MALLOC(header.str_size, char);
 
@@ -149,7 +149,7 @@ int load_tinfo(char *term_name, term_t * terminal)
         for (i = header.bool_count; i < MAX_BOOLEANS; i++)
             booleans[i] = 0;
 
-    if (ODD(header.name_size + header.bool_count))
+    if (TW_ODD(header.name_size + header.bool_count))
         read(fd, &ch, 1);
 
 #ifdef  DEBUG
@@ -166,7 +166,7 @@ int load_tinfo(char *term_name, term_t * terminal)
     if (MUST_SWAP)
     {
         for (i = 0; i < MIN(header.num_count, MAX_NUMBERS); i++)
-            numbers[i] = SWAP(numbers[i]);
+            numbers[i] = TW_SWAP(numbers[i]);
     }
 
     if (header.num_count > MAX_NUMBERS)
@@ -200,7 +200,7 @@ int load_tinfo(char *term_name, term_t * terminal)
     {
         for (i = 0; i < bytes_read / 2; i++)
         {
-            offset[i] = SWAP(offset[i]);
+            offset[i] = TW_SWAP(offset[i]);
             strings[i] = (offset[i] == -1) ? NULL : str_table + offset[i];
         }
     } else
