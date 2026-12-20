@@ -1,19 +1,25 @@
-Most symbols simply prefixed with tw_ or TW_.
+General:
+    Most symbols were simply prefixed with tw_ or TW_ if they were not before.
 
-UPPER_LEFT -> TW_BORDER_UPPER_LEFT, etc.
+twintk-image.h:
+    Examples:
+	UPPER_LEFT() -> TW_BORDER_UPPER_LEFT()
+	PLAIN -> TW_IMAGE_PLAIN, etc.
+	NORMAL_MODE -> TW_MODE_NORMAL, etc.
+    Likewise for all other macros in those groups
 
-PLAIN -> TW_IMAGE_PLAIN, etc.
+Add 't' after 'tw_' for terminal functions:
+    init_keymap -> tw_tinit_keymap
+    init_names -> tw_tinit_names
+    init_acsmap -> tw_tinit_acsmap
+    load_termcap -> tw_tload_termcap
+    load_tinfo -> tw_tload_terminfo
+    raw_print -> tw_traw_print
 
-NORMAL_MODE -> TW_MODE_NORMAL, etc.
-event_type tw_event_category_t
-init_keymap -> tw_tinit_keymap
-init_names -> tw_tinit_names
-init_acsmap -> tw_tinit_acsmap
-load_termcap -> tw_tload_termcap
-load_tinfo -> tw_tload_terminfo
-raw_print -> tw_traw_print
-tredraw -> tw_tredraw_region
-tw_node_t -> tw_mode_t
-tw_tw_attr_t -> tw_win_attr_t
-tw_win_st -> tw_win
-tw_node_st -> tw_mode
+Other:
+    event_type -> tw_event_category_t
+    tredraw -> tw_tredraw_region
+    tw_node_t -> tw_mode_t
+    tw_tw_attr_t -> tw_win_attr_t
+    tw_win_st -> tw_win
+    tw_node_st -> tw_mode
