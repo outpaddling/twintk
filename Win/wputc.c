@@ -13,7 +13,7 @@
  *  calling any TWIN function that performs an fflush(), such as tw_getc().
  */
 
-void tw_putc(win_t * win, int ch)
+void tw_putc(tw_win_t * win, int ch)
 {
     static int start_line, start_col, modes;
     static int acs_missing;
@@ -56,7 +56,7 @@ void tw_putc(win_t * win, int ch)
      * Print character on screen 
      */
     if (TW_CURSOR_IN_VIEW(win) && (isprint(ch) || (ch > 127)))
-	tputc(win->terminal, ch);
+	tw_tputc(win->terminal, ch);
 
     /*
      * Scroll if necessary 
@@ -82,7 +82,7 @@ void tw_putc(win_t * win, int ch)
 	     * Watch for bottom line of terminal - terminal will auto
 	     * scroll when at bottom right 
 	     */
-	    if ((TW_SCREEN_LINE(win) + start_line != TLINES(win->terminal) - 1)
+	    if ((TW_SCREEN_LINE(win) + start_line != TW_TLINES(win->terminal) - 1)
 	        || (ch == '\n'))
 		ptw_scroll_forward(win);
 	    tw_move_to(win, TW_CUR_LINE(win), 0);

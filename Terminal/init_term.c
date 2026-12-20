@@ -9,10 +9,10 @@
 #include <xtend/string.h>       // xt_strblank()
 #include "twintk_term.h"
 
-term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
+tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     unsigned flags)
 {
-    term_t *terminal;
+    tw_term_t *terminal;
     int error;
     char *buff;
 
@@ -27,9 +27,9 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Allocate terminal structure 
      */
-    if ((terminal = TW_MALLOC(1, term_t)) == NULL)
+    if ((terminal = TW_MALLOC(1, tw_term_t)) == NULL)
     {
-        fprintf(stderr, "init_term(): Cannot allocate structure.\n");
+        fprintf(stderr, "tw_init_term(): Cannot allocate structure.\n");
         exit(EX_UNAVAILABLE);
     }
 
@@ -49,7 +49,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
             termtype = getenv("TERM");
         if ((termtype == NULL) || xt_strblank(termtype))
         {
-            fprintf(stderr, "init_term(): getenv(\"TERM\") failed.\n");
+            fprintf(stderr, "tw_init_term(): getenv(\"TERM\") failed.\n");
             return (NULL);
         }
     }
@@ -58,7 +58,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Load terminfo data 
      */
-    error = load_tinfo(termtype, terminal);
+    error = tw_tload_terminfo(termtype, terminal);
     switch (error)
     {
     case -1:
@@ -67,7 +67,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
         break;
     default:
         fprintf(stderr,
-            "read_terminfo(): Weird return value from load_tinfo().\n");
+            "read_terminfo(): Weird return value from tw_tload_terminfo().\n");
         exit(1);
     }
 
@@ -79,7 +79,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Initialize alternate character set map 
      */
-    init_acsmap(terminal);
+    tw_tinit_acsmap(terminal);
 
     /*
      * Initialize window list for wredraw_all 
@@ -95,9 +95,9 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      * Initialize terminal 
      */
     terminal->use_delays = 1;   /* Use delays after each magic sequence */
-    terminal->event_mask = KEY_PRESS | BUTTON1_PRESS | BUTTON3_PRESS | MOTION;
+    terminal->event_mask = TW_KEY_PRESS | TW_BUTTON1_PRESS | TW_BUTTON3_PRESS | TW_MOTION;
     terminal->event_top = 0;
-    terminal->button_status = BUTTON_UP;
+    terminal->button_status = TW_BUTTON_UP;
     terminal->windowid = -1;
 
     /*
@@ -106,7 +106,7 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     tcgetattr(fileno(fpout), &terminal->tty_mode);
     terminal->startup_tty_mode = terminal->tty_mode;
     terminal->mode_stack = NULL;
-    tpush_tty(terminal);
+    tw_tpush_tty(terminal);
 
     /*
      * Initialize file streams 
@@ -131,30 +131,30 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      * Init keymap 
      */
     terminal->max_keys = TW_INITIAL_KEYS;
-    terminal->keymap = TW_MALLOC(terminal->max_keys, sequ_t);
+    terminal->keymap = TW_MALLOC(terminal->max_keys, tw_sequ_t);
 
     /*
      * Init input mask 
      */
-    TSELECT_INPUT(terminal, KEY_PRESS | BUTTON_PRESS | BUTTON_RELEASE);
+    TW_TSELECT_INPUT(terminal, TW_KEY_PRESS | TW_BUTTON_PRESS | TW_BUTTON_RELEASE);
 
     if ((buff = TW_MALLOC(TW_TBUFF_SIZE, char)) == NULL)
     {
-        fprintf(fperr, "init_term(): Cannot malloc output buffer.\n");
+        fprintf(fperr, "tw_init_term(): Cannot malloc output buffer.\n");
         exit(1);
     }
     fflush(terminal->fpout);
     setvbuf(terminal->fpout, buff, _IOFBF, TW_TBUFF_SIZE);
     if (flags & MOUSE_ON)
-        tadd_key_mouse(terminal);
-    init_keymap(terminal);
+        tw_tadd_key_mouse(terminal);
+    tw_tinit_keymap(terminal);
 
     /*
-     * Force tset_foreground() and tset_background() to send 
+     * Force tw_tset_foreground() and tw_tset_background() to send 
      * B&W color magic sequences in case terminal has been left in
      * some other colors 
      */
-    if (TCOLOR_TERM(terminal))
+    if (TW_TCOLOR_TERM(terminal))
     {
         ISET_FOREGROUND(&terminal->image, -1);
         ISET_BACKGROUND(&terminal->image, -1);
@@ -163,15 +163,15 @@ term_t *init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Set terminal to white on black 
      */
-    tset_foreground(terminal, TW_WHITE);
-    tset_background(terminal, TW_BLACK);
+    tw_tset_foreground(terminal, TW_WHITE);
+    tw_tset_background(terminal, TW_BLACK);
 
-    TENABLE_ACS(terminal);
+    TW_TENABLE_ACS(terminal);
     return (terminal);
 }
 
 
-void init_acsmap(term_t * terminal)
+void tw_tinit_acsmap(tw_term_t * terminal)
 {
     unsigned char *p;
 
@@ -234,7 +234,7 @@ void init_acsmap(term_t * terminal)
 }
 
 
-void resize_terminal(term_t * terminal)
+void resize_terminal(tw_term_t * terminal)
 {
     int still_no_size;
     struct winsize wsize;

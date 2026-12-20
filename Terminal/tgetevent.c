@@ -13,13 +13,13 @@
  * Modifications:
  ************************************************************************/
 
-int tgetevent(term_t * terminal, event_t * event)
+int tw_tgetevent(tw_term_t * terminal, tw_event_t * event)
 {
     /*
      * All of the below must be static for auto-repeat, since
-     * tgetevent() is returned from and reentered between repeats 
+     * tw_tgetevent() is returned from and reentered between repeats 
      */
-    static event_t temp_event = EVENT_INIT;
+    static tw_event_t temp_event = TW_EVENT_INIT;
     static int button_event_type, old_line, old_col;
     static struct timeval *timeout = NULL, delay;
     fd_set readfds;
@@ -28,10 +28,10 @@ int tgetevent(term_t * terminal, event_t * event)
     /*
      * If button releases are masked, reset repeat stuff 
      */
-    if (((terminal->event_mask & BUTTON_RELEASE) == 0) ||
-        (terminal->button_status == BUTTON_UNKNOWN))
+    if (((terminal->event_mask & TW_BUTTON_RELEASE) == 0) ||
+        (terminal->button_status == TW_BUTTON_UNKNOWN))
     {
-        terminal->button_status = BUTTON_UP;
+        terminal->button_status = TW_BUTTON_UP;
         timeout = NULL;
         temp_event.repeat = -1;
     }
@@ -58,12 +58,12 @@ int tgetevent(term_t * terminal, event_t * event)
          * Make sure all output is displayed before blocking for input 
          */
         if ((MOUSE_FD(terminal->mouse) > -1) && pointer_moved)
-            tdisplay_mouse_pointer(terminal);
+            tw_tdisplay_mouse_pointer(terminal);
 
         /*
          * Get new event, or time out for mouse button auto-repeat 
          */
-        TFLUSH_OUT(terminal);
+        TW_TFLUSH_OUT(terminal);
         if ((status =
                 select(fd_count, (select_t *) & readfds, NULL, NULL,
                     timeout) != 0))
@@ -73,7 +73,7 @@ int tgetevent(term_t * terminal, event_t * event)
              */
             if (FD_ISSET(fileno(terminal->fpin), &readfds))
             {
-                tget_key_event(terminal, &temp_event);
+                tw_tget_key_event(terminal, &temp_event);
                 timeout = NULL;
             }
             /*
@@ -85,16 +85,16 @@ int tgetevent(term_t * terminal, event_t * event)
                 /*
                  * ATI bus mouse sends data even when idle 
                  */
-                tget_mouse_event(terminal, &temp_event);
-                pointer_moved = (old_line != TMOUSE_LINE(terminal)) ||
-                    (old_col != TMOUSE_COL(terminal));
+                tw_tget_mouse_event(terminal, &temp_event);
+                pointer_moved = (old_line != TW_TMOUSE_LINE(terminal)) ||
+                    (old_col != TW_TMOUSE_COL(terminal));
                 if (pointer_moved)
                 {
-                    terase_mouse_pointer(terminal, old_line, old_col);
-                    old_line = TMOUSE_LINE(terminal);
-                    old_col = TMOUSE_COL(terminal);
+                    tw_terase_mouse_pointer(terminal, old_line, old_col);
+                    old_line = TW_TMOUSE_LINE(terminal);
+                    old_col = TW_TMOUSE_COL(terminal);
                 } else
-                    temp_event.type &= ~MOTION;
+                    temp_event.type &= ~TW_MOTION;
             }
 
             /*
@@ -103,19 +103,19 @@ int tgetevent(term_t * terminal, event_t * event)
             /*
              * If just pressed, set initial timeout for auto-repeat 
              */
-            if (temp_event.type & BUTTON_PRESS)
+            if (temp_event.type & TW_BUTTON_PRESS)
             {
                 /*
                  * sprintw(2,50,"Button press: button_down = %d",button_down);
                  */
-                if (terminal->button_status == BUTTON_UP)
+                if (terminal->button_status == TW_BUTTON_UP)
                 {
                     button_event_type = temp_event.type;
                     /*
                      * Set button status only if release events are seen 
                      */
-                    if ((terminal->event_mask & BUTTON_RELEASE) != 0)
-                        terminal->button_status = BUTTON_DOWN;
+                    if ((terminal->event_mask & TW_BUTTON_RELEASE) != 0)
+                        terminal->button_status = TW_BUTTON_DOWN;
                     timeout = &delay;
                     delay.tv_sec = 0, delay.tv_usec = 500000;
                     temp_event.repeat = -1;     /* Gets incremented later */
@@ -125,9 +125,9 @@ int tgetevent(term_t * terminal, event_t * event)
             /*
              * If released, cancel timeout and reset repeat count 
              */
-            else if (temp_event.type & BUTTON_RELEASE)
+            else if (temp_event.type & TW_BUTTON_RELEASE)
             {
-                terminal->button_status = BUTTON_UP;
+                terminal->button_status = TW_BUTTON_UP;
                 timeout = NULL;
                 temp_event.repeat = -1; /* Gets incremented later */
             }
@@ -137,10 +137,10 @@ int tgetevent(term_t * terminal, event_t * event)
             temp_event.type = button_event_type;
         }
 
-        if (terminal->button_status == BUTTON_DOWN)
+        if (terminal->button_status == TW_BUTTON_DOWN)
             ++temp_event.repeat;
     } while (((temp_event.type & terminal->event_mask) == 0) ||
-        ((temp_event.type & MOTION) && !pointer_moved));
+        ((temp_event.type & TW_MOTION) && !pointer_moved));
 
     /*
      * If event is NULL, caller only wants value 
@@ -160,27 +160,27 @@ int tgetevent(term_t * terminal, event_t * event)
  * Modifications:
  ************************************************************************/
 
-int tget_key_event(term_t * terminal, event_t * event)
+int tw_tget_key_event(tw_term_t * terminal, tw_event_t * event)
 {
     static int last_press = 0;
 
-    event->value = tgetseq(terminal, event->seq, TW_SEQ_LEN);
+    event->value = tw_tgetseq(terminal, event->seq, TW_SEQ_LEN);
     switch (event->value)
     {
         /*
          * Hard-coded vt200/xterm mouse for now 
          */
-    case KEY_MOUSE:
-        switch ((tgetc(terminal) - 32) & 0x03)
+    case TW_KEY_MOUSE:
+        switch ((tw_tgetc(terminal) - 32) & 0x03)
         {
         case 0:
-            last_press = event->type = BUTTON1_PRESS;
+            last_press = event->type = TW_BUTTON1_PRESS;
             break;
         case 1:
-            last_press = event->type = BUTTON2_PRESS;
+            last_press = event->type = TW_BUTTON2_PRESS;
             break;
         case 2:
-            last_press = event->type = BUTTON3_PRESS;
+            last_press = event->type = TW_BUTTON3_PRESS;
             break;
         case 3:                /* Some button release */
             /*
@@ -189,11 +189,11 @@ int tget_key_event(term_t * terminal, event_t * event)
             event->type = last_press << 3;
             break;
         }
-        GET_TERMINFO_MOUSE_POS(terminal, event->mouse_line, event->mouse_col);
+        TW_GET_TERMINFO_MOUSE_POS(terminal, event->mouse_line, event->mouse_col);
         break;
     default:
         event->repeat = 0;
-        event->type = KEY_PRESS;
+        event->type = TW_KEY_PRESS;
         break;
     }
     return 0;
@@ -209,7 +209,7 @@ int tget_key_event(term_t * terminal, event_t * event)
  * Modifications:
  ************************************************************************/
 
-int tget_mouse_event(term_t * terminal, event_t * event)
+int tw_tget_mouse_event(tw_term_t * terminal, tw_event_t * event)
 {
     int new_line = terminal->scaled_mouse_line,
         new_col = terminal->scaled_mouse_col, status;
@@ -218,17 +218,17 @@ int tget_mouse_event(term_t * terminal, event_t * event)
     /*
      * Read mouse packet 
      */
-    status = tget_mouse_packet(terminal, &packet);
+    status = tw_tget_mouse_packet(terminal, &packet);
     if (status != 0)
     {
-        int max_line = (TLINES(terminal) - 1) * terminal->mouse_y_scale,
-            max_col = (TCOLS(terminal) - 1) * terminal->mouse_x_scale;
+        int max_line = (TW_TLINES(terminal) - 1) * terminal->mouse_y_scale,
+            max_col = (TW_TCOLS(terminal) - 1) * terminal->mouse_x_scale;
 
         /*
          * Update mouse position 
          */
-        update_pos(packet.dy, &new_line, max_line);
-        update_pos(packet.dx, &new_col, max_col);
+        tw_update_pos(packet.dy, &new_line, max_line);
+        tw_update_pos(packet.dx, &new_col, max_col);
 
         /*
          * Move mouse pointer 
@@ -242,9 +242,9 @@ int tget_mouse_event(term_t * terminal, event_t * event)
         /*
          * Set up temp_event with mouse info 
          */
-        event->value = KEY_MOUSE;
-        event->mouse_line = TMOUSE_LINE(terminal);
-        event->mouse_col = TMOUSE_COL(terminal);
+        event->value = TW_KEY_MOUSE;
+        event->mouse_line = TW_TMOUSE_LINE(terminal);
+        event->mouse_col = TW_TMOUSE_COL(terminal);
         event->seq[0] = '\0';
 
         event->type = 0;
@@ -255,19 +255,19 @@ int tget_mouse_event(term_t * terminal, event_t * event)
          * We don't report the same button press more than once 
          */
         if (packet.button1_press)
-            event->type = BUTTON1_PRESS;
+            event->type = TW_BUTTON1_PRESS;
         else if (packet.button2_press)
-            event->type = BUTTON2_PRESS;
+            event->type = TW_BUTTON2_PRESS;
         else if (packet.button3_press)
-            event->type = BUTTON3_PRESS;
+            event->type = TW_BUTTON3_PRESS;
         else if (packet.button1_release)
-            event->type = BUTTON1_RELEASE;
+            event->type = TW_BUTTON1_RELEASE;
         else if (packet.button2_release)
-            event->type = BUTTON2_RELEASE;
+            event->type = TW_BUTTON2_RELEASE;
         else if (packet.button3_release)
-            event->type = BUTTON3_RELEASE;
+            event->type = TW_BUTTON3_RELEASE;
         if (packet.dx || packet.dy)
-            event->type |= MOTION;
+            event->type |= TW_MOTION;
     }
     return status;
 }
@@ -282,66 +282,66 @@ int tget_mouse_event(term_t * terminal, event_t * event)
  * Modifications:
  ************************************************************************/
 
-void tdisplay_mouse_pointer(term_t * terminal)
+void tw_tdisplay_mouse_pointer(tw_term_t * terminal)
 {
-    int mouse_line = TMOUSE_LINE(terminal),
-        mouse_col = TMOUSE_COL(terminal), curline, curcol;
+    int mouse_line = TW_TMOUSE_LINE(terminal),
+        mouse_col = TW_TMOUSE_COL(terminal), curline, curcol;
     int save_modes, save_fg, save_bg, use_attr, fg = TW_WHITE, bg = TW_BLACK, modes;
 
     if (!terminal->mouse_pointer_visible)
         return;
 
     /*
-     * Maybe should use lower level move than tmove_to 
+     * Maybe should use lower level move than tw_tmove_to 
      */
-    TFIND_CURSOR(terminal, curline, curcol);
-    if ((TCUR_LINE(terminal) != mouse_line)
-        || (TCUR_COL(terminal) != mouse_col))
-        tmove_to(terminal, mouse_line, mouse_col);
-    modes = TMODES(terminal, mouse_line, mouse_col);
-    if (TCOLOR_TERM(terminal))
+    TW_TFIND_CURSOR(terminal, curline, curcol);
+    if ((TW_TCUR_LINE(terminal) != mouse_line)
+        || (TW_TCUR_COL(terminal) != mouse_col))
+        tw_tmove_to(terminal, mouse_line, mouse_col);
+    modes = TW_TMODES(terminal, mouse_line, mouse_col);
+    if (TW_TCOLOR_TERM(terminal))
     {
-        fg = TFOREGROUND(terminal, mouse_line, mouse_col);
-        bg = TBACKGROUND(terminal, mouse_line, mouse_col);
+        fg = TW_TFOREGROUND(terminal, mouse_line, mouse_col);
+        bg = TW_TBACKGROUND(terminal, mouse_line, mouse_col);
         use_attr = (fg == TW_WHITE) && (bg == TW_BLACK);
     } else
         use_attr = 1;
 
     if (use_attr)
     {
-        save_modes = TCUR_MODES(terminal);
-        if (TCOLOR_TERM(terminal))
+        save_modes = TW_TCUR_MODES(terminal);
+        if (TW_TCOLOR_TERM(terminal))
         {
-            if (TCUR_FOREGROUND(terminal) != TW_WHITE)
-                tset_foreground(terminal, TW_WHITE);
-            if (TCUR_BACKGROUND(terminal) != TW_BLACK)
-                tset_background(terminal, TW_BLACK);
+            if (TW_TCUR_FOREGROUND(terminal) != TW_WHITE)
+                tw_tset_foreground(terminal, TW_WHITE);
+            if (TW_TCUR_BACKGROUND(terminal) != TW_BLACK)
+                tw_tset_background(terminal, TW_BLACK);
         }
         if (modes & TW_MODE_REVERSE)
-            tset_modes(terminal, TW_MODE_NORMAL | (modes & TW_MODE_ACS));
+            tw_tset_modes(terminal, TW_MODE_NORMAL | (modes & TW_MODE_ACS));
         else
-            tset_modes(terminal, TW_MODE_REVERSE | (modes & TW_MODE_ACS));
+            tw_tset_modes(terminal, TW_MODE_REVERSE | (modes & TW_MODE_ACS));
 
         /*
          * Display on screen without changing attributes in image 
          */
-        putc(TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
+        putc(TW_TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
 
-        tset_modes(terminal, save_modes);
+        tw_tset_modes(terminal, save_modes);
     } else
     {
-        save_fg = TCUR_FOREGROUND(terminal);
-        save_bg = TCUR_BACKGROUND(terminal);
-        tset_foreground(terminal, bg);
-        tset_background(terminal, fg);
-        tset_modes(terminal, modes & TW_MODE_ACS);
+        save_fg = TW_TCUR_FOREGROUND(terminal);
+        save_bg = TW_TCUR_BACKGROUND(terminal);
+        tw_tset_foreground(terminal, bg);
+        tw_tset_background(terminal, fg);
+        tw_tset_modes(terminal, modes & TW_MODE_ACS);
 
-        putc(TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
+        putc(TW_TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
 
-        tset_foreground(terminal, save_fg);
-        tset_background(terminal, save_bg);
+        tw_tset_foreground(terminal, save_fg);
+        tw_tset_background(terminal, save_bg);
     }
-    tmove_to(terminal, curline, curcol);
+    tw_tmove_to(terminal, curline, curcol);
 }
 
 
@@ -354,7 +354,7 @@ void tdisplay_mouse_pointer(term_t * terminal)
  * Modifications:
  ************************************************************************/
 
-void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
+void tw_terase_mouse_pointer(tw_term_t * terminal, int mouse_line, int mouse_col)
 {
     int curline, curcol;
     int save_modes, save_fg, save_bg, use_attr, fg = TW_WHITE, bg = TW_BLACK;
@@ -363,55 +363,55 @@ void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
         return;
 
     /*
-     * Maybe should use lower level move than tmove_to 
+     * Maybe should use lower level move than tw_tmove_to 
      */
-    if (TCOLOR_TERM(terminal))
+    if (TW_TCOLOR_TERM(terminal))
     {
-        fg = TFOREGROUND(terminal, mouse_line, mouse_col);
-        bg = TBACKGROUND(terminal, mouse_line, mouse_col);
+        fg = TW_TFOREGROUND(terminal, mouse_line, mouse_col);
+        bg = TW_TBACKGROUND(terminal, mouse_line, mouse_col);
         use_attr = (fg == TW_WHITE) && (bg == TW_BLACK);
     } else
         use_attr = 1;
 
-    TFIND_CURSOR(terminal, curline, curcol);
+    TW_TFIND_CURSOR(terminal, curline, curcol);
     if ((curline != mouse_line) || (curcol != mouse_col))
-        tmove_to(terminal, mouse_line, mouse_col);
+        tw_tmove_to(terminal, mouse_line, mouse_col);
 
     if (use_attr)
     {
-        save_modes = TCUR_MODES(terminal);
-        if (TCOLOR_TERM(terminal))
+        save_modes = TW_TCUR_MODES(terminal);
+        if (TW_TCOLOR_TERM(terminal))
         {
-            if (TCUR_FOREGROUND(terminal) != TW_WHITE)
-                tset_foreground(terminal, TW_WHITE);
-            if (TCUR_BACKGROUND(terminal) != TW_BLACK)
-                tset_background(terminal, TW_BLACK);
+            if (TW_TCUR_FOREGROUND(terminal) != TW_WHITE)
+                tw_tset_foreground(terminal, TW_WHITE);
+            if (TW_TCUR_BACKGROUND(terminal) != TW_BLACK)
+                tw_tset_background(terminal, TW_BLACK);
         }
-        tset_modes(terminal, TMODES(terminal, mouse_line, mouse_col));
+        tw_tset_modes(terminal, TW_TMODES(terminal, mouse_line, mouse_col));
 
         /*
          * Display on screen without changing attributes in image 
          */
-        putc(TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
+        putc(TW_TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
 
-        tset_modes(terminal, save_modes);
+        tw_tset_modes(terminal, save_modes);
     } else
     {
-        save_fg = TCUR_FOREGROUND(terminal);
-        save_bg = TCUR_BACKGROUND(terminal);
-        tset_foreground(terminal, fg);
-        tset_background(terminal, bg);
-        tset_modes(terminal, TMODES(terminal, mouse_line, mouse_col));
+        save_fg = TW_TCUR_FOREGROUND(terminal);
+        save_bg = TW_TCUR_BACKGROUND(terminal);
+        tw_tset_foreground(terminal, fg);
+        tw_tset_background(terminal, bg);
+        tw_tset_modes(terminal, TW_TMODES(terminal, mouse_line, mouse_col));
 
         /*
          * Display on screen without changing attributes in image 
          */
-        putc(TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
+        putc(TW_TCHAR(terminal, mouse_line, mouse_col), terminal->fpout);
 
-        tset_foreground(terminal, save_fg);
-        tset_background(terminal, save_bg);
+        tw_tset_foreground(terminal, save_fg);
+        tw_tset_background(terminal, save_bg);
     }
-    tmove_to(terminal, curline, curcol);
+    tw_tmove_to(terminal, curline, curcol);
 }
 
 
@@ -424,7 +424,7 @@ void terase_mouse_pointer(term_t * terminal, int mouse_line, int mouse_col)
  * Modifications:
  ************************************************************************/
 
-void update_pos(int d, int *pos, int max)
+void tw_update_pos(int d, int *pos, int max)
 {
     double new_pos;
 

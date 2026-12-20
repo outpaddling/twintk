@@ -1,7 +1,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-int tw_getc(win_t * win)
+int tw_getc(tw_win_t * win)
 {
     int ch;
 
@@ -14,8 +14,8 @@ int tw_getc(win_t * win)
     /*
      * Read character 
      */
-    ch = tgetc(win->terminal);
-    if (TTY_LFLAG_ON(win->terminal, ECHO) && isascii(ch) && isprint(ch))
+    ch = tw_tgetc(win->terminal);
+    if (TW_TTY_LFLAG_ON(win->terminal, ECHO) && isascii(ch) && isprint(ch))
 	tw_iputc(&win->image, ch);
     return (ch);
 }

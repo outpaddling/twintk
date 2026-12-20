@@ -30,31 +30,31 @@
 #include "twintk_term.h"
 
 void
-tredraw(term_t * terminal, int topline, int leftcol, int bottomline,
+tw_tredraw_region(tw_term_t * terminal, int topline, int leftcol, int bottomline,
     int rightcol)
 {
     int l, save_top, save_bottom, save_line, save_col;
     int save_mode;
 
-    save_mode = TCUR_MODES(terminal);
-    save_top = TSCROLL_TOP(terminal);
-    save_bottom = TSCROLL_BOTTOM(terminal);
-    TFIND_CURSOR(terminal, save_line, save_col);
-    tchange_scroll_region(terminal, 0, TLINES(terminal) - 1);
+    save_mode = TW_TCUR_MODES(terminal);
+    save_top = TW_TSCROLL_TOP(terminal);
+    save_bottom = TW_TSCROLL_BOTTOM(terminal);
+    TW_TFIND_CURSOR(terminal, save_line, save_col);
+    tw_tchange_scroll_region(terminal, 0, TW_TLINES(terminal) - 1);
 
     /*
      * Redraw all but the bottom line of the terminal 
      */
-    for (l = topline; (l <= bottomline) && (l < TLINES(terminal) - 1); ++l)
-	tredraw_line_leave_cursor(terminal, l, leftcol, rightcol);
+    for (l = topline; (l <= bottomline) && (l < TW_TLINES(terminal) - 1); ++l)
+	tw_tredraw_line_leave_cursor(terminal, l, leftcol, rightcol);
 
     /*
      * Redraw bottom line, except last char to avoid scroll 
      */
-    if (l == TLINES(terminal) - 1)
-	tredraw_line_leave_cursor(terminal, l, leftcol, rightcol - 1);
+    if (l == TW_TLINES(terminal) - 1)
+	tw_tredraw_line_leave_cursor(terminal, l, leftcol, rightcol - 1);
 
-    tchange_scroll_region(terminal, save_top, save_bottom);
-    tmove_to(terminal, save_line, save_col);
-    tset_modes(terminal, save_mode);
+    tw_tchange_scroll_region(terminal, save_top, save_bottom);
+    tw_tmove_to(terminal, save_line, save_col);
+    tw_tset_modes(terminal, save_mode);
 }

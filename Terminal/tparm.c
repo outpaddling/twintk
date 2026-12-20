@@ -7,9 +7,9 @@
 #define BUFFER_LEN  256
 
 #ifdef __STDC__
-char *tparm(char *string, ...)
+char *tw_tparm(char *string, ...)
 #else
-char *tparm(string)
+char *tw_tparm(string)
 	char *string;
 #endif
 
@@ -32,7 +32,7 @@ char *tparm(string)
 
 #ifdef TRACE
     if (_tracing)
-	_tracef("tparm(%s,%d,%d,%d,%d,%d,%d,%d,%d,%d) called",
+	_tracef("tw_tparm(%s,%d,%d,%d,%d,%d,%d,%d,%d,%d) called",
             string, param[0], param[1], param[2], param[3],
             param[4], param[5], param[6], param[7], param[8]);
 #endif
@@ -96,7 +96,7 @@ char *tparm(string)
 	    case 'c':
 		number = TW_NPOP();
 		/*
-		 * Escape special chars for raw_print() 
+		 * Escape special chars for tw_traw_print() 
 		 */
 		if ((number == '$') || (number == '\\') || (number == 0))
 		    *(bufptr++) = '\\';

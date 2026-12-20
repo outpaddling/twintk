@@ -4,8 +4,8 @@
 #include "twintk.h"
 
 float
-tw_get_float(win_t * win, double incoming, double min, double max,
-    event_t * event)
+tw_get_float(tw_win_t * win, double incoming, double min, double max,
+    tw_event_t * event)
 {
     return (float)tw_get_double(win, (long)incoming, (long)min, (long)max,
         event);
@@ -13,8 +13,8 @@ tw_get_float(win_t * win, double incoming, double min, double max,
 
 
 double
-tw_get_double(win_t * win, double incoming, double min, double max,
-    event_t * event)
+tw_get_double(tw_win_t * win, double incoming, double min, double max,
+    tw_event_t * event)
 {
     int len, pos = 0, p, ch, line, col, maxlen, touched = 0, cooked;
     char temp[20], *tail;
@@ -45,12 +45,12 @@ tw_get_double(win_t * win, double incoming, double min, double max,
     cooked = win->terminal->tty_mode.c_lflag & (IEXTEN | ICANON | ISIG | ECHO);
     if (cooked)
     {
-	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tw_tpush_tty(win->terminal);
+	tw_tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
-    tpush_event_mask(win->terminal);
-    TSELECT_INPUT(win->terminal, KEY_PRESS | BUTTON_PRESS);
+    tw_tpush_event_mask(win->terminal);
+    TW_TSELECT_INPUT(win->terminal, TW_KEY_PRESS | TW_BUTTON_PRESS);
 
     do
     {
@@ -60,14 +60,14 @@ tw_get_double(win_t * win, double incoming, double min, double max,
 	    /*
 	     * Ignore mouse button events 
 	     */
-	case KEY_MOUSE:
+	case TW_KEY_MOUSE:
 	    break;
-	case KEY_BACKSPACE:
+	case TW_KEY_BACKSPACE:
 	    if (pos > 0)
-		--pos;          /* And on to KEY_DC... */
+		--pos;          /* And on to TW_KEY_DC... */
 	    else
 		break;
-	case KEY_DC:
+	case TW_KEY_DC:
 	    if (len > 0)
 	    {
 		--len;
@@ -79,14 +79,14 @@ tw_get_double(win_t * win, double incoming, double min, double max,
 		tw_move_to(win, line, col + pos);
 	    }
 	    break;
-	case KEY_LEFT:
+	case TW_KEY_LEFT:
 	    if (pos > 0)
 	    {
 		--pos;
 		tw_move_left(win);
 	    }
 	    break;
-	case KEY_RIGHT:
+	case TW_KEY_RIGHT:
 	    if (pos < len)
 	    {
 		++pos;
@@ -129,13 +129,13 @@ tw_get_double(win_t * win, double incoming, double min, double max,
     else if (outgoing < min)
 	outgoing = min;
     if (cooked)
-	tpop_tty(win->terminal);
-    tpop_event_mask(win->terminal);
+	tw_tpop_tty(win->terminal);
+    tw_tpop_event_mask(win->terminal);
     return (outgoing);
 }
 
 
-int tw_insert_float_digit(win_t * win, char *temp, int ch, int *pos,
+int tw_insert_float_digit(tw_win_t * win, char *temp, int ch, int *pos,
     int maxlen, int line, int col, int *len, int touched)
 {
     int p;

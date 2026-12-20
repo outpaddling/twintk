@@ -37,7 +37,7 @@
  * Restore all tty modes to a previous mode popped from the stack.
  */
 
-int tpop_tty(term_t * terminal)
+int tw_tpop_tty(tw_term_t * terminal)
 {
     tw_node_t *temp;
     int stat;
@@ -50,14 +50,14 @@ int tpop_tty(term_t * terminal)
 	/*
 	 * stat |= tcsetattr(fileno(terminal->fpout),TCSADRAIN,&terminal->tty_mode);
 	 */
-	TFLUSH_OUT(terminal);
+	TW_TFLUSH_OUT(terminal);
 	temp = terminal->mode_stack;
 	terminal->mode_stack = terminal->mode_stack->next;
 	free(temp);
 	return (stat);
     } else
     {
-	fprintf(stderr, "tpop_tty(): Stack empty!");
+	fprintf(stderr, "tw_tpop_tty(): Stack empty!");
 	return (TW_FAILURE);
     }
 }

@@ -19,7 +19,7 @@ const short Split = 1;
 
 #define MUST_SWAP   *( ((char *)(&Split)) + 1)
 
-int load_tinfo(char *term_name, term_t * terminal)
+int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
 {
     int fd = -1, bytes_read, num_strings, i;
     struct tinfo_header header;
@@ -30,10 +30,10 @@ int load_tinfo(char *term_name, term_t * terminal)
     /*
      * Temp space to inhale terminfo data into 
      */
-    short offset[MAX_STRINGS];  /* String offsets in str_table */
-    short numbers[MAX_NUMBERS]; /* Numeric caps */
-    char booleans[MAX_BOOLEANS];        /* Boolean caps */
-    char *strings[MAX_STRINGS]; /* Pointers to string caps */
+    short offset[TW_MAX_STRINGS];  /* String offsets in str_table */
+    short numbers[TW_MAX_NUMBERS]; /* Numeric caps */
+    char booleans[TW_MAX_BOOLEANS];        /* Boolean caps */
+    char *strings[TW_MAX_STRINGS]; /* Pointers to string caps */
 
     /*
      * Permanent contiguous space malloc()'d for strings end to end 
@@ -82,7 +82,7 @@ int load_tinfo(char *term_name, term_t * terminal)
                 *term_name, term_name);
         if ((fd = open(filename, O_RDONLY, 0)) == -1)
         {
-            snprintf(message, PATH_MAX + 50, "load_tinfo(): Could not open %s",
+            snprintf(message, PATH_MAX + 50, "tw_tload_terminfo(): Could not open %s",
                 filename);
             perror(message);
             if (errno == ENOENT)
@@ -122,7 +122,7 @@ int load_tinfo(char *term_name, term_t * terminal)
     {
         close(fd);
         fprintf(stderr,
-            "load_tinfo(): Bad magic number (%o) in terminfo entry %s.\n",
+            "tw_tload_terminfo(): Bad magic number (%o) in terminfo entry %s.\n",
             header.magic, filename);
         return (-1);
     }
@@ -142,11 +142,11 @@ int load_tinfo(char *term_name, term_t * terminal)
     /*
      * Read booleans 
      */
-    read(fd, booleans, MIN(MAX_BOOLEANS, header.bool_count));
-    if (header.bool_count > MAX_BOOLEANS)
-        lseek(fd, (long)(header.bool_count - MAX_BOOLEANS), SEEK_CUR);
+    read(fd, booleans, MIN(TW_MAX_BOOLEANS, header.bool_count));
+    if (header.bool_count > TW_MAX_BOOLEANS)
+        lseek(fd, (long)(header.bool_count - TW_MAX_BOOLEANS), SEEK_CUR);
     else
-        for (i = header.bool_count; i < MAX_BOOLEANS; i++)
+        for (i = header.bool_count; i < TW_MAX_BOOLEANS; i++)
             booleans[i] = 0;
 
     if (TW_ODD(header.name_size + header.bool_count))
@@ -162,17 +162,17 @@ int load_tinfo(char *term_name, term_t * terminal)
     /*
      * Read numbers 
      */
-    read(fd, numbers, MIN(MAX_NUMBERS, header.num_count) * 2);
+    read(fd, numbers, MIN(TW_MAX_NUMBERS, header.num_count) * 2);
     if (MUST_SWAP)
     {
-        for (i = 0; i < MIN(header.num_count, MAX_NUMBERS); i++)
+        for (i = 0; i < MIN(header.num_count, TW_MAX_NUMBERS); i++)
             numbers[i] = TW_SWAP(numbers[i]);
     }
 
-    if (header.num_count > MAX_NUMBERS)
-        lseek(fd, (long)(2 * (header.num_count - MAX_NUMBERS)), SEEK_CUR);
+    if (header.num_count > TW_MAX_NUMBERS)
+        lseek(fd, (long)(2 * (header.num_count - TW_MAX_NUMBERS)), SEEK_CUR);
     else
-        for (i = header.num_count; i < MAX_NUMBERS; i++)
+        for (i = header.num_count; i < TW_MAX_NUMBERS; i++)
             numbers[i] = -1;
 
 #ifdef DEBUG
@@ -184,14 +184,14 @@ int load_tinfo(char *term_name, term_t * terminal)
     /*
      * Read string offsets 
      */
-    num_strings = MIN(MAX_STRINGS, header.str_count);
+    num_strings = MIN(TW_MAX_STRINGS, header.str_count);
 #ifdef DEBUG
     fprintf(stderr, "Reading %d strings...\n", header.str_count);
 #endif
     bytes_read = read(fd, offset, sizeof(*offset) * num_strings);
     if (bytes_read <= 0)
     {
-        fprintf(stderr, "load_tinfo(): Could not read strings.\n");
+        fprintf(stderr, "tw_tload_terminfo(): Could not read strings.\n");
         close(fd);
         return (-1);
     }
@@ -209,10 +209,10 @@ int load_tinfo(char *term_name, term_t * terminal)
             strings[i] = (offset[i] == -1) ? NULL : str_table + offset[i];
     }
 
-    if (header.str_count > MAX_STRINGS)
-        lseek(fd, (long)(2 * (header.str_count - MAX_STRINGS)), SEEK_CUR);
+    if (header.str_count > TW_MAX_STRINGS)
+        lseek(fd, (long)(2 * (header.str_count - TW_MAX_STRINGS)), SEEK_CUR);
     else
-        for (i = header.str_count; i < MAX_STRINGS; i++)
+        for (i = header.str_count; i < TW_MAX_STRINGS; i++)
             strings[i] = NULL;
 
 #ifdef DEBUG
@@ -225,7 +225,7 @@ int load_tinfo(char *term_name, term_t * terminal)
     close(fd);
     if (bytes_read != header.str_size)
     {
-        fprintf(stderr, "load_tinfo(): Error reading string table.\n");
+        fprintf(stderr, "tw_tload_terminfo(): Error reading string table.\n");
         return (-1);
     }
 
@@ -243,8 +243,8 @@ int load_tinfo(char *term_name, term_t * terminal)
 #endif
 
     /*
-     * Assign values to named fields in term_t structure 
+     * Assign values to named fields in tw_term_t structure 
      */
-    init_names(terminal, booleans, numbers, strings);
+    tw_tinit_names(terminal, booleans, numbers, strings);
     return (0);
 }

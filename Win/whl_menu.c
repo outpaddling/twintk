@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void highlight_last_char(win_t * win, int submenu)
+void highlight_last_char(tw_win_t * win, int submenu)
 {
     if (submenu)
 	tw_putc(win, '>');
@@ -12,7 +12,7 @@ void highlight_last_char(win_t * win, int submenu)
 
 
 void
-tw_highlight_menu_item(win_t * win, char *text, int row, int no_color,
+tw_highlight_menu_item(tw_win_t * win, char *text, int row, int no_color,
     int reverse_menu, int fg, int bg, int hl_fg, int hl_bg, int main_mode,
     int highlight_mode, int lc, int rc)
 {
@@ -32,7 +32,7 @@ tw_highlight_menu_item(win_t * win, char *text, int row, int no_color,
     if (reverse_menu)
     {
 	tw_move_to(win, row, 1);
-	if (TCOLOR_TERM(win->terminal) && !no_color)
+	if (TW_TCOLOR_TERM(win->terminal) && !no_color)
 	{
 	    tw_set_foreground(win, fg);
 	    tw_set_background(win, bg);

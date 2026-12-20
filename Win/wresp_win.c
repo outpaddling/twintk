@@ -3,10 +3,10 @@
 #include "twintk.h"
 
 int
-tw_response_win(term_t * term, int line, int col, char *message[],
+tw_response_win(tw_term_t * term, int line, int col, char *message[],
     char *buttons[], int extra_flags, tw_border_t * border)
 {
-    win_t *win;
+    tw_win_t *win;
     int ch, flags = TW_IMAGE_IN_BORDER | TW_IMAGE_SHADOW | TW_IMAGE_NO_AUTO_SCROLL | extra_flags;
     size_t width = 4, height, l;
     char **p;
@@ -18,7 +18,7 @@ tw_response_win(term_t * term, int line, int col, char *message[],
 	width += strlen(*p) + 2;
     for (p = message; *p != NULL; ++p)
 	width = TW_MAX(strlen(*p) + 8, width);
-    width = MIN(width, TCOLS(term) - 2);
+    width = MIN(width, TW_TCOLS(term) - 2);
     height = 6 + (p - message);
 
     win = tw_new_win(term, height, width, line, col, flags);

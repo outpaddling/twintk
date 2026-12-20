@@ -1,10 +1,10 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void tw_unlist_win(win_t * win)
+void tw_unlist_win(tw_win_t * win)
 {
-    winlist_t *p, *parent;
-    term_t *terminal = win->terminal;
+    tw_winlist_t *p, *parent;
+    tw_term_t *terminal = win->terminal;
 
     /*
      * Empty list? 
@@ -48,16 +48,16 @@ void tw_unlist_win(win_t * win)
 }
 
 
-int tw_show_list(term_t * terminal)
+int tw_show_list(tw_term_t * terminal)
 {
-    winlist_t *p;
+    tw_winlist_t *p;
 
-    tmove_to(terminal, TLINES(terminal) - 10, 0);
-    tputs(terminal, "Windows: ");
+    tw_tmove_to(terminal, TW_TLINES(terminal) - 10, 0);
+    tw_tputs(terminal, "Windows: ");
     for (p = terminal->winlist_head; p != NULL; p = p->next)
-	tprintf(terminal, "%p->", p->win);
-    tprintf(terminal, "\n\r");
-    TFLUSH_OUT(terminal);
-    tgetc(terminal);
+	tw_tprintf(terminal, "%p->", p->win);
+    tw_tprintf(terminal, "\n\r");
+    TW_TFLUSH_OUT(terminal);
+    tw_tgetc(terminal);
     return 0;
 }

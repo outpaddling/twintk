@@ -10,8 +10,8 @@
 			    (TW_LINES(w) - 2))
 
 int
-tw_get_menu(win_t * win, char *string, char *list[], int str_max,
-    event_t * event)
+tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
+    tw_event_t * event)
 {
     int ch,
         cooked,
@@ -39,8 +39,8 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
     cooked = win->terminal->tty_mode.c_lflag & (IEXTEN | ICANON | ISIG | ECHO);
     if (cooked)
     {
-	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tw_tpush_tty(win->terminal);
+	tw_tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
     /*
@@ -69,8 +69,8 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
 	cur_str = MIN(first_str + col * lines + line, last_str);
     }
 
-    tpush_event_mask(win->terminal);
-    TIGNORE_EVENT(win->terminal, MOTION);
+    tw_tpush_event_mask(win->terminal);
+    TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
 	/*
@@ -105,32 +105,32 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
 	ch = tw_get_event(win, event);
 	switch (ch)
 	{
-	case KEY_DOWN:
+	case TW_KEY_DOWN:
 	    if (cur_str < total_strings - 1)
 		++cur_str;
 	    else
 		done = 1;
 	    break;
-	case KEY_UP:
+	case TW_KEY_UP:
 	    if (cur_str > 0)
 		--cur_str;
 	    else
 		done = 1;
 	    break;
-	case KEY_LEFT:
+	case TW_KEY_LEFT:
 	    if (cur_str >= lines)
 		cur_str -= lines;
 	    else
 		cur_str = 0;
 	    break;
-	case KEY_RIGHT:
+	case TW_KEY_RIGHT:
 	    if (cur_str <= total_strings - lines - 1)
 		cur_str += lines;
 	    else
 		cur_str = total_strings - 1;
 	    break;
-	case KEY_MOUSE:
-	    if (event->type == BUTTON1_PRESS)
+	case TW_KEY_MOUSE:
+	    if (event->type == TW_BUTTON1_PRESS)
 	    {
 		if (tw_mouse_in_win(win, win, event) &&
 		    (event->mouse_line > 0) && (event->mouse_col > 0) &&
@@ -192,7 +192,7 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
 			 */
 			if (xt_difftimeofday(&curtime, &prevtime) < 300000)
 			{
-			    event->type = KEY_PRESS;
+			    event->type = TW_KEY_PRESS;
 			    ch = event->value = '\004';
 			} else
 			    prevtime = curtime;
@@ -217,7 +217,7 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
 	tw_nputs(win, list[cur_str], maxlen);
     }
     while ((ch != '\t') && (ch != TWC_INPUT_DONE) && (ch != TWC_INPUT_CANCEL)
-        && (ch != 16) && (ch != '\n') && (ch != '\r') && (ch != KEY_ENTER)
+        && (ch != 16) && (ch != '\n') && (ch != '\r') && (ch != TW_KEY_ENTER)
         && !outside_click && !done);
 
     /*
@@ -229,13 +229,13 @@ tw_get_menu(win_t * win, char *string, char *list[], int str_max,
      * Reset terminal modes 
      */
     if (cooked)
-	tpop_tty(win->terminal);
-    tpop_event_mask(win->terminal);
+	tw_tpop_tty(win->terminal);
+    tw_tpop_event_mask(win->terminal);
     return ch;
 }
 
 
-void display_strings(win_t * win, char *list[], int first_str)
+void display_strings(tw_win_t * win, char *list[], int first_str)
 {
     int c, c2, total_strings, maxlen = 0, len;
     char *p;

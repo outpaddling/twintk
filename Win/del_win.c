@@ -1,9 +1,9 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void tw_del_win(win_t ** win)
+void tw_del_win(tw_win_t ** win)
 {
-    win_t *w = *win, *shadow = NULL;
+    tw_win_t *w = *win, *shadow = NULL;
 
     if (w != NULL)
     {

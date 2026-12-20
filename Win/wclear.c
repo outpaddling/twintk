@@ -3,7 +3,7 @@
 #include <unistd.h>
 #include "twintk.h"
 
-void tw_clear_win(win_t * win)
+void tw_clear_win(tw_win_t * win)
 {
     int line;
 
@@ -19,7 +19,7 @@ void tw_clear_win(win_t * win)
     tw_sync_modes(win);
 
     if (TW_FULL_SCREEN_VIEW(win))       /* View window is full screen */
-	tclear_screen(win->terminal);
+	tw_tclear_screen(win->terminal);
     else if (TW_FULL_WIDTH_VIEW(win))   /* View window is full width of screen */
     {
 	for (line = 0; line < win->view_lines; ++line)

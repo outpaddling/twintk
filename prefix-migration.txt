@@ -5,3 +5,11 @@ UPPER_LEFT -> TW_BORDER_UPPER_LEFT, etc.
 PLAIN -> TW_IMAGE_PLAIN, etc.
 
 NORMAL_MODE -> TW_MODE_NORMAL, etc.
+event_type tw_event_category_t
+init_keymap -> tw_tinit_keymap
+init_names -> tw_tinit_names
+init_acsmap -> tw_tinit_acsmap
+load_termcap -> tw_tload_termcap
+load_tinfo -> tw_tload_terminfo
+raw_print -> tw_traw_print
+tredraw -> tw_tredraw_region

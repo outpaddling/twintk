@@ -1,11 +1,11 @@
 #include <string.h>
 #include "twintk.h"
 
-win_t *tw_message_win(term_t * term, char *message[], int fg, int bg, int attr)
+tw_win_t *tw_message_win(tw_term_t * term, char *message[], int fg, int bg, int attr)
 {
     char **p;
     int lines = 0, cols = 0, len, line;
-    win_t *win;
+    tw_win_t *win;
 
     /*
      * Determine size of window needed 
@@ -20,8 +20,8 @@ win_t *tw_message_win(term_t * term, char *message[], int fg, int bg, int attr)
     /*
      * Open new window 
      */
-    win = tw_new_win(term, lines + 2, cols + 4, (TLINES(term) - lines) / 2 - 1,
-        (TCOLS(term) - cols) / 2 - 1, TW_IMAGE_PLAIN);
+    win = tw_new_win(term, lines + 2, cols + 4, (TW_TLINES(term) - lines) / 2 - 1,
+        (TW_TCOLS(term) - cols) / 2 - 1, TW_IMAGE_PLAIN);
     if (win != NULL)
     {
 	tw_set_foreground(win, fg);

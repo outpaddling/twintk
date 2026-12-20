@@ -6,7 +6,7 @@
  * Change the scrolling region on terminal screen
  *************************************************/
 
-int tchange_scroll_region(term_t * terminal, int top, int bottom)
+int tw_tchange_scroll_region(tw_term_t * terminal, int top, int bottom)
 {
     char *sc;
 
@@ -20,7 +20,7 @@ int tchange_scroll_region(term_t * terminal, int top, int bottom)
         /*
          * Change terminal 
          */
-        raw_print(terminal, tparm(sc, top, bottom));
+        tw_traw_print(terminal, tw_tparm(sc, top, bottom));
     }
 
     /*

@@ -1,9 +1,9 @@
 /*********************************************************************
 * Add the character sequence "new_str" to array of sequences "seq"
-* Each sequence consists of a string and a value.  The get_seq()     
+* Each sequence consists of a string and a value.  The tw_st_get_seq()     
 * function will find the string and return the value associated
 * with it.  Strings are stored in sorted order for efficient lookup
-* by get_seq().
+* by tw_st_get_seq().
 **********************************************************************/
 
 #include <stdio.h>
@@ -12,20 +12,20 @@
 #include <xtend/string.h>       // xt_strviscpy()
 #include "twintk_term.h"
 
-int add_seq(sequ_t seq_table[], char new_str[], int value, int max_seq)
+int tw_st_add_seq(tw_sequ_t seq_table[], char new_str[], int value, int max_seq)
 {
     int s, c, diff = 1;
     static int count = 0;
     unsigned char temp[128];
 
     if (new_str == NULL)
-        return (NULL_SEQ_STR);
+        return (TW_NULL_SEQ_STR);
 
     /*
      * Room left in array? 
      */
     if (count == max_seq)
-        return (SEQ_TABLE_FULL);
+        return (TW_SEQ_TABLE_FULL);
 
     /*
      * Mark current end of array for the loop that follows 
@@ -62,8 +62,8 @@ int add_seq(sequ_t seq_table[], char new_str[], int value, int max_seq)
     }
     xt_strviscpy(temp, (unsigned char *)new_str, 127);
     /*
-     * fprintf(stderr,"add_seq(): Warning: Sequence %s, key %d collided with existing key %d.\n",
+     * fprintf(stderr,"tw_st_add_seq(): Warning: Sequence %s, key %d collided with existing key %d.\n",
      * new_str, value, seq_table[s].value);
      */
-    return (SEQ_COLLISION);     /* Diff == 0 (collision) */
+    return (TW_SEQ_COLLISION);     /* Diff == 0 (collision) */
 }

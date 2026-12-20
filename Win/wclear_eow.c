@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tw_clear_to_eow(win_t * win)
+void tw_clear_to_eow(tw_win_t * win)
 {
     int l, start_line, start_col;
 
@@ -12,7 +12,7 @@ void tw_clear_to_eow(win_t * win)
     if (TW_BOTTOM_OF_SCREEN(win) && TW_FULL_WIDTH_VIEW(win))
     {
 	tw_iclear_eos(&win->image);
-	tclear_eos(win->terminal);
+	tw_tclear_eos(win->terminal);
     } else
     {
 	/*

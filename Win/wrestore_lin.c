@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_restore_line(win_t * win, int line, int leftcol, int rightcol)
+void tw_restore_line(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
@@ -12,23 +12,23 @@ void tw_restore_line(win_t * win, int line, int leftcol, int rightcol)
 
 
 void
-tw_restore_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
+tw_restore_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     unsigned char *char_ptr, *last_char_ptr, *tchar_ptr;
     tw_attr_t *attr_ptr, *last_attr_ptr, *tattr_ptr;
-    term_t *terminal;
+    tw_term_t *terminal;
 
     terminal = win->terminal;
-    //tcur_mode = TCUR_MODES(terminal);
+    //tcur_mode = TW_TCUR_MODES(terminal);
 
     /*
      * Find first modified character position 
      */
     char_ptr = &TW_CHAR(win, line, leftcol);
     attr_ptr = &TW_ATTR(win, line, leftcol);
-    tchar_ptr = &TCHAR(terminal, TW_SCREEN_LINE(win) + line,
+    tchar_ptr = &TW_TCHAR(terminal, TW_SCREEN_LINE(win) + line,
         TW_SCREEN_COL(win) + leftcol);
-    tattr_ptr = &TATTR(terminal, TW_SCREEN_LINE(win) + line,
+    tattr_ptr = &TW_TATTR(terminal, TW_SCREEN_LINE(win) + line,
         TW_SCREEN_COL(win) + leftcol);
     last_char_ptr = &TW_CHAR(win, line, rightcol);
 
@@ -48,9 +48,9 @@ tw_restore_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
      * Find last modified char position 
      */
     last_attr_ptr = &TW_ATTR(win, line, rightcol);
-    tchar_ptr = &TCHAR(terminal, TW_SCREEN_LINE(win) + line,
+    tchar_ptr = &TW_TCHAR(terminal, TW_SCREEN_LINE(win) + line,
         TW_SCREEN_COL(win) + rightcol);
-    tattr_ptr = &TATTR(terminal, TW_SCREEN_LINE(win) + line,
+    tattr_ptr = &TW_TATTR(terminal, TW_SCREEN_LINE(win) + line,
         TW_SCREEN_COL(win) + rightcol);
     while ((*last_char_ptr == *tchar_ptr) &&
         (memcmp(last_attr_ptr, tattr_ptr, sizeof(*tattr_ptr)) == 0) &&

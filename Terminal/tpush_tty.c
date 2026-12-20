@@ -30,7 +30,7 @@
 #include <stdlib.h>
 #include "twintk_term.h"
 
-int tpush_tty(term_t * terminal)
+int tw_tpush_tty(tw_term_t * terminal)
 {
     tw_node_t *temp;
 
@@ -38,7 +38,7 @@ int tpush_tty(term_t * terminal)
     terminal->mode_stack = TW_MALLOC(1, tw_node_t);
     if (terminal->mode_stack == NULL)
     {
-	fprintf(stderr, "tpush_tty(): Out of memory.\n");
+	fprintf(stderr, "tw_tpush_tty(): Out of memory.\n");
 	return (TW_FAILURE);
     }
     terminal->mode_stack->mode = terminal->tty_mode;

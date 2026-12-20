@@ -5,7 +5,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void tw_get_string_putc(win_t * win, int ch, tw_str_t string_type)
+void tw_get_string_putc(tw_win_t * win, int ch, tw_str_t string_type)
 {
     if (string_type == TWC_SECURE)
 	tw_putc(win, '*');
@@ -14,21 +14,21 @@ void tw_get_string_putc(win_t * win, int ch, tw_str_t string_type)
 }
 
 
-char *tw_get_string(win_t * win, char *string, int maxlen, int field_width,
-    tw_str_t string_type, event_t * event)
+char *tw_get_string(tw_win_t * win, char *string, int maxlen, int field_width,
+    tw_str_t string_type, tw_event_t * event)
 {
     return tw_get_string_hist(win, string, maxlen, field_width, string_type,
         event, NULL);
 }
 
 
-char *tw_get_string_hist(win_t * win, char *string, int maxlen,
-    int field_width, tw_str_t string_type, event_t * event, char *history[])
+char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
+    int field_width, tw_str_t string_type, tw_event_t * event, char *history[])
 {
     int len, pos = 0, first_pos = 0, p, ch, line, col, touched = 0,
         cooked, hist_index = 0, hist_count = 0;
     char *temp = (char *)malloc(maxlen + 1);
-    term_t *term = win->terminal;
+    tw_term_t *term = win->terminal;
 
     /*
      * If secure (invisible) input, always start with a blank string. 
@@ -52,11 +52,11 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
     cooked = term->tty_mode.c_lflag & (IEXTEN | ICANON | ISIG | ECHO);
     if (cooked)
     {
-	tpush_tty(term);
-	tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tw_tpush_tty(term);
+	tw_tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
-    tpush_event_mask(term);
-    TIGNORE_EVENT(term, BUTTON_RELEASE);
+    tw_tpush_event_mask(term);
+    TW_TIGNORE_EVENT(term, TW_BUTTON_RELEASE);
 
     /*
      * Display incoming string 
@@ -74,7 +74,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
     tw_blank_field(win, TW_MAX(field_width - len, 0));
     tw_move_to(win, line, col);
 
-    TIGNORE_EVENT(win->terminal, MOTION);
+    TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
 	ch = tw_get_event(win, event);
@@ -83,14 +83,14 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 	    /*
 	     * Ignore mouse button events 
 	     */
-	case KEY_MOUSE:
+	case TW_KEY_MOUSE:
 	    break;
-	case KEY_BACKSPACE:
+	case TW_KEY_BACKSPACE:
 	    if (pos > 0)
-		--pos;          /* And on to KEY_DC... */
+		--pos;          /* And on to TW_KEY_DC... */
 	    else
 		break;
-	case KEY_DC:
+	case TW_KEY_DC:
 	    /*
 	     * Don't try to delete if at end of string 
 	     */
@@ -98,7 +98,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 	    {
 		--len;
 		memmove(temp + pos, temp + pos + 1, len - pos);
-		if ((first_pos > 0) && (ch == KEY_BACKSPACE))
+		if ((first_pos > 0) && (ch == TW_KEY_BACKSPACE))
 		{
 		    --first_pos;
 		    tw_move_to(win, line, col);
@@ -116,7 +116,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 		}
 	    }
 	    break;
-	case KEY_LEFT:
+	case TW_KEY_LEFT:
 	    if (pos > 0)
 	    {
 		--pos;
@@ -136,7 +136,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 		}
 	    }
 	    break;
-	case KEY_RIGHT:
+	case TW_KEY_RIGHT:
 	    if (pos < len)
 	    {
 		++pos;
@@ -165,7 +165,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 	     * globfree(&glob_list);
 	     */
 	case '\002':           /* Ctrl+B = goto beginning */
-	case KEY_HOME:
+	case TW_KEY_HOME:
 	    pos = first_pos = 0;
 	    tw_move_to(win, line, col);
 	    for (p = 0; (p < field_width) && (p < len); ++p)
@@ -173,7 +173,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 	    tw_move_to(win, line, col);
 	    break;
 	case '\005':           /* Ctrl-E = goto eoln */
-	case KEY_END:
+	case TW_KEY_END:
 	    pos = len;
 	    if (pos > first_pos + field_width)
 	    {
@@ -190,7 +190,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 	    len = pos;
 	    tw_move_to(win, line, col + pos - first_pos);
 	    break;
-	case KEY_UP:
+	case TW_KEY_UP:
 	    if (history != NULL)
 		if (hist_index > 0)
 		{
@@ -200,7 +200,7 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
 		    pos = 0;
 		}
 	    break;
-	case KEY_DOWN:
+	case TW_KEY_DOWN:
 	    if (history != NULL)
 		if (history[hist_index] != NULL)
 		{
@@ -279,8 +279,8 @@ char *tw_get_string_hist(win_t * win, char *string, int maxlen,
     }
 
     if (cooked)
-	tpop_tty(term);
-    tpop_event_mask(term);
+	tw_tpop_tty(term);
+    tw_tpop_event_mask(term);
 
     free(temp);
     return (string);

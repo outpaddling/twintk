@@ -3,10 +3,10 @@
 #include <stdarg.h>
 
 #if (defined(__STDC__) || defined(_CFE)) && !defined(osf1)
-void tw_print_center(win_t * win, int line, char *format, ...)
+void tw_print_center(tw_win_t * win, int line, char *format, ...)
 #else
 void tw_print_center(win, line, format)
-	win_t *win;
+	tw_win_t *win;
 	int line;
 	char *format;
 #endif

@@ -14,13 +14,13 @@
  */
 
 int
-tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
+tw_get_item(tw_win_t * win, char *menu_text[], tw_event_t * event, int *start_line,
     int reverse_menu, char selected_text[])
 {
     int line = *start_line, old_line = -1, save_line, ch, cooked, done = TW_FALSE;
     char *dot_ptr;
     static int last_key = 0;
-    term_t *term = win->terminal;
+    tw_term_t *term = win->terminal;
 
     /*
      * Check terminal modes 
@@ -28,12 +28,12 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
     cooked = term->tty_mode.c_lflag & (IEXTEN | ICANON | ISIG | ECHO);
     if (cooked)
     {
-	tpush_tty(term);
-	tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tw_tpush_tty(term);
+	tw_tunset_tty(term, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
-    tpush_event_mask(win->terminal);
-    TIGNORE_EVENT(win->terminal, MOTION);
+    tw_tpush_event_mask(win->terminal);
+    TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
 	/*
@@ -50,16 +50,16 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 	ch = tw_get_event(win, event);
 	switch (ch)
 	{
-	case KEY_MOUSE:
-	    if (((event->type == BUTTON1_PRESS) &&
+	case TW_KEY_MOUSE:
+	    if (((event->type == TW_BUTTON1_PRESS) &&
 	            (event->repeat == 0)) ||
-	        (event->type == BUTTON1_RELEASE) ||
-	        (event->type == BUTTON1_MOTION))
+	        (event->type == TW_BUTTON1_RELEASE) ||
+	        (event->type == TW_BUTTON1_MOTION))
 	    {
 		ch = mouse_action(win, menu_text, event);
 		if (ch == TWC_OUTSIDE_WIN)
 		{
-		    if (event->type == BUTTON1_PRESS)
+		    if (event->type == TW_BUTTON1_PRESS)
 			done = TW_TRUE;
 		} else if (ch != TWC_HIT_HLINE)
 		{
@@ -79,11 +79,11 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 			    TW_HIGHLIGHT_MODE(win), TW_NORMAL_MODE(win),
 			    '>', '<');
 		    }
-		    done = (event->type == BUTTON1_RELEASE);
+		    done = (event->type == TW_BUTTON1_RELEASE);
 		}
 	    }
 	    break;
-	case KEY_UP:
+	case TW_KEY_UP:
 	case MOVE_UP:
 	    tw_highlight_menu_item(win, menu_text[line - 1], line,
 	        TW_NO_COLOR(win), reverse_menu,
@@ -100,7 +100,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 		    --line;
 	    }
 	    break;
-	case KEY_DOWN:
+	case TW_KEY_DOWN:
 	case MOVE_DOWN:
 	    tw_highlight_menu_item(win, menu_text[line - 1], line,
 	        TW_NO_COLOR(win), reverse_menu,
@@ -113,7 +113,7 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 	    if (line >= TW_LINES(win) - 1)
 		line = 1;
 	    break;
-	case KEY_ENTER:
+	case TW_KEY_ENTER:
 	case '\r':
 	case '\n':
 	    dot_ptr = strchr(menu_text[line - 1], '.');
@@ -121,8 +121,8 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
 		ch = dot_ptr[1];
 	    done = TW_TRUE;
 	    break;
-	case KEY_LEFT:
-	case KEY_RIGHT:
+	case TW_KEY_LEFT:
+	case TW_KEY_RIGHT:
 	case MOVE_LEFT:
 	case MOVE_RIGHT:
 	case TW_ESC:
@@ -157,15 +157,15 @@ tw_get_item(win_t * win, char *menu_text[], event_t * event, int *start_line,
     last_key = (ch < 128) && isupper(ch) ? tolower(ch) : ch;
     TW_CURSOR_NORMAL(win);
     if (cooked)
-	tpop_tty(term);
-    tpop_event_mask(win->terminal);
+	tw_tpop_tty(term);
+    tw_tpop_event_mask(win->terminal);
     if (selected_text != NULL)
 	strlcpy(selected_text, menu_text[line - 1], TWC_MENU_TEXT_LEN);
     return last_key;            /* Also held here as static */
 }
 
 
-int mouse_action(win_t * win, char *menu_text[], event_t * event)
+int mouse_action(tw_win_t * win, char *menu_text[], tw_event_t * event)
 {
     char *dot_ptr;
 

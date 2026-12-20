@@ -30,12 +30,12 @@
 #include <stdlib.h>
 #include "twintk_term.h"
 
-int tmove_to(term_t * terminal, int line, int col)
+int tw_tmove_to(tw_term_t * terminal, int line, int col)
 {
     int stat, old_modes;
 
     /*
-     * if ( (TCUR_LINE(terminal) == line) && (TCUR_COL(terminal) == col) )
+     * if ( (TW_TCUR_LINE(terminal) == line) && (TW_TCUR_COL(terminal) == col) )
      * return TW_SUCCESS;
      */
 
@@ -45,38 +45,38 @@ int tmove_to(term_t * terminal, int line, int col)
 	{
 	    if (!terminal->move_standout_mode)
 	    {
-		old_modes = TCUR_MODES(terminal);
-		tset_modes(terminal, TW_MODE_NORMAL);
-		raw_print(terminal, tparm(terminal->cursor_address, line,
+		old_modes = TW_TCUR_MODES(terminal);
+		tw_tset_modes(terminal, TW_MODE_NORMAL);
+		tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line,
 		        col));
-		tset_modes(terminal, old_modes);
+		tw_tset_modes(terminal, old_modes);
 	    }
 	    /*
 	     * else if ( strcmp(terminal->term_type,"xterm-color") == 0 )
 	     * {
 	     * int     fg,bg;
 	     * 
-	     * fg = TCUR_FOREGROUND(terminal);
-	     * bg = TCUR_BACKGROUND(terminal);
-	     * tset_foreground(terminal,TFOREGROUND(terminal,
-	     * TCUR_LINE(terminal),TCUR_COL(terminal)));
-	     * tset_background(terminal,TBACKGROUND(terminal,
-	     * TCUR_LINE(terminal),TCUR_COL(terminal)));
-	     * raw_print(terminal,tparm(terminal->cursor_address,line,col));
-	     * TFLUSH_OUT(terminal);
-	     * tset_foreground(terminal,fg);
-	     * tset_background(terminal,bg);
+	     * fg = TW_TCUR_FOREGROUND(terminal);
+	     * bg = TW_TCUR_BACKGROUND(terminal);
+	     * tw_tset_foreground(terminal,TW_TFOREGROUND(terminal,
+	     * TW_TCUR_LINE(terminal),TW_TCUR_COL(terminal)));
+	     * tw_tset_background(terminal,TW_TBACKGROUND(terminal,
+	     * TW_TCUR_LINE(terminal),TW_TCUR_COL(terminal)));
+	     * tw_traw_print(terminal,tw_tparm(terminal->cursor_address,line,col));
+	     * TW_TFLUSH_OUT(terminal);
+	     * tw_tset_foreground(terminal,fg);
+	     * tw_tset_background(terminal,bg);
 	     * }
 	     */
 	    else
-		raw_print(terminal, tparm(terminal->cursor_address, line,
+		tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line,
 	                col));
 
 	} else
-	    fprintf(stderr, "tmove_to(): Cannot update image.");
+	    fprintf(stderr, "tw_tmove_to(): Cannot update image.");
     } else
     {
-	fprintf(stderr, "tmove_to(): Terminal cannot address cursor.\n");
+	fprintf(stderr, "tw_tmove_to(): Terminal cannot address cursor.\n");
 	exit(TW_FAILURE);
     }
     return stat;

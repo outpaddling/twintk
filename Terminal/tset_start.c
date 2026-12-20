@@ -30,12 +30,12 @@
 
 #include "twintk_term.h"
 
-int tset_startup_tty(term_t * terminal)
+int tw_tset_startup_tty(tw_term_t * terminal)
 {
     int stat;
 
     terminal->tty_mode = terminal->startup_tty_mode;
-    TFLUSH_OUT(terminal);
+    TW_TFLUSH_OUT(terminal);
     stat = tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);
     return stat;
 }

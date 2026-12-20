@@ -31,16 +31,16 @@
 int     main()
 
 {
-    term_t  *terminal;
+    tw_term_t  *terminal;
     
-    terminal = init_term(stdin,stdout,stderr,NULL);
+    terminal = tw_init_term(stdin,stdout,stderr,NULL);
     
-    tclear_screen(terminal);
-    tmove_to(terminal,12,35);
-    tset_modes(terminal,TW_MODE_BLINK);
-    tputs(terminal,"Hello, world!");
-    tset_modes(terminal,TW_MODE_NORMAL);
-    tgetc(terminal);
+    tw_tclear_screen(terminal);
+    tw_tmove_to(terminal,12,35);
+    tw_tset_modes(terminal,TW_MODE_BLINK);
+    tw_tputs(terminal,"Hello, world!");
+    tw_tset_modes(terminal,TW_MODE_NORMAL);
+    tw_tgetc(terminal);
     return(0);
 }
 

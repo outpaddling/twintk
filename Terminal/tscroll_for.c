@@ -29,35 +29,35 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void tscroll_forward(term_t * terminal)
+void tw_tscroll_forward(tw_term_t * terminal)
 {
     int hard_scroll;
 
     /*
      * Get current screen position 
      */
-    // TFIND_CURSOR(terminal,curline,curcol);
+    // TW_TFIND_CURSOR(terminal,curline,curcol);
 
     /*
      * Scroll screen image 
      */
-    tw_iscroll_forward(&terminal->image, TSCROLL_TOP(terminal),
-        TSCROLL_BOTTOM(terminal));
+    tw_iscroll_forward(&terminal->image, TW_TSCROLL_TOP(terminal),
+        TW_TSCROLL_BOTTOM(terminal));
 
     /*
      * Scroll terminal 
      */
     hard_scroll = (terminal->scroll_forward != NULL) &&
         ((terminal->change_scroll_region != NULL) ||
-        ((TSCROLL_TOP(terminal) == 0) &&
-            (TSCROLL_BOTTOM(terminal) == TLINES(terminal) - 1)));
+        ((TW_TSCROLL_TOP(terminal) == 0) &&
+            (TW_TSCROLL_BOTTOM(terminal) == TW_TLINES(terminal) - 1)));
     if (hard_scroll)
     {
-	tmove_to(terminal, TSCROLL_BOTTOM(terminal), TCOLS(terminal) - 1);
-	raw_print(terminal, terminal->scroll_forward);
+	tw_tmove_to(terminal, TW_TSCROLL_BOTTOM(terminal), TW_TCOLS(terminal) - 1);
+	tw_traw_print(terminal, terminal->scroll_forward);
     } else
     {
-	tredraw(terminal, TSCROLL_TOP(terminal), 0,
-	    TSCROLL_BOTTOM(terminal), TCOLS(terminal) - 1);
+	tw_tredraw_region(terminal, TW_TSCROLL_TOP(terminal), 0,
+	    TW_TSCROLL_BOTTOM(terminal), TW_TCOLS(terminal) - 1);
     }
 }

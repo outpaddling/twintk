@@ -4,14 +4,14 @@
 
 #define MAX_BUTTONS 20
 
-void tw_draw_button(win_t * win, int line, int col, char *button)
+void tw_draw_button(tw_win_t * win, int line, int col, char *button)
 {
     int save = TW_CUR_MODES(win);
 
     tw_move_to(win, line, col);
     while (!isalnum(*button) && (*button != '\0'))
 	tw_putc(win, *button++);
-    if (THAS_UNDERLINE_MODE(win->terminal))
+    if (TW_THAS_UNDERLINE_MODE(win->terminal))
 	TW_SET_MODES(win, save | TW_MODE_UNDERLINE);
     else
 	TW_SET_MODES(win, save | TW_MODE_BOLD);
@@ -22,9 +22,9 @@ void tw_draw_button(win_t * win, int line, int col, char *button)
 }
 
 
-int tw_button_response(win_t * win, int button_line, char *buttons[])
+int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
 {
-    event_t event;
+    tw_event_t event;
     int ch, center, start[MAX_BUTTONS], len[MAX_BUTTONS], c, total_len,
         first_col, mouse_col, button_count, c2;
     char key[MAX_BUTTONS + 1];
@@ -59,8 +59,8 @@ int tw_button_response(win_t * win, int button_line, char *buttons[])
      * Get button selkection from user 
      */
     c = 0;
-    tpush_event_mask(win->terminal);
-    TIGNORE_EVENT(win->terminal, MOTION);
+    tw_tpush_event_mask(win->terminal);
+    TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
 	TW_SET_MODES(win, TW_MODE_NORMAL);
@@ -79,8 +79,8 @@ int tw_button_response(win_t * win, int button_line, char *buttons[])
 
 	switch (ch)
 	{
-	case KEY_MOUSE:
-	    if (event.type == BUTTON1_PRESS)
+	case TW_KEY_MOUSE:
+	    if (event.type == TW_BUTTON1_PRESS)
 		if (event.mouse_line == button_line)
 		{
 		    mouse_col = event.mouse_col - first_col;
@@ -93,23 +93,23 @@ int tw_button_response(win_t * win, int button_line, char *buttons[])
 		    }
 		}
 	    break;
-	case KEY_LEFT:
-	case KEY_BTAB:
+	case TW_KEY_LEFT:
+	case TW_KEY_BTAB:
 	    tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
 	    c = c == 0 ? button_count - 1 : c - 1;
 	    break;
-	case KEY_RIGHT:
+	case TW_KEY_RIGHT:
 	case '\t':
 	    tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
 	    c = (c + 1) % button_count;
 	    break;
-	case KEY_ENTER:
+	case TW_KEY_ENTER:
 	    return key[c];
 	default:
 	    break;
 	}
     } while (strchr(key, ch) == NULL);
-    tpop_event_mask(win->terminal);
+    tw_tpop_event_mask(win->terminal);
     return ch;
 }
 

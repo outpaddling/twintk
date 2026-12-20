@@ -9,7 +9,7 @@
 #include <time.h>
 #include "twintk_term.h"
 
-int topen_mouse_server(term_t * terminal, char *server, char *device, int type)
+int tw_topen_mouse_server(tw_term_t * terminal, char *server, char *device, int type)
 {
     char mouse_type[10];
     int mouse;
@@ -43,8 +43,8 @@ int topen_mouse_server(term_t * terminal, char *server, char *device, int type)
          * bytes = read(mouse,buff,999);
          */
         /*
-         * tprintf(terminal,"%d bytes read.\n",bytes);
-         * tgetc(terminal);
+         * tw_tprintf(terminal,"%d bytes read.\n",bytes);
+         * tw_tgetc(terminal);
          */
         MOUSE_TYPE(terminal->mouse) = type;
         MOUSE_FD(terminal->mouse) = mouse;
@@ -53,7 +53,7 @@ int topen_mouse_server(term_t * terminal, char *server, char *device, int type)
 }
 
 
-void tclose_mouse_server(term_t * terminal)
+void tw_tclose_mouse_server(tw_term_t * terminal)
 {
     if (MOUSE_FD(terminal->mouse) != -1)
     {

@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tw_outer_border(win_t * win)
+void tw_outer_border(tw_win_t * win)
 {
     int c, c2, l, ul = 201, up = 205, ur = 187, ri = 186, ll = 200, lo =
         205, lr = 188, le = 186;
@@ -9,7 +9,7 @@ void tw_outer_border(win_t * win)
 
     TW_SYNC_COLORS(win);
     tw_sync_modes(win);
-    original_mode = TCUR_MODES(win->terminal);
+    original_mode = TW_TCUR_MODES(win->terminal);
 
     /*
      * Set border characters 
@@ -24,8 +24,8 @@ void tw_outer_border(win_t * win)
         lo = TW_ACS_HLINE(win->terminal);
         ll = TW_ACS_LLCORNER(win->terminal);
         le = TW_ACS_VLINE(win->terminal);
-        if (THAS_ACS(win->terminal))
-            tset_modes(win->terminal, TW_MODE_ACS | original_mode);
+        if (TW_THAS_ACS(win->terminal))
+            tw_tset_modes(win->terminal, TW_MODE_ACS | original_mode);
     } else
     {
         ul = TW_BORDER_UPPER_LEFT(&image->border);
@@ -45,14 +45,14 @@ void tw_outer_border(win_t * win)
     {
         if (win->screen_col > 0)
         {
-            tmove_to(win->terminal, win->screen_line - 1, win->screen_col - 1);
-            tputc(win->terminal, ul);
+            tw_tmove_to(win->terminal, win->screen_line - 1, win->screen_col - 1);
+            tw_tputc(win->terminal, ul);
         } else
-            tmove_to(win->terminal, win->screen_line - 1, 0);
+            tw_tmove_to(win->terminal, win->screen_line - 1, 0);
         for (c = 0; c < win->view_cols; ++c)
-            tputc(win->terminal, up);
-        if (win->screen_col + TW_COLS(win) < TCOLS(win->terminal))
-            tputc(win->terminal, ur);
+            tw_tputc(win->terminal, up);
+        if (win->screen_col + TW_COLS(win) < TW_TCOLS(win->terminal))
+            tw_tputc(win->terminal, ur);
     }
 
     /*
@@ -64,12 +64,12 @@ void tw_outer_border(win_t * win)
     {
         for (l = 0; l < TW_LINES(win); ++l)
         {
-            tmove_to(win->terminal, win->screen_line + l, c);
-            tputc(win->terminal, le);
-            if (c2 < TCOLS(win->terminal))
+            tw_tmove_to(win->terminal, win->screen_line + l, c);
+            tw_tputc(win->terminal, le);
+            if (c2 < TW_TCOLS(win->terminal))
             {
-                tmove_to(win->terminal, win->screen_line + l, c2);
-                tputc(win->terminal, ri);
+                tw_tmove_to(win->terminal, win->screen_line + l, c2);
+                tw_tputc(win->terminal, ri);
             }
         }
     }
@@ -77,7 +77,7 @@ void tw_outer_border(win_t * win)
     /*
      * Right border 
      */
-    if (c < TCOLS(win->terminal))
+    if (c < TW_TCOLS(win->terminal))
     {
         for (l = 0; l < TW_LINES(win); ++l)
         {
@@ -87,20 +87,20 @@ void tw_outer_border(win_t * win)
     /*
      * Bottom border 
      */
-    if (win->screen_line + TW_LINES(win) < TLINES(win->terminal) - 1)
+    if (win->screen_line + TW_LINES(win) < TW_TLINES(win->terminal) - 1)
     {
         if (win->screen_col > 0)
         {
-            tmove_to(win->terminal, win->screen_line + TW_LINES(win),
+            tw_tmove_to(win->terminal, win->screen_line + TW_LINES(win),
                 win->screen_col - 1);
-            tputc(win->terminal, ll);
+            tw_tputc(win->terminal, ll);
         } else
-            tmove_to(win->terminal, win->screen_line + TW_LINES(win), 0);
+            tw_tmove_to(win->terminal, win->screen_line + TW_LINES(win), 0);
         for (c = 0; c < win->view_cols; ++c)
-            tputc(win->terminal, lo);
-        if (win->screen_col + TW_COLS(win) < TCOLS(win->terminal))
-            tputc(win->terminal, lr);
+            tw_tputc(win->terminal, lo);
+        if (win->screen_col + TW_COLS(win) < TW_TCOLS(win->terminal))
+            tw_tputc(win->terminal, lr);
     }
 
-    tset_modes(win->terminal, original_mode);
+    tw_tset_modes(win->terminal, original_mode);
 }

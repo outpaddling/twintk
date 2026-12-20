@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void tinsert_line(term_t * terminal)
+void tw_tinsert_line(tw_term_t * terminal)
 {
-    int curline = TCUR_LINE(terminal), lastline = TSCROLL_BOTTOM(terminal);
+    int curline = TW_TCUR_LINE(terminal), lastline = TW_TSCROLL_BOTTOM(terminal);
 
     /*
      * Update image 
@@ -15,11 +15,11 @@ void tinsert_line(term_t * terminal)
      */
     if (terminal->insert_line != NULL)
     {
-        raw_print(terminal, terminal->insert_line);
+        tw_traw_print(terminal, terminal->insert_line);
         /*
          * if ( !terminal->back_color_erase )
-         * tredraw_line(terminal,curline,0,TCOLS(terminal)-1);
+         * tw_tredraw_line(terminal,curline,0,TW_TCOLS(terminal)-1);
          */
     } else
-        tredraw(terminal, curline, 0, lastline, TCOLS(terminal) - 1);
+        tw_tredraw_region(terminal, curline, 0, lastline, TW_TCOLS(terminal) - 1);
 }

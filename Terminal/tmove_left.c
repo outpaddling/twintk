@@ -28,7 +28,7 @@
 
 #include "twintk_term.h"
 
-int tmove_left(term_t * terminal)
+int tw_tmove_left(tw_term_t * terminal)
 {
     int stat, line, col;
 
@@ -36,11 +36,11 @@ int tmove_left(term_t * terminal)
     if (stat == TW_SUCCESS)
     {
 	if (terminal->cursor_left != NULL)
-	    raw_print(terminal, terminal->cursor_left);
+	    tw_traw_print(terminal, terminal->cursor_left);
 	else
 	{
-	    TFIND_CURSOR(terminal, line, col);
-	    raw_print(terminal, tparm(terminal->cursor_address, line, col));
+	    TW_TFIND_CURSOR(terminal, line, col);
+	    tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line, col));
 	}
     }
     return (stat);

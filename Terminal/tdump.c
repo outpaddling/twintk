@@ -1,6 +1,6 @@
 #include "twintk_term.h"
 
-int tdump(term_t * term, char *filename)
+int tw_tdump(tw_term_t * term, char *filename)
 {
     FILE *fp;
     int line, col;
@@ -8,10 +8,10 @@ int tdump(term_t * term, char *filename)
     fp = fopen(filename, "w");
     if (fp == NULL)
         return TW_FAILURE;
-    for (line = 0; line < TLINES(term); ++line)
+    for (line = 0; line < TW_TLINES(term); ++line)
     {
-        for (col = 0; col < TCOLS(term); ++col)
-            putc(TCHAR(term, line, col), fp);
+        for (col = 0; col < TW_TCOLS(term); ++col)
+            putc(TW_TCHAR(term, line, col), fp);
         putc('\n', fp);
     }
     fclose(fp);

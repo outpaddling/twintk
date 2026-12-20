@@ -1,17 +1,17 @@
 #include "twintk.h"
 
-void tw_shadow(win_t * win)
+void tw_shadow(tw_win_t * win)
 {
     if (!TW_HAS_SHADOW(win))
     {
 	fprintf(stderr, "shadow(): Window was not defined with a shadow.\n");
 	return;
     }
-    if (THAS_DIM_MODE(win->terminal))
+    if (TW_THAS_DIM_MODE(win->terminal))
 	tw_dim_shadow(win);
-    else if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    else if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
 	tw_blank_shadow(win);
-    else if (THAS_ACS(win->terminal))
+    else if (TW_THAS_ACS(win->terminal))
 	tw_checker_shadow(win);
     else
 	tw_blank_shadow(win);
@@ -20,9 +20,9 @@ void tw_shadow(win_t * win)
 
 /* Make shadow border */
 
-void tw_checker_shadow(win_t * win)
+void tw_checker_shadow(tw_win_t * win)
 {
-    win_t *shadow_win = win->parent_win;
+    tw_win_t *shadow_win = win->parent_win;
     tw_image_t *image = &win->parent_win->image;
     int c, shadow = TW_ACS_CKBOARD(win->terminal);
     int original_mode = TW_ICUR_MODES(image);
@@ -41,26 +41,26 @@ void tw_checker_shadow(win_t * win)
      * See-through corner 
      */
     tw_imove_to(image, TW_ILINES(image) - 1, 0);
-    if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
     {
-	ISET_FOREGROUND(image, TFOREGROUND(win->terminal,
+	ISET_FOREGROUND(image, TW_TFOREGROUND(win->terminal,
 	        TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
 	        TW_SCREEN_COL(shadow_win)));
-	ISET_BACKGROUND(image, TBACKGROUND(win->terminal,
+	ISET_BACKGROUND(image, TW_TBACKGROUND(win->terminal,
 	        TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
 	        TW_SCREEN_COL(shadow_win)));
     } else
-	TW_ISET_MODES(image, TMODES(win->terminal,
+	TW_ISET_MODES(image, TW_TMODES(win->terminal,
                 TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
                 TW_SCREEN_COL(shadow_win)));
-    tw_iputc(image, TCHAR(win->terminal,
+    tw_iputc(image, TW_TCHAR(win->terminal,
             TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
             TW_SCREEN_COL(shadow_win)));
 
     /*
      * Checker shadow 
      */
-    if (THAS_ACS(win->terminal))
+    if (TW_THAS_ACS(win->terminal))
 	TW_ISET_MODES(image, /*TW_ICUR_MODES(image)| */ TW_MODE_ACS);
     else
 	TW_ISET_MODES(image, TW_MODE_NORMAL);
@@ -77,18 +77,18 @@ void tw_checker_shadow(win_t * win)
      * See-through corner 
      */
     tw_imove_to(image, 0, TW_COLS(shadow_win) - 1);
-    if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
     {
-	ISET_FOREGROUND(image, TFOREGROUND(win->terminal,
+	ISET_FOREGROUND(image, TW_TFOREGROUND(win->terminal,
 	        TW_SCREEN_LINE(shadow_win),
 	        TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
-	ISET_BACKGROUND(image, TBACKGROUND(win->terminal,
+	ISET_BACKGROUND(image, TW_TBACKGROUND(win->terminal,
 	        TW_SCREEN_LINE(shadow_win),
 	        TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
     } else
-	TW_ISET_MODES(image, TMODES(win->terminal, TW_SCREEN_LINE(shadow_win),
+	TW_ISET_MODES(image, TW_TMODES(win->terminal, TW_SCREEN_LINE(shadow_win),
                 TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
-    tw_iputc(image, TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
+    tw_iputc(image, TW_TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
             TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
 
     /*
@@ -96,17 +96,17 @@ void tw_checker_shadow(win_t * win)
      */
     for (c = 0; c < TW_LINES(shadow_win) - 2; ++c)
     {
-	if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+	if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
 	{
-	    ISET_FOREGROUND(image, TFOREGROUND(win->terminal,
+	    ISET_FOREGROUND(image, TW_TFOREGROUND(win->terminal,
 	            TW_SCREEN_LINE(shadow_win) + 1 + c,
 	            TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
-	    ISET_BACKGROUND(image, TBACKGROUND(win->terminal,
+	    ISET_BACKGROUND(image, TW_TBACKGROUND(win->terminal,
 	            TW_SCREEN_LINE(shadow_win) + 1 + c,
 	            TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
 	} else
 	    TW_ISET_MODES(image, TW_MODE_NORMAL);
-	if (THAS_ACS(win->terminal))
+	if (TW_THAS_ACS(win->terminal))
 	    TW_ISET_MODES(image, TW_ICUR_MODES(image) | TW_MODE_ACS);
 	tw_iaddc(image, c + 1, TW_COLS(shadow_win) - 1, shadow);
     }
@@ -116,9 +116,9 @@ void tw_checker_shadow(win_t * win)
 
 /* Make shadow border */
 
-void tw_blank_shadow(win_t * win)
+void tw_blank_shadow(tw_win_t * win)
 {
-    win_t *shadow_win = win->parent_win;
+    tw_win_t *shadow_win = win->parent_win;
     tw_image_t *image = &win->parent_win->image;
     int c, shadow = ' ', save_bg = TW_ICUR_BACKGROUND(image);
     int original_mode = TW_ICUR_MODES(image);
@@ -135,7 +135,7 @@ void tw_blank_shadow(win_t * win)
      */
     tw_imove_to(image, TW_LINES(shadow_win) - 1, 0);
     tw_match_term_ch(shadow_win, TW_LINES(shadow_win) - 1, 0);
-    tw_iputc(image, TCHAR(win->terminal,
+    tw_iputc(image, TW_TCHAR(win->terminal,
             TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
             TW_SCREEN_COL(shadow_win)));
 
@@ -149,7 +149,7 @@ void tw_blank_shadow(win_t * win)
      */
     tw_imove_to(image, 0, TW_COLS(shadow_win) - 1);
     tw_match_term_ch(shadow_win, 0, TW_COLS(shadow_win) - 1);
-    tw_iputc(image, TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
+    tw_iputc(image, TW_TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
             TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
 
     TW_ISET_MODES(image, TW_MODE_NORMAL);
@@ -162,11 +162,11 @@ void tw_blank_shadow(win_t * win)
 }
 
 
-void tw_dim_shadow(win_t * win)
+void tw_dim_shadow(tw_win_t * win)
 {
-    win_t *shadow_win = win->parent_win;
+    tw_win_t *shadow_win = win->parent_win;
     tw_image_t *image = &win->parent_win->image;
-    term_t *terminal = win->terminal;
+    tw_term_t *terminal = win->terminal;
     int c, tline, tcol;
     int original_mode = TW_ICUR_MODES(image);
 
@@ -182,7 +182,7 @@ void tw_dim_shadow(win_t * win)
      */
     tw_imove_to(image, TW_ILINES(image) - 1, 0);
     tw_match_term_ch(shadow_win, TW_LINES(shadow_win) - 1, 0);
-    tw_iputc(image, TCHAR(win->terminal,
+    tw_iputc(image, TW_TCHAR(win->terminal,
             TW_SCREEN_LINE(shadow_win) + TW_LINES(shadow_win) - 1,
             TW_SCREEN_COL(shadow_win)));
     ISET_FOREGROUND(image, TW_WHITE);
@@ -192,7 +192,7 @@ void tw_dim_shadow(win_t * win)
     {
 	tcol = TW_SCREEN_COL(shadow_win) + c + 1;
 	TW_ISET_MODES(image, TW_IMODES(&terminal->image, tline, tcol) | TW_MODE_DIM);
-	tw_iputc(image, TCHAR(win->terminal, tline, tcol));
+	tw_iputc(image, TW_TCHAR(win->terminal, tline, tcol));
     }
 
     /*
@@ -200,7 +200,7 @@ void tw_dim_shadow(win_t * win)
      */
     tw_imove_to(image, 0, TW_COLS(shadow_win) - 1);
     tw_match_term_ch(shadow_win, 0, TW_COLS(shadow_win) - 1);
-    tw_iputc(image, TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
+    tw_iputc(image, TW_TCHAR(win->terminal, TW_SCREEN_LINE(shadow_win),
             TW_SCREEN_COL(shadow_win) + TW_COLS(shadow_win) - 1));
     ISET_FOREGROUND(image, TW_WHITE);
     ISET_BACKGROUND(image, TW_BLACK);
@@ -209,21 +209,21 @@ void tw_dim_shadow(win_t * win)
     {
 	tline = TW_SCREEN_LINE(shadow_win) + c + 1;
 	TW_ISET_MODES(image, TW_IMODES(&terminal->image, tline, tcol) | TW_MODE_DIM);
-	tw_iaddc(image, c + 1, TW_COLS(shadow_win) - 1, TCHAR(win->terminal,
+	tw_iaddc(image, c + 1, TW_COLS(shadow_win) - 1, TW_TCHAR(win->terminal,
 	        tline, tcol));
     }
     TW_ISET_MODES(image, original_mode);
 }
 
 
-void tw_match_term_ch(win_t * win, int line, int col)
+void tw_match_term_ch(tw_win_t * win, int line, int col)
 {
     line += TW_SCREEN_LINE(win);
     col += TW_SCREEN_COL(win);
-    if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
     {
-	ISET_FOREGROUND(&win->image, TFOREGROUND(win->terminal, line, col));
-	ISET_BACKGROUND(&win->image, TBACKGROUND(win->terminal, line, col));
+	ISET_FOREGROUND(&win->image, TW_TFOREGROUND(win->terminal, line, col));
+	ISET_BACKGROUND(&win->image, TW_TBACKGROUND(win->terminal, line, col));
     }
-    TW_ISET_MODES(&win->image, TMODES(win->terminal, line, col));
+    TW_ISET_MODES(&win->image, TW_TMODES(win->terminal, line, col));
 }

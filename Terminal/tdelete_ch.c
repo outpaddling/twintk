@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk_term.h"
 
-void tdelete_ch(term_t * terminal)
+void tw_tdelete_ch(tw_term_t * terminal)
 {
     /*
      * Update screen image 
@@ -14,19 +14,19 @@ void tdelete_ch(term_t * terminal)
         /*
          * Update screen 
          */
-        raw_print(terminal, terminal->delete_character);
+        tw_traw_print(terminal, terminal->delete_character);
     } else                      /* Brute force */
     {
         int line, col, ch;
 
-        line = TCUR_LINE(terminal);
-        col = TCOLS(terminal) - 1;
+        line = TW_TCUR_LINE(terminal);
+        col = TW_TCOLS(terminal) - 1;
         ch = TW_ICHAR(&terminal->image, line, col);
         --col;
         while ((TW_ICHAR(&terminal->image, line, col) == ch)
-            && (col > TCUR_COL(terminal)))
+            && (col > TW_TCUR_COL(terminal)))
             --col;
-        tredraw(terminal, TCUR_LINE(terminal), TCUR_COL(terminal),
-            TCUR_LINE(terminal), col + 1);
+        tw_tredraw_region(terminal, TW_TCUR_LINE(terminal), TW_TCUR_COL(terminal),
+            TW_TCUR_LINE(terminal), col + 1);
     }
 }

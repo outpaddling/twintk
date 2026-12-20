@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tw_dump_win(win_t * win, char *filename)
+int tw_dump_win(tw_win_t * win, char *filename)
 {
     FILE *fp;
     int line, col;

@@ -1,6 +1,6 @@
 #include "twintk_term.h"
 
-int tinsert_mode(term_t * term)
+int tw_tinsert_mode(tw_term_t * term)
 {
     return 0;
 }

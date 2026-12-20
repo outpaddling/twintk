@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tw_redraw_line(win_t * win, int line, int leftcol, int rightcol)
+void tw_redraw_line(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
@@ -11,18 +11,18 @@ void tw_redraw_line(win_t * win, int line, int leftcol, int rightcol)
 
 
 void
-tw_redraw_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
+tw_redraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     unsigned char *char_ptr, *last_char_ptr;
     int tcur_mode, tcur_fg, tcur_bg, color;
     tw_attr_t *attr_ptr;
-    term_t *terminal;
+    tw_term_t *terminal;
 
     terminal = win->terminal;
-    color = TCOLOR_TERM(terminal);
-    tcur_mode = TCUR_MODES(terminal);
-    tcur_fg = TCUR_FOREGROUND(terminal);
-    tcur_bg = TCUR_BACKGROUND(terminal);
+    color = TW_TCOLOR_TERM(terminal);
+    tcur_mode = TW_TCUR_MODES(terminal);
+    tcur_fg = TW_TCUR_FOREGROUND(terminal);
+    tcur_bg = TW_TCUR_BACKGROUND(terminal);
 
     attr_ptr = &TW_ATTR(win, line, leftcol);
     char_ptr = &TW_CHAR(win, line, leftcol);
@@ -38,13 +38,13 @@ tw_redraw_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
 	if (color && (attr_ptr->foreground != tcur_fg))
 	{
 	    tcur_fg = attr_ptr->foreground;
-	    tset_foreground(win->terminal, tcur_fg);
+	    tw_tset_foreground(win->terminal, tcur_fg);
 	}
 
 	if (color && (attr_ptr->background != tcur_bg))
 	{
 	    tcur_bg = attr_ptr->background;
-	    tset_background(win->terminal, tcur_bg);
+	    tw_tset_background(win->terminal, tcur_bg);
 	}
 
 	/*
@@ -53,13 +53,13 @@ tw_redraw_line_leave_cursor(win_t * win, int line, int leftcol, int rightcol)
 	if (attr_ptr->mode != tcur_mode)
 	{
 	    tcur_mode = attr_ptr->mode;
-	    tset_modes(terminal, tcur_mode);
+	    tw_tset_modes(terminal, tcur_mode);
 	}
 
 	/*
 	 * Draw character 
 	 */
-	taddc(terminal, *char_ptr++);
+	tw_taddc(terminal, *char_ptr++);
 	++attr_ptr;
     }
 }

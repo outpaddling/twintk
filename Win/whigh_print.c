@@ -6,13 +6,13 @@
  * a '.' in normal text.
  **************************************************************/
 
-void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
+void tw_high_print(tw_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 {
     int c, ch;
-    term_t *terminal = win->terminal;
+    tw_term_t *terminal = win->terminal;
     tw_image_t *image = &win->image;
 
-    if (TCOLOR_TERM(terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(terminal) && !TW_NO_COLOR(win))
     {
 	ISET_FOREGROUND(image, fg);
 	ISET_BACKGROUND(image, bg);
@@ -34,7 +34,7 @@ void tw_high_print(win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
     {
 	int mode;
 
-	if (THAS_REVERSE_MODE(terminal))
+	if (TW_THAS_REVERSE_MODE(terminal))
 	    mode = TW_MODE_REVERSE;
 	else
 	    mode = TW_MODE_HIGHLIGHT;

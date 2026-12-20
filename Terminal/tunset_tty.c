@@ -32,7 +32,7 @@
 #include <stdlib.h>
 #include "twintk_term.h"
 
-int tunset_tty(term_t * terminal, int flag, int mode)
+int tw_tunset_tty(tw_term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {
@@ -54,7 +54,7 @@ int tunset_tty(term_t * terminal, int flag, int mode)
 	break;
 #endif
     default:
-	fprintf(terminal->fperr, "tunset_tty(): Invalid flag.\n");
+	fprintf(terminal->fperr, "tw_tunset_tty(): Invalid flag.\n");
 	exit(1);
     }
     return tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);

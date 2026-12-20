@@ -2,7 +2,7 @@
 #include "twintk_term.h"
 
 void
-init_names(term_t * terminal, char booleans[], short numbers[],
+tw_tinit_names(tw_term_t * terminal, char booleans[], short numbers[],
     char *strings[])
 {
     int c;
@@ -10,13 +10,13 @@ init_names(term_t * terminal, char booleans[], short numbers[],
     int *nptr;
     char **sptr;
 
-    for (c = 0, bptr = &terminal->auto_left_margin; c < MAX_BOOLEANS;
+    for (c = 0, bptr = &terminal->auto_left_margin; c < TW_MAX_BOOLEANS;
         ++c, ++bptr)
         *bptr = booleans[c];
 
-    for (c = 0, nptr = &terminal->columns; c < MAX_NUMBERS; ++c, ++nptr)
+    for (c = 0, nptr = &terminal->columns; c < TW_MAX_NUMBERS; ++c, ++nptr)
         *nptr = numbers[c];
 
-    for (c = 0, sptr = &terminal->back_tab; c < MAX_STRINGS; ++c, ++sptr)
+    for (c = 0, sptr = &terminal->back_tab; c < TW_MAX_STRINGS; ++c, ++sptr)
         *sptr = strings[c];
 }

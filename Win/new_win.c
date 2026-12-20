@@ -6,7 +6,7 @@
  *  Create a new window on the specified terminal screen.
  */
 
-win_t *tw_new_win(term_t * terminal,    /* The terminal in which the window should be created */
+tw_win_t *tw_new_win(tw_term_t * terminal,    /* The terminal in which the window should be created */
     int lines,                  /* Height of the new window */
     int cols,                   /* Width of the new window */
     int screen_line,            /* Location of top line of window on terminal */
@@ -14,7 +14,7 @@ win_t *tw_new_win(term_t * terminal,    /* The terminal in which the window shou
     int traits                  /* Bitmask of features, such as shadow, border */
     )
 {
-    win_t *win, *temp_win;
+    tw_win_t *win, *temp_win;
     int border_line, border_col;
 
     /*
@@ -62,19 +62,19 @@ win_t *tw_new_win(term_t * terminal,    /* The terminal in which the window shou
 }
 
 
-win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
+tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     int screen_col, int traits)
 {
-    win_t *win;
+    tw_win_t *win;
     int save_line = screen_line, save_col = screen_col;
 
     /*
      * Check for special position specifiers 
      */
     check_position(&screen_line, &screen_col, lines, cols,
-        TLINES(terminal), TCOLS(terminal));
+        TW_TLINES(terminal), TW_TCOLS(terminal));
 
-    win = (win_t *) malloc(sizeof(win_t));
+    win = (tw_win_t *) malloc(sizeof(tw_win_t));
     if (win == NULL)
     {
 	fprintf(stderr, "tw_new_win(): out of memory.\n");
@@ -100,7 +100,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
      * Check for special position specifiers 
      */
     check_position(&screen_line, &screen_col, lines, cols,
-        TLINES(terminal), TCOLS(terminal));
+        TW_TLINES(terminal), TW_TCOLS(terminal));
 
     /*
      * Set view size 
@@ -110,7 +110,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
     /*
      * Set screen position 
      */
-    if (screen_line >= TLINES(terminal))
+    if (screen_line >= TW_TLINES(terminal))
     {
 	fprintf(stderr, "tw_new_win(): screen_line (%d) is off the screen.\n",
 	    screen_line);
@@ -118,7 +118,7 @@ win_t *simple_win(term_t * terminal, int lines, int cols, int screen_line,
     } else
 	win->screen_line = screen_line;
 
-    if (screen_col >= TCOLS(terminal))
+    if (screen_col >= TW_TCOLS(terminal))
     {
 	fprintf(stderr, "tw_new_win(): screen_col (%d) is off the screen.\n",
 	    screen_col);
@@ -166,25 +166,25 @@ check_position(int *line_ptr, int *col_ptr, int lines, int cols,
 }
 
 
-void default_win_attr(win_t * win)
+void default_win_attr(tw_win_t * win)
 {
     win->win_attr.normal.foreground = TW_WHITE;
     win->win_attr.normal.background = TW_BLACK;
     win->win_attr.highlight.foreground = TW_BLUE;
     win->win_attr.highlight.background = TW_BLACK;
 
-    if (THAS_BOLD_MODE(win->terminal))
+    if (TW_THAS_BOLD_MODE(win->terminal))
 	win->win_attr.normal.mode = TW_MODE_BOLD;
     else
 	win->win_attr.normal.mode = TW_MODE_NORMAL;
-    if (THAS_REVERSE_MODE(win->terminal))
+    if (TW_THAS_REVERSE_MODE(win->terminal))
 	win->win_attr.highlight.mode = TW_MODE_REVERSE;
     else
 	win->win_attr.highlight.mode = TW_MODE_HIGHLIGHT;
 }
 
 
-void init_win(win_t * win, int lines, int cols)
+void init_win(tw_win_t * win, int lines, int cols)
 {
     win->view_lines = lines;
     win->view_cols = cols;

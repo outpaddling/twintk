@@ -1,8 +1,8 @@
 #include "twintk.h"
 
-void tw_redraw_all(term_t * terminal)
+void tw_redraw_all(tw_term_t * terminal)
 {
-    winlist_t *p;
+    tw_winlist_t *p;
     int parent_line, parent_col;
 
     for (p = terminal->winlist_head; p != NULL; p = p->next)
@@ -26,7 +26,7 @@ void tw_redraw_all(term_t * terminal)
 	{
 	    check_position(&parent_line, &parent_col,
 	        TW_LINES(p->win), TW_COLS(p->win),
-	        TLINES(terminal), TCOLS(terminal));
+	        TW_TLINES(terminal), TW_TCOLS(terminal));
 	    p->win->screen_line = parent_line;
 	    p->win->screen_col = parent_col;
 	}

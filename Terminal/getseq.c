@@ -13,7 +13,7 @@
 #include "twintk_term.h"
 
 int
-get_seq(sequ_t table[], int first, FILE * stream, char key_seq[],
+tw_st_get_seq(tw_sequ_t table[], int first, FILE * stream, char key_seq[],
     size_t max_len)
 {
     int s, len = 1, start = 0, diff = 0, chars = 1;

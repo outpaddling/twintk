@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tw_draw_border(win_t * win)
+void tw_draw_border(tw_win_t * win)
 {
     int c, top_left, top, top_right, right,
         bottom_right, bottom, bottom_left, left;
@@ -17,7 +17,7 @@ void tw_draw_border(win_t * win)
         bottom = TW_ACS_HLINE(win->terminal);
         bottom_left = TW_ACS_LLCORNER(win->terminal);
         left = TW_ACS_VLINE(win->terminal);
-        if (THAS_ACS(win->terminal))
+        if (TW_THAS_ACS(win->terminal))
             TW_ISET_MODES(image, original_mode | TW_MODE_ACS);
     } else
     {

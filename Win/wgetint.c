@@ -5,8 +5,8 @@
 #include "twintk.h"
 
 short
-tw_get_short(win_t * win, int incoming, int min, int max, int base,
-    event_t * event)
+tw_get_short(tw_win_t * win, int incoming, int min, int max, int base,
+    tw_event_t * event)
 {
     return (short)tw_get_long(win, (long)incoming, (long)min, (long)max, base,
         event);
@@ -14,32 +14,32 @@ tw_get_short(win_t * win, int incoming, int min, int max, int base,
 
 
 int
-tw_get_int(win_t * win, int incoming, int min, int max, int base,
-    event_t * event)
+tw_get_int(tw_win_t * win, int incoming, int min, int max, int base,
+    tw_event_t * event)
 {
     return (int)tw_get_long(win, (long)incoming, (long)min, (long)max, base,
         event);
 }
 
 
-unsigned short tw_get_ushort(win_t * win, unsigned short incoming,
-    unsigned short min, unsigned short max, int base, event_t * event)
+unsigned short tw_get_ushort(tw_win_t * win, unsigned short incoming,
+    unsigned short min, unsigned short max, int base, tw_event_t * event)
 {
     return (unsigned short)tw_get_ulong(win, (unsigned long)incoming,
         (unsigned long)min, (unsigned long)max, base, event);
 }
 
 
-unsigned int tw_get_uint(win_t * win, unsigned int incoming, unsigned int min,
-    unsigned int max, int base, event_t * event)
+unsigned int tw_get_uint(tw_win_t * win, unsigned int incoming, unsigned int min,
+    unsigned int max, int base, tw_event_t * event)
 {
     return (unsigned int)tw_get_ulong(win, (unsigned long)incoming,
         (unsigned long)min, (unsigned long)max, base, event);
 }
 
 
-long tw_get_long(win_t * win, long incoming, long min, long max, int base,
-    event_t * event)
+long tw_get_long(tw_win_t * win, long incoming, long min, long max, int base,
+    tw_event_t * event)
 {
     char temp[20], *tail;
     int maxlen;
@@ -67,8 +67,8 @@ long tw_get_long(win_t * win, long incoming, long min, long max, int base,
 }
 
 
-unsigned long tw_get_ulong(win_t * win, unsigned long incoming,
-    unsigned long min, unsigned long max, int base, event_t * event)
+unsigned long tw_get_ulong(tw_win_t * win, unsigned long incoming,
+    unsigned long min, unsigned long max, int base, tw_event_t * event)
 {
     char temp[20], *tail;
     int maxlen;
@@ -96,7 +96,7 @@ unsigned long tw_get_ulong(win_t * win, unsigned long incoming,
 }
 
 
-void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
+void tw_get_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
     char *temp)
 {
     int len = strlen(temp), line, col, pos = 0, p, ch, touched = 0, cooked;
@@ -111,12 +111,12 @@ void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
     cooked = win->terminal->tty_mode.c_lflag & (IEXTEN | ICANON | ISIG | ECHO);
     if (cooked)
     {
-	tpush_tty(win->terminal);
-	tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
+	tw_tpush_tty(win->terminal);
+	tw_tunset_tty(win->terminal, TW_C_LFLAG, IEXTEN | ICANON | ISIG | ECHO);
     }
 
-    tpush_event_mask(win->terminal);
-    TSELECT_INPUT(win->terminal, KEY_PRESS | BUTTON_PRESS);
+    tw_tpush_event_mask(win->terminal);
+    TW_TSELECT_INPUT(win->terminal, TW_KEY_PRESS | TW_BUTTON_PRESS);
 
     do
     {
@@ -126,14 +126,14 @@ void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
 	    /*
 	     * Ignore mouse button events 
 	     */
-	case KEY_MOUSE:
+	case TW_KEY_MOUSE:
 	    break;
-	case KEY_BACKSPACE:
+	case TW_KEY_BACKSPACE:
 	    if (pos > 0)
-		--pos;          /* And on to KEY_DC... */
+		--pos;          /* And on to TW_KEY_DC... */
 	    else
 		break;
-	case KEY_DC:
+	case TW_KEY_DC:
 	    if (len > 0)
 	    {
 		--len;
@@ -145,14 +145,14 @@ void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
 		tw_move_to(win, line, col + pos);
 	    }
 	    break;
-	case KEY_LEFT:
+	case TW_KEY_LEFT:
 	    if (pos > 0)
 	    {
 		--pos;
 		tw_move_left(win);
 	    }
 	    break;
-	case KEY_RIGHT:
+	case TW_KEY_RIGHT:
 	    if (pos < len)
 	    {
 		++pos;
@@ -201,8 +201,8 @@ void tw_get_int_string(win_t * win, int maxlen, int base, event_t * event,
     temp[len] = '\0';
 
     if (cooked)
-	tpop_tty(win->terminal);
-    tpop_event_mask(win->terminal);
+	tw_tpop_tty(win->terminal);
+    tw_tpop_event_mask(win->terminal);
 }
 
 

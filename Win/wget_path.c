@@ -13,9 +13,9 @@
  * List files matching filespec and enter a filename
  ****************************************************/
 
-int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
+int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 {
-    win_t *names_win, *dirs_win;
+    tw_win_t *names_win, *dirs_win;
     tw_panel_t panel = TWC_PANEL_INIT;
     char old_file_spec[TWC_SPEC_LEN + 1] = "",
         old_dir[PATH_MAX + 1] = "",
@@ -58,7 +58,7 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
     TW_SET_BORDER(win, TW_BORDER(win));
     TW_SET_BORDER(names_win, TW_BORDER(win));
     TW_SET_BORDER(dirs_win, TW_BORDER(win));
-    if (TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
     {
 	tw_set_foreground(win, TW_CUR_FOREGROUND(win));
 	tw_set_background(win, TW_CUR_BACKGROUND(win));
@@ -66,7 +66,7 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
 	tw_set_background(names_win, TW_CUR_BACKGROUND(win));
 	tw_set_foreground(dirs_win, TW_CUR_FOREGROUND(win));
 	tw_set_background(dirs_win, TW_CUR_BACKGROUND(win));
-    } else if (THAS_REVERSE_MODE(win->terminal))
+    } else if (TW_THAS_REVERSE_MODE(win->terminal))
     {
 	TW_SET_MODES(win, TW_MODE_REVERSE);
 	TW_SET_MODES(names_win, TW_MODE_REVERSE);
@@ -157,7 +157,7 @@ int tw_get_pathname(win_t * win, char *file_name, char *file_spec)
 	{
 	    /*
 	     * sprintw(2,50,"Changing request_dir to %s",menu_request_dir);
-	     * tgetc(term);
+	     * tw_tgetc(term);
 	     */
 	    strlcpy(request_dir, menu_request_dir, PATH_MAX);
 	}

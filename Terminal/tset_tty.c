@@ -36,7 +36,7 @@
  * Set one or more tty modes using a termios call.
  */
 
-int tset_tty(term_t * terminal, int flag, int mode)
+int tw_tset_tty(tw_term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {
@@ -58,7 +58,7 @@ int tset_tty(term_t * terminal, int flag, int mode)
 	break;
 #endif
     default:
-	fprintf(terminal->fperr, "tset_tty(): Invalid flag.\n");
+	fprintf(terminal->fperr, "tw_tset_tty(): Invalid flag.\n");
 	exit(1);
     }
     return tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);

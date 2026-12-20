@@ -1,11 +1,11 @@
 #include <string.h>
 #include "twintk.h"
 
-win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
+tw_win_t *tw_menu(tw_term_t * terminal, int row, int col, char *text[],
     tw_border_t * border, int no_acs, int no_color, int foreground,
     int background, int hl_foreground, int hl_background)
 {
-    win_t *win;
+    tw_win_t *win;
     int s, lines, c, len, maxlen, cur_modes, flags = TW_IMAGE_NO_AUTO_SCROLL | TW_IMAGE_SHADOW;
     tw_image_t *image;
 
@@ -13,10 +13,10 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 
     /*
      *  FIXME: Make menus scrollable in case they are too tall for the
-     *  terminal.  For now just truncate the menu to fit by checking TLINES.
+     *  terminal.  For now just truncate the menu to fit by checking TW_TLINES.
      */
     for (lines = 0; (*text[lines] != '\0') &&
-        (lines < TLINES(terminal) - row - 3); ++lines)
+        (lines < TW_TLINES(terminal) - row - 3); ++lines)
     {
 	if ((len = strlen(text[lines])) > maxlen)
 	    maxlen = len - 1;
@@ -39,7 +39,7 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
     if (win != NULL)
     {
 	image = &win->image;
-	if (TCOLOR_TERM(terminal) && !no_color)
+	if (TW_TCOLOR_TERM(terminal) && !no_color)
 	{
 	    ISET_FOREGROUND(image, foreground);
 	    ISET_BACKGROUND(image, background);
@@ -52,7 +52,7 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 	    /*
 	     * Reverse 
 	     */
-	    if (THAS_REVERSE_MODE(terminal))
+	    if (TW_THAS_REVERSE_MODE(terminal))
 		TW_SET_MODES(win, TW_MODE_REVERSE);        /* Also for tw_iputc below */
 	    else
 		TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
@@ -64,7 +64,7 @@ win_t *tw_menu(term_t * terminal, int row, int col, char *text[],
 	    // FIXME: Change '1' to something descriptive throughout
 	    if (*text[s] == *TWC_HLINE)
 	    {
-		if (THAS_ACS(terminal) && !no_acs)
+		if (TW_THAS_ACS(terminal) && !no_acs)
 		{
 		    tw_imove_to(image, s + 1, 0);
 		    cur_modes = TW_ICUR_MODES(image);

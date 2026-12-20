@@ -28,9 +28,9 @@
 
 #include "twintk_term.h"
 
-int tset_foreground(term_t * terminal, int color)
+int tw_tset_foreground(tw_term_t * terminal, int color)
 {
-    if (TMAX_COLORS(terminal) != -1)
+    if (TW_TMAX_COLORS(terminal) != -1)
     {
 	/*
 	 * Why is this IF necessary? 
@@ -41,15 +41,15 @@ int tset_foreground(term_t * terminal, int color)
 	 * to set every character to a known state would solve the problem.
 	 * It would be nice to eliminate unnecessary color setting sequences
 	 * from the stream.
-	 * if ((color != TCUR_FOREGROUND(terminal))
+	 * if ((color != TW_TCUR_FOREGROUND(terminal))
 	 * || (terminal->no_color_video != -1) )
 	 * {
 	 */
 	ISET_FOREGROUND(&terminal->image, color);
 	if (terminal->set_a_foreground != NULL)
-	    raw_print(terminal, tparm(terminal->set_a_foreground, color));
+	    tw_traw_print(terminal, tw_tparm(terminal->set_a_foreground, color));
 	else
-	    raw_print(terminal, tparm(terminal->set_foreground, color));
+	    tw_traw_print(terminal, tw_tparm(terminal->set_foreground, color));
 	/*
 	 * }
 	 */

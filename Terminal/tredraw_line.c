@@ -29,45 +29,45 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void tredraw_line(term_t * terminal, int line, int leftcol, int rightcol)
+void tw_tredraw_line(tw_term_t * terminal, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
-    TFIND_CURSOR(terminal, save_line, save_col);
-    tredraw_line_leave_cursor(terminal, line, leftcol, rightcol);
-    tmove_to(terminal, save_line, save_col);
+    TW_TFIND_CURSOR(terminal, save_line, save_col);
+    tw_tredraw_line_leave_cursor(terminal, line, leftcol, rightcol);
+    tw_tmove_to(terminal, save_line, save_col);
 }
 
 
 void
-tredraw_line_leave_cursor(term_t * terminal, int line, int leftcol,
+tw_tredraw_line_leave_cursor(tw_term_t * terminal, int line, int leftcol,
     int rightcol)
 {
     unsigned char *cptr, *endcptr;
     tw_attr_t *attrptr;
     int current_mode, current_fg, current_bg;
 
-    tmove_to(terminal, line, leftcol);
-    attrptr = &TATTR(terminal, line, leftcol);
-    cptr = &TCHAR(terminal, line, leftcol);
-    endcptr = &TCHAR(terminal, line, rightcol);
+    tw_tmove_to(terminal, line, leftcol);
+    attrptr = &TW_TATTR(terminal, line, leftcol);
+    cptr = &TW_TCHAR(terminal, line, leftcol);
+    endcptr = &TW_TCHAR(terminal, line, rightcol);
 
-    current_mode = TCUR_MODES(terminal);
-    current_fg = TCUR_FOREGROUND(terminal);
-    current_bg = TCUR_BACKGROUND(terminal);
+    current_mode = TW_TCUR_MODES(terminal);
+    current_fg = TW_TCUR_FOREGROUND(terminal);
+    current_bg = TW_TCUR_BACKGROUND(terminal);
 
     for (; cptr <= endcptr; ++cptr, ++attrptr)
     {
 	if (attrptr->foreground != current_fg)
 	{
 	    current_fg = attrptr->foreground;
-	    tset_foreground(terminal, current_fg);
+	    tw_tset_foreground(terminal, current_fg);
 	}
 
 	if (attrptr->background != current_bg)
 	{
 	    current_bg = attrptr->background;
-	    tset_background(terminal, current_bg);
+	    tw_tset_background(terminal, current_bg);
 	}
 
 	/*
@@ -76,7 +76,7 @@ tredraw_line_leave_cursor(term_t * terminal, int line, int leftcol,
 	if (attrptr->mode != current_mode)
 	{
 	    current_mode = attrptr->mode;
-	    tset_modes(terminal, current_mode);
+	    tw_tset_modes(terminal, current_mode);
 	}
 
 	/*
@@ -86,7 +86,7 @@ tredraw_line_leave_cursor(term_t * terminal, int line, int leftcol,
     }
 
     /*
-     * if ( TMOUSE_LINE(terminal) == line )
-     * tdisplay_mouse_pointer(terminal);
+     * if ( TW_TMOUSE_LINE(terminal) == line )
+     * tw_tdisplay_mouse_pointer(terminal);
      */
 }

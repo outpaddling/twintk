@@ -3,7 +3,7 @@
 #include <xtend/math.h>
 #include "twintk.h"
 
-void tw_print_current(win_t * win, tw_field_t * fields, int nfields)
+void tw_print_current(tw_win_t * win, tw_field_t * fields, int nfields)
 {
     int c, d, original_modes = TW_CUR_MODES(win);
 
@@ -13,7 +13,7 @@ void tw_print_current(win_t * win, tw_field_t * fields, int nfields)
 	{
 	    tw_move_to(win, fields[c].line, fields[c].col);
 	    tw_puts(win, fields[c].prompt);
-	    if (!TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
+	    if (!TW_TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
 		TW_SET_MODES(win, original_modes | TW_MODE_BOLD);
 	}
 	switch (fields[c].data_type)

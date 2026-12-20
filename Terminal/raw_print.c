@@ -6,7 +6,7 @@
 #include <termios.h>
 #include "twintk_term.h"
 
-void raw_print(term_t * terminal, char *str)
+void tw_traw_print(tw_term_t * terminal, char *str)
 {
     struct termios new, old;
     char *p;
@@ -60,7 +60,7 @@ void raw_print(term_t * terminal, char *str)
                     ++str;
             }
             break;
-        case '\\':             /* tparm() adds \ before special characters e.g. $, \ */
+        case '\\':             /* tw_tparm() adds \ before special characters e.g. $, \ */
             /*
              * This will allow cup motions for ibm3101, etc. 
              */

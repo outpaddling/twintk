@@ -31,8 +31,8 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void tputs(term_t * terminal, char *str)
+void tw_tputs(tw_term_t * terminal, char *str)
 {
     while (*str != '\0')
-	tputc(terminal, *str++);
+	tw_tputc(terminal, *str++);
 }

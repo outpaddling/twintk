@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "twintk_term.h"
 
-void tdelete_line(term_t * terminal)
+void tw_tdelete_line(tw_term_t * terminal)
 {
-    int curline = TCUR_LINE(terminal), lastline = TSCROLL_BOTTOM(terminal);
+    int curline = TW_TCUR_LINE(terminal), lastline = TW_TSCROLL_BOTTOM(terminal);
 
     /*
      * Update image 
@@ -14,7 +14,7 @@ void tdelete_line(term_t * terminal)
      * Update screen 
      */
     if (terminal->delete_line != NULL)
-        raw_print(terminal, terminal->delete_line);
+        tw_traw_print(terminal, terminal->delete_line);
     else
-        tredraw(terminal, curline, 0, lastline, TCOLS(terminal) - 1);
+        tw_tredraw_region(terminal, curline, 0, lastline, TW_TCOLS(terminal) - 1);
 }

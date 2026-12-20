@@ -13,12 +13,12 @@ while [ -n "$sym" ]; do
 	read -p "Replace with? [$prefixed_sym] " new_sym
 	if [ -n "$new_sym" ]; then
 	    prefixed_sym=$new_sym
-	    echo $sym $new_sym >> prefix-migration.txt
+	    echo "$sym -> $new_sym" >> prefix-migration.txt
 	fi
 	sed -i '' -E "s|\<$sym\>|$prefixed_sym|g" */*.c */*.h
 	# sed       -E "s|\<$sym\>|$prefixed_sym|g" */*.c */*.h | grep $sym
-	read -p 'Rebuild? [y]/n ' rebuild
-	if [ 0$rebuild != 0n ]; then
+	read -p 'Rebuild? y/[n] ' rebuild
+	if [ 0$rebuild = 0y ]; then
 	    make
 	fi
 	echo "Finished $sym -> $prefixed_sym"

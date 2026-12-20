@@ -4,40 +4,40 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void goto_field(win_t * win, tw_field_t * field, int original_mode)
+void goto_field(tw_win_t * win, tw_field_t * field, int original_mode)
 {
     tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));
-    if (!TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
+    if (!TW_TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
     {
 	TW_SET_MODES(win, original_mode | TW_MODE_BOLD);
     }
-    TCURSOR_NORMAL(win->terminal);
+    TW_TCURSOR_NORMAL(win->terminal);
 }
 
 /* FIXME: Remove after fully testing goto_field() above
 #define GOTO_FIELD(win,field)\
     tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));\
-    if ( !TNO_COLOR_VIDEO(win->terminal,TW_NCV_BOLD) )\
+    if ( !TW_TNO_COLOR_VIDEO(win->terminal,TW_NCV_BOLD) )\
     {\
 	TW_SET_MODES(win,original_mode|TW_MODE_BOLD);\
     }\
-    TCURSOR_NORMAL(win->terminal)
+    TW_TCURSOR_NORMAL(win->terminal)
 */
 
-int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
+int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
 {
     int c, c2, ch, nfields = panel->count;
     char *help;
     int original_mode = TW_CUR_MODES(win);
-    event_t event;
+    tw_event_t event;
     int *menu_str_link = (int *)malloc(nfields * sizeof(int));
     tw_field_t *fields = panel->fields;
 
     /*
      * Go into cbreak mode for input session 
      */
-    tpush_tty(win->terminal);
-    tcbreak_mode(win->terminal);
+    tw_tpush_tty(win->terminal);
+    tw_tcbreak_mode(win->terminal);
 
     /*
      * Display current data in fields 
@@ -61,7 +61,7 @@ int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
     c = 0;
     do
     {
-	TCURSOR_INVISIBLE(win->terminal);
+	TW_TCURSOR_INVISIBLE(win->terminal);
 	TW_SET_MODES(win, original_mode);
 
 	/*
@@ -125,7 +125,7 @@ int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
 		tw_blank_field(win, fields[c2].field_len);
 		tw_puts(win, fields[c2].temp_data.string_ptr);
 	    }
-	    if (ch == KEY_MOUSE)
+	    if (ch == TW_KEY_MOUSE)
 	    {
 		event.mouse_line +=
 		    (TW_SCREEN_LINE(fields[c].win) - TW_SCREEN_LINE(win));
@@ -157,10 +157,10 @@ int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
 	switch (ch)
 	{
 	case 16:
-	case KEY_UP:           /* Go to previous field */
+	case TW_KEY_UP:           /* Go to previous field */
 	    c = ((c - 1) + nfields) % nfields;
 	    break;
-	case KEY_ENTER:        /* Go to next field */
+	case TW_KEY_ENTER:        /* Go to next field */
 	case '\n':
 	case '\r':
 	    ch = TWC_INPUT_DONE;
@@ -168,12 +168,12 @@ int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
 	case '\033':
 	    ch = TWC_INPUT_CANCEL;
 	    break;
-	case KEY_DOWN:
+	case TW_KEY_DOWN:
 	case '\t':
 	    c = (c + 1) % nfields;
 	    break;
-	case KEY_MOUSE:
-	    if (event.type != BUTTON1_PRESS)
+	case TW_KEY_MOUSE:
+	    if (event.type != TW_BUTTON1_PRESS)
 		break;
 	    ch = tw_mouse_event(win, fields, &event, help, help_line,
 	        nfields, ch, &c);
@@ -188,7 +188,7 @@ int tw_input_panel(win_t * win, tw_panel_t * panel, int help_line)
     tw_free_temp_fields(fields, nfields);
 
     TW_SET_MODES(win, original_mode);
-    tpop_tty(win->terminal);
+    tw_tpop_tty(win->terminal);
     free(menu_str_link);
     return c | (ch << 8);       /* Return the field # existed from */
 }
@@ -267,7 +267,7 @@ void tw_init_fields(tw_field_t fields[], int menu_str_link[], int nfields)
 
 
 int
-tw_mouse_event(win_t * win, tw_field_t fields[], event_t * event, char *help,
+tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, char *help,
     int help_line, int nfields, int ch, int *c)
 {
     int done_col, cancel_col, c2;
