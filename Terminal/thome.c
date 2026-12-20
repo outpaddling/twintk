@@ -1,4 +1,4 @@
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 void tw_thome(tw_term_t * terminal)
 {

@@ -7,7 +7,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <time.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_topen_mouse_server(tw_term_t * terminal, char *server, char *device, int type)
 {

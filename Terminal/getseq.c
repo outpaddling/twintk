@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/time.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int
 tw_st_get_seq(tw_sequ_t table[], int first, FILE * stream, char key_seq[],

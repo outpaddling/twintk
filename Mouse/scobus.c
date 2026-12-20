@@ -30,7 +30,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include "twintk_mouse.h"
+#include "twintk-mouse.h"
 
 /***************************************************************************
  *

@@ -1,4 +1,4 @@
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_tdump(tw_term_t * term, char *filename)
 {

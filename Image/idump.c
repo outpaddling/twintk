@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "twintk_image.h"
+#include "twintk-image.h"
 
 void tw_idump(tw_image_t * image)
 {

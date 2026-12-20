@@ -27,7 +27,7 @@
 */
 
 #include <stdio.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 void
 tw_tredraw_region(tw_term_t * terminal, int topline, int leftcol, int bottomline,

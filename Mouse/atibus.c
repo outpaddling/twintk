@@ -35,7 +35,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <signal.h>
-#include "twintk_mouse.h"
+#include "twintk-mouse.h"
 
 /***************************************************************************
  *

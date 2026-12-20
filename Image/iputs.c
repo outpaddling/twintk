@@ -1,4 +1,4 @@
-#include "twintk_image.h"
+#include "twintk-image.h"
 
 void tw_iputs(tw_image_t * image, char *str)
 {

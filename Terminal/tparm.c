@@ -2,7 +2,7 @@
 #include <ctype.h>
 #include <stdarg.h>
 #include <xtend/string.h>       // strlcpy() on Linux
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 #define BUFFER_LEN  256
 

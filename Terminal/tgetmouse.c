@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_tget_mouse_packet(tw_term_t * terminal, packet_t * packet)
 {

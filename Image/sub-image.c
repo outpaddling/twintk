@@ -1,0 +1,23 @@
+#include <stdlib.h>
+#include "twintk-image.h"
+
+void
+tw_sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
+    int parent_line, int parent_col, int traits)
+{
+    int l;
+
+    /*
+     * Set up screen image buffer 
+     */
+    image->buff = TW_MALLOC(lines, unsigned char *);
+
+    image->attr = TW_MALLOC(lines, tw_attr_t *);
+    for (l = 0; l < lines; ++l)
+    {
+        image->buff[l] = parent_image->buff[parent_line + l] + parent_col;
+        image->attr[l] = parent_image->attr[parent_line + l] + parent_col;
+    }
+    tw_init_image(image, lines, cols, traits);
+    image->sub_image = 1;
+}

@@ -30,7 +30,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 #ifdef __STDC__
 int tw_tprintf(tw_term_t * terminal, char *format, ...)

@@ -1,969 +1,969 @@
-del_image.o: Image/del_image.c Image/twintk_image.h \
+del-image.o: Image/del-image.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/del_image.c -o Image/del_image.o
+	${CC} -c ${CFLAGS} Image/del-image.c -o Image/del-image.o
 
-iaddc.o: Image/iaddc.c Image/twintk_image.h Common/twintk-common.h \
+iaddc.o: Image/iaddc.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
 	${CC} -c ${CFLAGS} Image/iaddc.c -o Image/iaddc.o
 
-ichange_sreg.o: Image/ichange_sreg.c Image/twintk_image.h \
+ichange-sreg.o: Image/ichange-sreg.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/ichange_sreg.c -o Image/ichange_sreg.o
+	${CC} -c ${CFLAGS} Image/ichange-sreg.c -o Image/ichange-sreg.o
 
-iclear_eol.o: Image/iclear_eol.c Image/twintk_image.h \
+iclear-eol.o: Image/iclear-eol.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iclear_eol.c -o Image/iclear_eol.o
+	${CC} -c ${CFLAGS} Image/iclear-eol.c -o Image/iclear-eol.o
 
-iclear_eos.o: Image/iclear_eos.c Image/twintk_image.h \
+iclear-eos.o: Image/iclear-eos.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iclear_eos.c -o Image/iclear_eos.o
+	${CC} -c ${CFLAGS} Image/iclear-eos.c -o Image/iclear-eos.o
 
-iclr_image.o: Image/iclr_image.c Image/twintk_image.h \
+iclr-image.o: Image/iclr-image.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iclr_image.c -o Image/iclr_image.o
+	${CC} -c ${CFLAGS} Image/iclr-image.c -o Image/iclr-image.o
 
-idelete_ch.o: Image/idelete_ch.c Image/twintk_image.h \
+idelete-ch.o: Image/idelete-ch.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/idelete_ch.c -o Image/idelete_ch.o
+	${CC} -c ${CFLAGS} Image/idelete-ch.c -o Image/idelete-ch.o
 
-idump.o: Image/idump.c Image/twintk_image.h Common/twintk-common.h \
+idump.o: Image/idump.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
 	${CC} -c ${CFLAGS} Image/idump.c -o Image/idump.o
 
-iinsert_ch.o: Image/iinsert_ch.c Image/twintk_image.h \
+iinsert-ch.o: Image/iinsert-ch.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iinsert_ch.c -o Image/iinsert_ch.o
+	${CC} -c ${CFLAGS} Image/iinsert-ch.c -o Image/iinsert-ch.o
 
-imove_down.o: Image/imove_down.c Image/twintk_image.h \
+imove-down.o: Image/imove-down.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/imove_down.c -o Image/imove_down.o
+	${CC} -c ${CFLAGS} Image/imove-down.c -o Image/imove-down.o
 
-imove_left.o: Image/imove_left.c Image/twintk_image.h \
+imove-left.o: Image/imove-left.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/imove_left.c -o Image/imove_left.o
+	${CC} -c ${CFLAGS} Image/imove-left.c -o Image/imove-left.o
 
-imove_right.o: Image/imove_right.c Image/twintk_image.h \
+imove-right.o: Image/imove-right.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/imove_right.c -o Image/imove_right.o
+	${CC} -c ${CFLAGS} Image/imove-right.c -o Image/imove-right.o
 
-imove_to.o: Image/imove_to.c Image/twintk_image.h Common/twintk-common.h \
+imove-to.o: Image/imove-to.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/imove_to.c -o Image/imove_to.o
+	${CC} -c ${CFLAGS} Image/imove-to.c -o Image/imove-to.o
 
-imove_up.o: Image/imove_up.c Image/twintk_image.h Common/twintk-common.h \
+imove-up.o: Image/imove-up.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/imove_up.c -o Image/imove_up.o
+	${CC} -c ${CFLAGS} Image/imove-up.c -o Image/imove-up.o
 
-inext_line.o: Image/inext_line.c Image/twintk_image.h \
+inext-line.o: Image/inext-line.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/inext_line.c -o Image/inext_line.o
+	${CC} -c ${CFLAGS} Image/inext-line.c -o Image/inext-line.o
 
-init_image.o: Image/init_image.c Image/twintk_image.h \
+init-image.o: Image/init-image.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/init_image.c -o Image/init_image.o
+	${CC} -c ${CFLAGS} Image/init-image.c -o Image/init-image.o
 
-iputc.o: Image/iputc.c Image/twintk_image.h Common/twintk-common.h \
+iputc.o: Image/iputc.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
 	${CC} -c ${CFLAGS} Image/iputc.c -o Image/iputc.o
 
-iputs.o: Image/iputs.c Image/twintk_image.h Common/twintk-common.h \
+iputs.o: Image/iputs.c Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h
 	${CC} -c ${CFLAGS} Image/iputs.c -o Image/iputs.o
 
-iscroll_for.o: Image/iscroll_for.c Image/twintk_image.h \
+iscroll-for.o: Image/iscroll-for.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iscroll_for.c -o Image/iscroll_for.o
+	${CC} -c ${CFLAGS} Image/iscroll-for.c -o Image/iscroll-for.o
 
-iscroll_rev.o: Image/iscroll_rev.c Image/twintk_image.h \
+iscroll-rev.o: Image/iscroll-rev.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/iscroll_rev.c -o Image/iscroll_rev.o
+	${CC} -c ${CFLAGS} Image/iscroll-rev.c -o Image/iscroll-rev.o
 
-new_image.o: Image/new_image.c Image/twintk_image.h \
+new-image.o: Image/new-image.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/new_image.c -o Image/new_image.o
+	${CC} -c ${CFLAGS} Image/new-image.c -o Image/new-image.o
 
-sub_image.o: Image/sub_image.c Image/twintk_image.h \
+sub-image.o: Image/sub-image.c Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h
-	${CC} -c ${CFLAGS} Image/sub_image.c -o Image/sub_image.o
+	${CC} -c ${CFLAGS} Image/sub-image.c -o Image/sub-image.o
 
-addseq.o: Terminal/addseq.c Terminal/twintk_term.h Image/twintk_image.h \
+addseq.o: Terminal/addseq.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/addseq.c -o Terminal/addseq.o
 
-del_term.o: Terminal/del_term.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+del-term.o: Terminal/del-term.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/del_term.c -o Terminal/del_term.o
+	${CC} -c ${CFLAGS} Terminal/del-term.c -o Terminal/del-term.o
 
-getseq.o: Terminal/getseq.c Terminal/twintk_term.h Image/twintk_image.h \
+getseq.o: Terminal/getseq.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/getseq.c -o Terminal/getseq.o
 
-init_keymap.o: Terminal/init_keymap.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+init-keymap.o: Terminal/init-keymap.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/init_keymap.c -o Terminal/init_keymap.o
+	${CC} -c ${CFLAGS} Terminal/init-keymap.c -o Terminal/init-keymap.o
 
-init_names.o: Terminal/init_names.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+init-names.o: Terminal/init-names.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/init_names.c -o Terminal/init_names.o
+	${CC} -c ${CFLAGS} Terminal/init-names.c -o Terminal/init-names.o
 
-init_term.o: Terminal/init_term.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+init-term.o: Terminal/init-term.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/init_term.c -o Terminal/init_term.o
+	${CC} -c ${CFLAGS} Terminal/init-term.c -o Terminal/init-term.o
 
-load_tinfo.o: Terminal/load_tinfo.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+load-tinfo.o: Terminal/load-tinfo.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/load_tinfo.c -o Terminal/load_tinfo.o
+	${CC} -c ${CFLAGS} Terminal/load-tinfo.c -o Terminal/load-tinfo.o
 
-raw_print.o: Terminal/raw_print.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+raw-print.o: Terminal/raw-print.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/raw_print.c -o Terminal/raw_print.o
+	${CC} -c ${CFLAGS} Terminal/raw-print.c -o Terminal/raw-print.o
 
-tadd_kmous.o: Terminal/tadd_kmous.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tadd-kmous.o: Terminal/tadd-kmous.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tadd_kmous.c -o Terminal/tadd_kmous.o
+	${CC} -c ${CFLAGS} Terminal/tadd-kmous.c -o Terminal/tadd-kmous.o
 
-taddc.o: Terminal/taddc.c Terminal/twintk_term.h Image/twintk_image.h \
+taddc.o: Terminal/taddc.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/taddc.c -o Terminal/taddc.o
 
-taddseq.o: Terminal/taddseq.c Terminal/twintk_term.h Image/twintk_image.h \
+taddseq.o: Terminal/taddseq.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/taddseq.c -o Terminal/taddseq.o
 
-tcbreak_mode.o: Terminal/tcbreak_mode.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tcbreak-mode.o: Terminal/tcbreak-mode.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tcbreak_mode.c -o Terminal/tcbreak_mode.o
+	${CC} -c ${CFLAGS} Terminal/tcbreak-mode.c -o Terminal/tcbreak-mode.o
 
-tchange_sreg.o: Terminal/tchange_sreg.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tchange-sreg.o: Terminal/tchange-sreg.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tchange_sreg.c -o Terminal/tchange_sreg.o
+	${CC} -c ${CFLAGS} Terminal/tchange-sreg.c -o Terminal/tchange-sreg.o
 
-tclear_eol.o: Terminal/tclear_eol.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tclear-eol.o: Terminal/tclear-eol.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tclear_eol.c -o Terminal/tclear_eol.o
+	${CC} -c ${CFLAGS} Terminal/tclear-eol.c -o Terminal/tclear-eol.o
 
-tclear_eos.o: Terminal/tclear_eos.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tclear-eos.o: Terminal/tclear-eos.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tclear_eos.c -o Terminal/tclear_eos.o
+	${CC} -c ${CFLAGS} Terminal/tclear-eos.c -o Terminal/tclear-eos.o
 
-tclr_screen.o: Terminal/tclr_screen.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tclr-screen.o: Terminal/tclr-screen.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tclr_screen.c -o Terminal/tclr_screen.o
+	${CC} -c ${CFLAGS} Terminal/tclr-screen.c -o Terminal/tclr-screen.o
 
-tdelete_ch.o: Terminal/tdelete_ch.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tdelete-ch.o: Terminal/tdelete-ch.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tdelete_ch.c -o Terminal/tdelete_ch.o
+	${CC} -c ${CFLAGS} Terminal/tdelete-ch.c -o Terminal/tdelete-ch.o
 
-tdelete_line.o: Terminal/tdelete_line.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tdelete-line.o: Terminal/tdelete-line.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tdelete_line.c -o Terminal/tdelete_line.o
+	${CC} -c ${CFLAGS} Terminal/tdelete-line.c -o Terminal/tdelete-line.o
 
-tdump.o: Terminal/tdump.c Terminal/twintk_term.h Image/twintk_image.h \
+tdump.o: Terminal/tdump.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tdump.c -o Terminal/tdump.o
 
-tget_resp.o: Terminal/tget_resp.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tget-resp.o: Terminal/tget-resp.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tget_resp.c -o Terminal/tget_resp.o
+	${CC} -c ${CFLAGS} Terminal/tget-resp.c -o Terminal/tget-resp.o
 
-tgetc.o: Terminal/tgetc.c Terminal/twintk_term.h Image/twintk_image.h \
+tgetc.o: Terminal/tgetc.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tgetc.c -o Terminal/tgetc.o
 
-tgetevent.o: Terminal/tgetevent.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tgetevent.o: Terminal/tgetevent.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tgetevent.c -o Terminal/tgetevent.o
 
-tgetmouse.o: Terminal/tgetmouse.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tgetmouse.o: Terminal/tgetmouse.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tgetmouse.c -o Terminal/tgetmouse.o
 
-tgets.o: Terminal/tgets.c Terminal/twintk_term.h Image/twintk_image.h \
+tgets.o: Terminal/tgets.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tgets.c -o Terminal/tgets.o
 
-tgetseq.o: Terminal/tgetseq.c Terminal/twintk_term.h Image/twintk_image.h \
+tgetseq.o: Terminal/tgetseq.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tgetseq.c -o Terminal/tgetseq.o
 
-thome.o: Terminal/thome.c Terminal/twintk_term.h Image/twintk_image.h \
+thome.o: Terminal/thome.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/thome.c -o Terminal/thome.o
 
-tinsert_ch.o: Terminal/tinsert_ch.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tinsert-ch.o: Terminal/tinsert-ch.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tinsert_ch.c -o Terminal/tinsert_ch.o
+	${CC} -c ${CFLAGS} Terminal/tinsert-ch.c -o Terminal/tinsert-ch.o
 
-tinsert_line.o: Terminal/tinsert_line.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tinsert-line.o: Terminal/tinsert-line.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tinsert_line.c -o Terminal/tinsert_line.o
+	${CC} -c ${CFLAGS} Terminal/tinsert-line.c -o Terminal/tinsert-line.o
 
-tinsert_mode.o: Terminal/tinsert_mode.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tinsert-mode.o: Terminal/tinsert-mode.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tinsert_mode.c -o Terminal/tinsert_mode.o
+	${CC} -c ${CFLAGS} Terminal/tinsert-mode.c -o Terminal/tinsert-mode.o
 
 tmousesrvr.o: Terminal/tmousesrvr.c
 	${CC} -c ${CFLAGS} Terminal/tmousesrvr.c -o Terminal/tmousesrvr.o
 
-tmove_down.o: Terminal/tmove_down.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tmove-down.o: Terminal/tmove-down.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tmove_down.c -o Terminal/tmove_down.o
+	${CC} -c ${CFLAGS} Terminal/tmove-down.c -o Terminal/tmove-down.o
 
-tmove_left.o: Terminal/tmove_left.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tmove-left.o: Terminal/tmove-left.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tmove_left.c -o Terminal/tmove_left.o
+	${CC} -c ${CFLAGS} Terminal/tmove-left.c -o Terminal/tmove-left.o
 
-tmove_right.o: Terminal/tmove_right.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tmove-right.o: Terminal/tmove-right.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tmove_right.c -o Terminal/tmove_right.o
+	${CC} -c ${CFLAGS} Terminal/tmove-right.c -o Terminal/tmove-right.o
 
-tmove_to.o: Terminal/tmove_to.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tmove-to.o: Terminal/tmove-to.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tmove_to.c -o Terminal/tmove_to.o
+	${CC} -c ${CFLAGS} Terminal/tmove-to.c -o Terminal/tmove-to.o
 
-tmove_up.o: Terminal/tmove_up.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tmove-up.o: Terminal/tmove-up.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tmove_up.c -o Terminal/tmove_up.o
+	${CC} -c ${CFLAGS} Terminal/tmove-up.c -o Terminal/tmove-up.o
 
-tparm.o: Terminal/tparm.c Terminal/twintk_term.h Image/twintk_image.h \
+tparm.o: Terminal/tparm.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tparm.c -o Terminal/tparm.o
 
-tpop_tty.o: Terminal/tpop_tty.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tpop-tty.o: Terminal/tpop-tty.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tpop_tty.c -o Terminal/tpop_tty.o
+	${CC} -c ${CFLAGS} Terminal/tpop-tty.c -o Terminal/tpop-tty.o
 
-tprintf.o: Terminal/tprintf.c Terminal/twintk_term.h Image/twintk_image.h \
+tprintf.o: Terminal/tprintf.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tprintf.c -o Terminal/tprintf.o
 
-tpush_event.o: Terminal/tpush_event.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tpush-event.o: Terminal/tpush-event.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tpush_event.c -o Terminal/tpush_event.o
+	${CC} -c ${CFLAGS} Terminal/tpush-event.c -o Terminal/tpush-event.o
 
-tpush_tty.o: Terminal/tpush_tty.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tpush-tty.o: Terminal/tpush-tty.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tpush_tty.c -o Terminal/tpush_tty.o
+	${CC} -c ${CFLAGS} Terminal/tpush-tty.c -o Terminal/tpush-tty.o
 
-tputc.o: Terminal/tputc.c Terminal/twintk_term.h Image/twintk_image.h \
+tputc.o: Terminal/tputc.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tputc.c -o Terminal/tputc.o
 
-tputs.o: Terminal/tputs.c Terminal/twintk_term.h Image/twintk_image.h \
+tputs.o: Terminal/tputs.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tputs.c -o Terminal/tputs.o
 
-traw_mode.o: Terminal/traw_mode.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+traw-mode.o: Terminal/traw-mode.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/traw_mode.c -o Terminal/traw_mode.o
+	${CC} -c ${CFLAGS} Terminal/traw-mode.c -o Terminal/traw-mode.o
 
-tredraw.o: Terminal/tredraw.c Terminal/twintk_term.h Image/twintk_image.h \
+tredraw.o: Terminal/tredraw.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/tredraw.c -o Terminal/tredraw.o
 
-tredraw_line.o: Terminal/tredraw_line.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tredraw-line.o: Terminal/tredraw-line.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tredraw_line.c -o Terminal/tredraw_line.o
+	${CC} -c ${CFLAGS} Terminal/tredraw-line.c -o Terminal/tredraw-line.o
 
-tscroll_for.o: Terminal/tscroll_for.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tscroll-for.o: Terminal/tscroll-for.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tscroll_for.c -o Terminal/tscroll_for.o
+	${CC} -c ${CFLAGS} Terminal/tscroll-for.c -o Terminal/tscroll-for.o
 
-tscroll_rev.o: Terminal/tscroll_rev.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tscroll-rev.o: Terminal/tscroll-rev.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tscroll_rev.c -o Terminal/tscroll_rev.o
+	${CC} -c ${CFLAGS} Terminal/tscroll-rev.c -o Terminal/tscroll-rev.o
 
-tset_bg.o: Terminal/tset_bg.c Terminal/twintk_term.h Image/twintk_image.h \
+tset-bg.o: Terminal/tset-bg.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_bg.c -o Terminal/tset_bg.o
+	${CC} -c ${CFLAGS} Terminal/tset-bg.c -o Terminal/tset-bg.o
 
-tset_dim.o: Terminal/tset_dim.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tset-dim.o: Terminal/tset-dim.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_dim.c -o Terminal/tset_dim.o
+	${CC} -c ${CFLAGS} Terminal/tset-dim.c -o Terminal/tset-dim.o
 
-tset_fg.o: Terminal/tset_fg.c Terminal/twintk_term.h Image/twintk_image.h \
+tset-fg.o: Terminal/tset-fg.c Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_fg.c -o Terminal/tset_fg.o
+	${CC} -c ${CFLAGS} Terminal/tset-fg.c -o Terminal/tset-fg.o
 
-tset_modes.o: Terminal/tset_modes.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tset-modes.o: Terminal/tset-modes.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_modes.c -o Terminal/tset_modes.o
+	${CC} -c ${CFLAGS} Terminal/tset-modes.c -o Terminal/tset-modes.o
 
-tset_start.o: Terminal/tset_start.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tset-start.o: Terminal/tset-start.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_start.c -o Terminal/tset_start.o
+	${CC} -c ${CFLAGS} Terminal/tset-start.c -o Terminal/tset-start.o
 
-tset_tty.o: Terminal/tset_tty.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tset-tty.o: Terminal/tset-tty.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tset_tty.c -o Terminal/tset_tty.o
+	${CC} -c ${CFLAGS} Terminal/tset-tty.c -o Terminal/tset-tty.o
 
-tunset_tty.o: Terminal/tunset_tty.c Terminal/twintk_term.h \
-  Image/twintk_image.h Common/twintk-common.h \
-  Image/twintk-image-protos.h Mouse/twintk_mouse.h \
+tunset-tty.o: Terminal/tunset-tty.c Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
-	${CC} -c ${CFLAGS} Terminal/tunset_tty.c -o Terminal/tunset_tty.o
+	${CC} -c ${CFLAGS} Terminal/tunset-tty.c -o Terminal/tunset-tty.o
 
-del_win.o: Win/del_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+del-win.o: Win/del-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/del_win.c -o Win/del_win.o
+	${CC} -c ${CFLAGS} Win/del-win.c -o Win/del-win.o
 
-new_win.o: Win/new_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+new-win.o: Win/new-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/new_win.c -o Win/new_win.o
+	${CC} -c ${CFLAGS} Win/new-win.c -o Win/new-win.o
 
-sub_win.o: Win/sub_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+sub-win.o: Win/sub-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/sub_win.c -o Win/sub_win.o
+	${CC} -c ${CFLAGS} Win/sub-win.c -o Win/sub-win.o
 
 waddstr.o: Win/waddstr.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/waddstr.c -o Win/waddstr.o
 
 wblank.o: Win/wblank.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wblank.c -o Win/wblank.o
 
-wbut_resp.o: Win/wbut_resp.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wbut-resp.o: Win/wbut-resp.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wbut_resp.c -o Win/wbut_resp.o
+	${CC} -c ${CFLAGS} Win/wbut-resp.c -o Win/wbut-resp.o
 
 wclear.o: Win/wclear.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wclear.c -o Win/wclear.o
 
-wclear_eol.o: Win/wclear_eol.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wclear-eol.o: Win/wclear-eol.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wclear_eol.c -o Win/wclear_eol.o
+	${CC} -c ${CFLAGS} Win/wclear-eol.c -o Win/wclear-eol.o
 
-wclear_eow.o: Win/wclear_eow.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wclear-eow.o: Win/wclear-eow.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wclear_eow.c -o Win/wclear_eow.o
+	${CC} -c ${CFLAGS} Win/wclear-eow.c -o Win/wclear-eow.o
 
-wdelete_ch.o: Win/wdelete_ch.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wdelete-ch.o: Win/wdelete-ch.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wdelete_ch.c -o Win/wdelete_ch.o
+	${CC} -c ${CFLAGS} Win/wdelete-ch.c -o Win/wdelete-ch.o
 
-wdelete_line.o: Win/wdelete_line.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wdelete-line.o: Win/wdelete-line.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wdelete_line.c -o Win/wdelete_line.o
+	${CC} -c ${CFLAGS} Win/wdelete-line.c -o Win/wdelete-line.o
 
 wdump.o: Win/wdump.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wdump.c -o Win/wdump.o
 
-wget_item.o: Win/wget_item.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wget-item.o: Win/wget-item.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wget_item.c -o Win/wget_item.o
+	${CC} -c ${CFLAGS} Win/wget-item.c -o Win/wget-item.o
 
-wget_resp.o: Win/wget_resp.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wget-resp.o: Win/wget-resp.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wget_resp.c -o Win/wget_resp.o
+	${CC} -c ${CFLAGS} Win/wget-resp.c -o Win/wget-resp.o
 
 wgetc.o: Win/wgetc.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetc.c -o Win/wgetc.o
 
 wgetenum.o: Win/wgetenum.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetenum.c -o Win/wgetenum.o
 
 wgetevent.o: Win/wgetevent.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetevent.c -o Win/wgetevent.o
 
 wgetfloat.o: Win/wgetfloat.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetfloat.c -o Win/wgetfloat.o
 
 wgetint.o: Win/wgetint.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetint.c -o Win/wgetint.o
 
 wgetmenu.o: Win/wgetmenu.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetmenu.c -o Win/wgetmenu.o
 
 wgetseq.o: Win/wgetseq.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetseq.c -o Win/wgetseq.o
 
 wgetstring.o: Win/wgetstring.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wgetstring.c -o Win/wgetstring.o
 
-whigh_print.o: Win/whigh_print.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+whigh-print.o: Win/whigh-print.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/whigh_print.c -o Win/whigh_print.o
+	${CC} -c ${CFLAGS} Win/whigh-print.c -o Win/whigh-print.o
 
-whl_menu.o: Win/whl_menu.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+whl-menu.o: Win/whl-menu.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/whl_menu.c -o Win/whl_menu.o
+	${CC} -c ${CFLAGS} Win/whl-menu.c -o Win/whl-menu.o
 
 whome.o: Win/whome.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/whome.c -o Win/whome.o
 
-winn_border.o: Win/winn_border.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+winn-border.o: Win/winn-border.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/winn_border.c -o Win/winn_border.o
+	${CC} -c ${CFLAGS} Win/winn-border.c -o Win/winn-border.o
 
-winsert_ch.o: Win/winsert_ch.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+winsert-ch.o: Win/winsert-ch.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/winsert_ch.c -o Win/winsert_ch.o
+	${CC} -c ${CFLAGS} Win/winsert-ch.c -o Win/winsert-ch.o
 
-winsert_line.o: Win/winsert_line.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+winsert-line.o: Win/winsert-line.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/winsert_line.c -o Win/winsert_line.o
+	${CC} -c ${CFLAGS} Win/winsert-line.c -o Win/winsert-line.o
 
-wlist_win.o: Win/wlist_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wlist-win.o: Win/wlist-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wlist_win.c -o Win/wlist_win.o
+	${CC} -c ${CFLAGS} Win/wlist-win.c -o Win/wlist-win.o
 
 wmenu.o: Win/wmenu.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wmenu.c -o Win/wmenu.o
 
 wmouseinwin.o: Win/wmouseinwin.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wmouseinwin.c -o Win/wmouseinwin.o
 
-wmove_down.o: Win/wmove_down.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmove-down.o: Win/wmove-down.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmove_down.c -o Win/wmove_down.o
+	${CC} -c ${CFLAGS} Win/wmove-down.c -o Win/wmove-down.o
 
-wmove_left.o: Win/wmove_left.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmove-left.o: Win/wmove-left.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmove_left.c -o Win/wmove_left.o
+	${CC} -c ${CFLAGS} Win/wmove-left.c -o Win/wmove-left.o
 
-wmove_right.o: Win/wmove_right.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmove-right.o: Win/wmove-right.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmove_right.c -o Win/wmove_right.o
+	${CC} -c ${CFLAGS} Win/wmove-right.c -o Win/wmove-right.o
 
-wmove_to.o: Win/wmove_to.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmove-to.o: Win/wmove-to.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmove_to.c -o Win/wmove_to.o
+	${CC} -c ${CFLAGS} Win/wmove-to.c -o Win/wmove-to.o
 
-wmove_up.o: Win/wmove_up.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmove-up.o: Win/wmove-up.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmove_up.c -o Win/wmove_up.o
+	${CC} -c ${CFLAGS} Win/wmove-up.c -o Win/wmove-up.o
 
-wmsg_win.o: Win/wmsg_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wmsg-win.o: Win/wmsg-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wmsg_win.c -o Win/wmsg_win.o
+	${CC} -c ${CFLAGS} Win/wmsg-win.c -o Win/wmsg-win.o
 
-wout_border.o: Win/wout_border.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wout-border.o: Win/wout-border.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wout_border.c -o Win/wout_border.o
+	${CC} -c ${CFLAGS} Win/wout-border.c -o Win/wout-border.o
 
-wprint_cen.o: Win/wprint_cen.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wprint-cen.o: Win/wprint-cen.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wprint_cen.c -o Win/wprint_cen.o
+	${CC} -c ${CFLAGS} Win/wprint-cen.c -o Win/wprint-cen.o
 
 wprintat.o: Win/wprintat.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wprintat.c -o Win/wprintat.o
 
 wprintf.o: Win/wprintf.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wprintf.c -o Win/wprintf.o
 
 wputc.o: Win/wputc.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wputc.c -o Win/wputc.o
 
 wputs.o: Win/wputs.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wputs.c -o Win/wputs.o
 
 wredraw.o: Win/wredraw.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wredraw.c -o Win/wredraw.o
 
-wredraw_all.o: Win/wredraw_all.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wredraw-all.o: Win/wredraw-all.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wredraw_all.c -o Win/wredraw_all.o
+	${CC} -c ${CFLAGS} Win/wredraw-all.c -o Win/wredraw-all.o
 
-wredraw_line.o: Win/wredraw_line.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wredraw-line.o: Win/wredraw-line.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wredraw_line.c -o Win/wredraw_line.o
+	${CC} -c ${CFLAGS} Win/wredraw-line.c -o Win/wredraw-line.o
 
-wresp_win.o: Win/wresp_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wresp-win.o: Win/wresp-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wresp_win.c -o Win/wresp_win.o
+	${CC} -c ${CFLAGS} Win/wresp-win.c -o Win/wresp-win.o
 
 wrestore.o: Win/wrestore.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wrestore.c -o Win/wrestore.o
 
-wrestore_lin.o: Win/wrestore_lin.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wrestore-lin.o: Win/wrestore-lin.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wrestore_lin.c -o Win/wrestore_lin.o
+	${CC} -c ${CFLAGS} Win/wrestore-lin.c -o Win/wrestore-lin.o
 
-wscroll_bar.o: Win/wscroll_bar.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wscroll-bar.o: Win/wscroll-bar.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wscroll_bar.c -o Win/wscroll_bar.o
+	${CC} -c ${CFLAGS} Win/wscroll-bar.c -o Win/wscroll-bar.o
 
-wscroll_for.o: Win/wscroll_for.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wscroll-for.o: Win/wscroll-for.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wscroll_for.c -o Win/wscroll_for.o
+	${CC} -c ${CFLAGS} Win/wscroll-for.c -o Win/wscroll-for.o
 
-wscroll_rev.o: Win/wscroll_rev.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wscroll-rev.o: Win/wscroll-rev.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wscroll_rev.c -o Win/wscroll_rev.o
+	${CC} -c ${CFLAGS} Win/wscroll-rev.c -o Win/wscroll-rev.o
 
-wset_bg.o: Win/wset_bg.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wset-bg.o: Win/wset-bg.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wset_bg.c -o Win/wset_bg.o
+	${CC} -c ${CFLAGS} Win/wset-bg.c -o Win/wset-bg.o
 
-wset_fg.o: Win/wset_fg.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wset-fg.o: Win/wset-fg.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wset_fg.c -o Win/wset_fg.o
+	${CC} -c ${CFLAGS} Win/wset-fg.c -o Win/wset-fg.o
 
-wset_wattr.o: Win/wset_wattr.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wset-wattr.o: Win/wset-wattr.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wset_wattr.c -o Win/wset_wattr.o
+	${CC} -c ${CFLAGS} Win/wset-wattr.c -o Win/wset-wattr.o
 
 wshadow.o: Win/wshadow.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wshadow.c -o Win/wshadow.o
 
-wsync_modes.o: Win/wsync_modes.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wsync-modes.o: Win/wsync-modes.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wsync_modes.c -o Win/wsync_modes.o
+	${CC} -c ${CFLAGS} Win/wsync-modes.c -o Win/wsync-modes.o
 
-wunlist_win.o: Win/wunlist_win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wunlist-win.o: Win/wunlist-win.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wunlist_win.c -o Win/wunlist_win.o
+	${CC} -c ${CFLAGS} Win/wunlist-win.c -o Win/wunlist-win.o
 
-init_double.o: Panel/init_double.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-double.o: Panel/init-double.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_double.c -o Panel/init_double.o
+	${CC} -c ${CFLAGS} Panel/init-double.c -o Panel/init-double.o
 
-init_enum.o: Panel/init_enum.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-enum.o: Panel/init-enum.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_enum.c -o Panel/init_enum.o
+	${CC} -c ${CFLAGS} Panel/init-enum.c -o Panel/init-enum.o
 
-init_int.o: Panel/init_int.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-int.o: Panel/init-int.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_int.c -o Panel/init_int.o
+	${CC} -c ${CFLAGS} Panel/init-int.c -o Panel/init-int.o
 
-init_ldouble.o: Panel/init_ldouble.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-ldouble.o: Panel/init-ldouble.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_ldouble.c -o Panel/init_ldouble.o
+	${CC} -c ${CFLAGS} Panel/init-ldouble.c -o Panel/init-ldouble.o
 
-init_llong.o: Panel/init_llong.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-llong.o: Panel/init-llong.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_llong.c -o Panel/init_llong.o
+	${CC} -c ${CFLAGS} Panel/init-llong.c -o Panel/init-llong.o
 
-init_long.o: Panel/init_long.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-long.o: Panel/init-long.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_long.c -o Panel/init_long.o
+	${CC} -c ${CFLAGS} Panel/init-long.c -o Panel/init-long.o
 
-init_menu.o: Panel/init_menu.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-menu.o: Panel/init-menu.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_menu.c -o Panel/init_menu.o
+	${CC} -c ${CFLAGS} Panel/init-menu.c -o Panel/init-menu.o
 
-init_string.o: Panel/init_string.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+init-string.o: Panel/init-string.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/init_string.c -o Panel/init_string.o
+	${CC} -c ${CFLAGS} Panel/init-string.c -o Panel/init-string.o
 
-panel_check.o: Panel/panel_check.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+panel-check.o: Panel/panel-check.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/panel_check.c -o Panel/panel_check.o
+	${CC} -c ${CFLAGS} Panel/panel-check.c -o Panel/panel-check.o
 
-print_cur.o: Panel/print_cur.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+print-cur.o: Panel/print-cur.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/print_cur.c -o Panel/print_cur.o
+	${CC} -c ${CFLAGS} Panel/print-cur.c -o Panel/print-cur.o
 
-wget_path.o: Panel/wget_path.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+wget-path.o: Panel/wget-path.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/wget_path.c -o Panel/wget_path.o
+	${CC} -c ${CFLAGS} Panel/wget-path.c -o Panel/wget-path.o
 
-winput_pan.o: Panel/winput_pan.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk_term.h Image/twintk_image.h \
+winput-pan.o: Panel/winput-pan.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk_mouse.h Mouse/twintk-mouse-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Panel/winput_pan.c -o Panel/winput_pan.o
+	${CC} -c ${CFLAGS} Panel/winput-pan.c -o Panel/winput-pan.o
 

@@ -33,7 +33,7 @@
 #include <fcntl.h>
 #include <sys/types.h>
 // #include <xtend.h>
-#include "twintk_mouse.h"
+#include "twintk-mouse.h"
 
 /***************************************************************************
  *

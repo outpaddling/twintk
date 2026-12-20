@@ -3,54 +3,54 @@ LIB     = twintk
 SLIB    = lib${LIB}.a
 DLIB    = lib${LIB}.so.1
 
-OBJ     =   Image/del_image.o Image/iaddc.o Image/ichange_sreg.o \
-	    Image/iclear_eol.o Image/iclear_eos.o Image/iclr_image.o \
-	    Image/idelete_ch.o Image/idump.o Image/iinsert_ch.o \
-	    Image/imove_down.o Image/imove_left.o Image/imove_right.o \
-	    Image/imove_to.o Image/imove_up.o Image/inext_line.o \
-	    Image/init_image.o Image/iputc.o Image/iputs.o \
-	    Image/iscroll_for.o Image/iscroll_rev.o Image/new_image.o \
-	    Image/sub_image.o \
-	    Terminal/addseq.o Terminal/del_term.o Terminal/getseq.o \
-	    Terminal/init_keymap.o Terminal/init_names.o Terminal/init_term.o \
-	    Terminal/load_tinfo.o Terminal/raw_print.o Terminal/tadd_kmous.o \
-	    Terminal/taddc.o Terminal/taddseq.o Terminal/tcbreak_mode.o \
-	    Terminal/tchange_sreg.o Terminal/tclear_eol.o Terminal/tclear_eos.o \
-	    Terminal/tclr_screen.o Terminal/tdelete_ch.o Terminal/tdelete_line.o \
-	    Terminal/tdump.o Terminal/tget_resp.o Terminal/tgetc.o \
+OBJ     =   Image/del-image.o Image/iaddc.o Image/ichange-sreg.o \
+	    Image/iclear-eol.o Image/iclear-eos.o Image/iclr-image.o \
+	    Image/idelete-ch.o Image/idump.o Image/iinsert-ch.o \
+	    Image/imove-down.o Image/imove-left.o Image/imove-right.o \
+	    Image/imove-to.o Image/imove-up.o Image/inext-line.o \
+	    Image/init-image.o Image/iputc.o Image/iputs.o \
+	    Image/iscroll-for.o Image/iscroll-rev.o Image/new-image.o \
+	    Image/sub-image.o \
+	    Terminal/addseq.o Terminal/del-term.o Terminal/getseq.o \
+	    Terminal/init-keymap.o Terminal/init-names.o Terminal/init-term.o \
+	    Terminal/load-tinfo.o Terminal/raw-print.o Terminal/tadd-kmous.o \
+	    Terminal/taddc.o Terminal/taddseq.o Terminal/tcbreak-mode.o \
+	    Terminal/tchange-sreg.o Terminal/tclear-eol.o Terminal/tclear-eos.o \
+	    Terminal/tclr-screen.o Terminal/tdelete-ch.o Terminal/tdelete-line.o \
+	    Terminal/tdump.o Terminal/tget-resp.o Terminal/tgetc.o \
 	    Terminal/tgetevent.o Terminal/tgetmouse.o Terminal/tgets.o \
-	    Terminal/tgetseq.o Terminal/thome.o Terminal/tinsert_ch.o \
-	    Terminal/tinsert_line.o Terminal/tinsert_mode.o Terminal/tmousesrvr.o \
-	    Terminal/tmove_down.o Terminal/tmove_left.o Terminal/tmove_right.o \
-	    Terminal/tmove_to.o Terminal/tmove_up.o Terminal/tparm.o \
-	    Terminal/tpop_tty.o Terminal/tprintf.o Terminal/tpush_event.o \
-	    Terminal/tpush_tty.o Terminal/tputc.o Terminal/tputs.o \
-	    Terminal/traw_mode.o Terminal/tredraw_line.o Terminal/tredraw.o \
-	    Terminal/tscroll_for.o Terminal/tscroll_rev.o Terminal/tset_bg.o \
-	    Terminal/tset_dim.o Terminal/tset_fg.o Terminal/tset_modes.o \
-	    Terminal/tset_start.o Terminal/tset_tty.o Terminal/tunset_tty.o \
-	    Win/del_win.o \
-	    Win/sub_win.o Win/waddstr.o Win/wblank.o \
-	    Win/wbut_resp.o Win/wclear_eol.o Win/wclear_eow.o Win/wclear.o \
-	    Win/wdelete_ch.o Win/wdelete_line.o Win/wdump.o Win/wget_item.o \
-	    Win/wget_resp.o Win/wgetc.o Win/wgetenum.o \
+	    Terminal/tgetseq.o Terminal/thome.o Terminal/tinsert-ch.o \
+	    Terminal/tinsert-line.o Terminal/tinsert-mode.o Terminal/tmousesrvr.o \
+	    Terminal/tmove-down.o Terminal/tmove-left.o Terminal/tmove-right.o \
+	    Terminal/tmove-to.o Terminal/tmove-up.o Terminal/tparm.o \
+	    Terminal/tpop-tty.o Terminal/tprintf.o Terminal/tpush-event.o \
+	    Terminal/tpush-tty.o Terminal/tputc.o Terminal/tputs.o \
+	    Terminal/traw-mode.o Terminal/tredraw-line.o Terminal/tredraw.o \
+	    Terminal/tscroll-for.o Terminal/tscroll-rev.o Terminal/tset-bg.o \
+	    Terminal/tset-dim.o Terminal/tset-fg.o Terminal/tset-modes.o \
+	    Terminal/tset-start.o Terminal/tset-tty.o Terminal/tunset-tty.o \
+	    Win/del-win.o \
+	    Win/sub-win.o Win/waddstr.o Win/wblank.o \
+	    Win/wbut-resp.o Win/wclear-eol.o Win/wclear-eow.o Win/wclear.o \
+	    Win/wdelete-ch.o Win/wdelete-line.o Win/wdump.o Win/wget-item.o \
+	    Win/wget-resp.o Win/wgetc.o Win/wgetenum.o \
 	    Win/wgetevent.o Win/wgetfloat.o Win/wgetint.o Win/wgetmenu.o \
-	    Win/wgetseq.o Win/wgetstring.o Win/whigh_print.o Win/whl_menu.o \
-	    Win/whome.o Win/winn_border.o Win/winsert_ch.o \
-	    Win/winsert_line.o Win/wlist_win.o Win/wmenu.o Win/wmouseinwin.o \
-	    Win/wmove_down.o Win/wmove_left.o Win/wmove_right.o Win/wmove_to.o \
-	    Win/wmove_up.o Win/wmsg_win.o Win/wout_border.o Win/wprint_cen.o \
+	    Win/wgetseq.o Win/wgetstring.o Win/whigh-print.o Win/whl-menu.o \
+	    Win/whome.o Win/winn-border.o Win/winsert-ch.o \
+	    Win/winsert-line.o Win/wlist-win.o Win/wmenu.o Win/wmouseinwin.o \
+	    Win/wmove-down.o Win/wmove-left.o Win/wmove-right.o Win/wmove-to.o \
+	    Win/wmove-up.o Win/wmsg-win.o Win/wout-border.o Win/wprint-cen.o \
 	    Win/wprintat.o Win/wprintf.o Win/wputc.o Win/wputs.o \
-	    Win/wredraw_all.o Win/wredraw_line.o Win/wredraw.o \
-	    Win/wresp_win.o Win/wrestore_lin.o Win/wrestore.o \
-	    Win/wscroll_bar.o Win/wscroll_for.o Win/wscroll_rev.o \
-	    Win/wset_bg.o Win/wset_fg.o Win/wset_wattr.o Win/wshadow.o \
-	    Win/wsync_modes.o Win/wunlist_win.o \
-	    Panel/init_ldouble.o Panel/init_llong.o Panel/init_long.o \
-	    Panel/init_menu.o Panel/init_string.o Win/new_win.o \
-	    Panel/panel_check.o Panel/wget_path.o Panel/winput_pan.o \
-	    Panel/init_enum.o Panel/init_int.o Panel/init_double.o \
-	    Panel/print_cur.o 
+	    Win/wredraw-all.o Win/wredraw-line.o Win/wredraw.o \
+	    Win/wresp-win.o Win/wrestore-lin.o Win/wrestore.o \
+	    Win/wscroll-bar.o Win/wscroll-for.o Win/wscroll-rev.o \
+	    Win/wset-bg.o Win/wset-fg.o Win/wset-wattr.o Win/wshadow.o \
+	    Win/wsync-modes.o Win/wunlist-win.o \
+	    Panel/init-ldouble.o Panel/init-llong.o Panel/init-long.o \
+	    Panel/init-menu.o Panel/init-string.o Win/new-win.o \
+	    Panel/panel-check.o Panel/wget-path.o Panel/winput-pan.o \
+	    Panel/init-enum.o Panel/init-int.o Panel/init-double.o \
+	    Panel/print-cur.o 
 
 # Install in ../local, unless defined by the parent Makefile, the
 # environment, or a command line option such as PREFIX=/opt/local.

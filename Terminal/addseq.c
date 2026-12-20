@@ -10,7 +10,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <xtend/string.h>       // xt_strviscpy()
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_st_add_seq(tw_sequ_t seq_table[], char new_str[], int value, int max_seq)
 {

@@ -29,7 +29,7 @@
 
 
 #include <stdio.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 void tw_tputs(tw_term_t * terminal, char *str)
 {

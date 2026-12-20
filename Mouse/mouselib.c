@@ -30,7 +30,7 @@
 #include <signal.h>
 #include <termios.h>
 // #include <xtend.h>
-#include "twintk_mouse.h"
+#include "twintk-mouse.h"
 
 int     open_mouse(mouse,device,type)
 mouse_t *mouse;

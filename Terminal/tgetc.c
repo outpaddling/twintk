@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <unistd.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_tgetc(tw_term_t * terminal)
 {

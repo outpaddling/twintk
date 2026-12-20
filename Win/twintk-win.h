@@ -3,7 +3,7 @@
 
 #define TWC_MAX_VIEW_COLS 256
 
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 typedef struct
 {

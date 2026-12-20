@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <ctype.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_tgetseq(tw_term_t * terminal, char seq[], size_t max_len)
 {

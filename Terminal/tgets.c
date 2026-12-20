@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 char *tw_tgets(tw_term_t * terminal, char string[], int maxlen)
 {

@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+// FIXME: Put everythhing under include/twintk?
 #include "twintk-panel.h"
 
 #ifdef  __cplusplus

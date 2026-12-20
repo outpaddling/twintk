@@ -1,4 +1,4 @@
-#include "twintk_image.h"
+#include "twintk-image.h"
 
 void tw_iputc(tw_image_t * image, int ch)
 {

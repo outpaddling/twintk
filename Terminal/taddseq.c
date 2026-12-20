@@ -2,7 +2,7 @@
 #include <string.h>
 #include <sys/types.h>
 #include <time.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 
 int tw_taddseq(tw_term_t * term, char *new_str, int value)
 {
