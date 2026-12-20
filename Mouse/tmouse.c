@@ -32,7 +32,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/types.h>
-#include <xtend.h>
+// #include <xtend.h>
 #include "twintk_mouse.h"
 
 /***************************************************************************
@@ -66,13 +66,13 @@ char    *argv[];
 
     switch(argc)
     {
-	case    3:
-	    device = argv[1];
-	    mouse_type = atoi(argv[2]);
-	    break;
-	default:
-	    usage("%s: <mouse-device> <mouse-type>\n",argv[0]);
-	    return 1;
+        case    3:
+            device = argv[1];
+            mouse_type = atoi(argv[2]);
+            break;
+        default:
+            usage("%s: <mouse-device> <mouse-type>\n",argv[0]);
+            return 1;
     }
 
 #ifdef SCO_SV
@@ -84,41 +84,41 @@ char    *argv[];
     if ( !tty )
     {
 #ifdef SCO_SV
-	sigset(SIGINT,SIG_IGN);
-	sigset(SIGQUIT,SIG_IGN);
-	sigset(SIGTERM,SIG_IGN);
+        sigset(SIGINT,SIG_IGN);
+        sigset(SIGQUIT,SIG_IGN);
+        sigset(SIGTERM,SIG_IGN);
 #else
-	signal(SIGINT,SIG_IGN);
-	signal(SIGQUIT,SIG_IGN);
-	signal(SIGTERM,SIG_IGN);
+        signal(SIGINT,SIG_IGN);
+        signal(SIGQUIT,SIG_IGN);
+        signal(SIGTERM,SIG_IGN);
 #endif
     }
 
     if ( (mouse = open_mouse(&Mouse,device,mouse_type)) < 0 )
     {
-	/* Should this be stderr? */
-	if ( isatty(fileno(stdout)) )
-	    fprintf(stderr,"Cannot open mouse device %s.\n",device);
-	return mouse;
+        /* Should this be stderr? */
+        if ( isatty(fileno(stdout)) )
+            fprintf(stderr,"Cannot open mouse device %s.\n",device);
+        return mouse;
     }
     
     while ( 1 )
     {
-	if ( get_raw_mouse_packet(&Mouse,&packet) != 0 )
-	{
-	    /* Print in readable form on Terminal for testing purposes */
-	    if ( tty )
-		printf("%-4d %-4d %d %d %d %d %d %d\n",
-		    packet.dx,packet.dy,
-		    packet.button1_press,packet.button2_press,packet.button3_press,
-		    packet.button1_release,packet.button2_release,packet.button3_release);
-	    else    /* Print to pipe in binary for speed and simplicity */
-		printf("%c%c%c%c%c%c%c%c",
-		    packet.dx,packet.dy,
-		    packet.button1_press,packet.button2_press,packet.button3_press,
-		    packet.button1_release,packet.button2_release,packet.button3_release);
-	    fflush(stdout);
-	}
+        if ( get_raw_mouse_packet(&Mouse,&packet) != 0 )
+        {
+            /* Print in readable form on Terminal for testing purposes */
+            if ( tty )
+                printf("%-4d %-4d %d %d %d %d %d %d\n",
+                    packet.dx,packet.dy,
+                    packet.button1_press,packet.button2_press,packet.button3_press,
+                    packet.button1_release,packet.button2_release,packet.button3_release);
+            else    /* Print to pipe in binary for speed and simplicity */
+                printf("%c%c%c%c%c%c%c%c",
+                    packet.dx,packet.dy,
+                    packet.button1_press,packet.button2_press,packet.button3_press,
+                    packet.button1_release,packet.button2_release,packet.button3_release);
+            fflush(stdout);
+        }
     }
 }
 

@@ -50,7 +50,7 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	if ((len = strlen(*p)) > maxlen)
 	    maxlen = len;
     total_strings = p - list;
-    maxlen = MIN(maxlen, TW_COLS(win) - 4);
+    maxlen = TW_MIN(maxlen, TW_COLS(win) - 4);
     cols = MAX_DISPLAYED(win, maxlen) / lines;
 
     /*
@@ -64,9 +64,9 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
     {
 	line = event->mouse_line - 1;
 	col = (event->mouse_col - 2) / (maxlen + 1);
-	last_str = MIN(total_strings - 1, first_str +
+	last_str = TW_MIN(total_strings - 1, first_str +
 	    MAX_DISPLAYED(win, maxlen) - 1);
-	cur_str = MIN(first_str + col * lines + line, last_str);
+	cur_str = TW_MIN(first_str + col * lines + line, last_str);
     }
 
     tw_tpush_event_mask(win->terminal);
@@ -182,9 +182,9 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 			gettimeofday(&curtime, NULL);
 			line = event->mouse_line - 1;
 			col = (event->mouse_col - 2) / (maxlen + 1);
-			last_str = MIN(total_strings - 1,
+			last_str = TW_MIN(total_strings - 1,
 			    first_str + MAX_DISPLAYED(win, maxlen) - 1);
-			cur_str = MIN(first_str + col * lines + line,
+			cur_str = TW_MIN(first_str + col * lines + line,
 			    last_str);
 
 			/*
@@ -246,7 +246,7 @@ void display_strings(tw_win_t * win, char *list[], int first_str)
     for (total_strings = 0; list[total_strings] != NULL; ++total_strings)
 	if ((len = strlen(list[total_strings])) > maxlen)
 	    maxlen = len;
-    maxlen = MIN(maxlen, TW_COLS(win) - 4);
+    maxlen = TW_MIN(maxlen, TW_COLS(win) - 4);
 
     /*
      * Print as many strings as will fit in the window 

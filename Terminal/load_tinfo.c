@@ -130,7 +130,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read terminal names 
      */
-    read(fd, term_names, MIN(127, header.name_size));
+    read(fd, term_names, TW_MIN(127, header.name_size));
     term_names[127] = '\0';
     if (header.name_size > 127)
         lseek(fd, (long)(header.name_size - 127), SEEK_CUR);
@@ -142,7 +142,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read booleans 
      */
-    read(fd, booleans, MIN(TW_MAX_BOOLEANS, header.bool_count));
+    read(fd, booleans, TW_MIN(TW_MAX_BOOLEANS, header.bool_count));
     if (header.bool_count > TW_MAX_BOOLEANS)
         lseek(fd, (long)(header.bool_count - TW_MAX_BOOLEANS), SEEK_CUR);
     else
@@ -162,10 +162,10 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read numbers 
      */
-    read(fd, numbers, MIN(TW_MAX_NUMBERS, header.num_count) * 2);
+    read(fd, numbers, TW_MIN(TW_MAX_NUMBERS, header.num_count) * 2);
     if (MUST_SWAP)
     {
-        for (i = 0; i < MIN(header.num_count, TW_MAX_NUMBERS); i++)
+        for (i = 0; i < TW_MIN(header.num_count, TW_MAX_NUMBERS); i++)
             numbers[i] = TW_SWAP(numbers[i]);
     }
 
@@ -184,7 +184,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read string offsets 
      */
-    num_strings = MIN(TW_MAX_STRINGS, header.str_count);
+    num_strings = TW_MIN(TW_MAX_STRINGS, header.str_count);
 #ifdef DEBUG
     fprintf(stderr, "Reading %d strings...\n", header.str_count);
 #endif

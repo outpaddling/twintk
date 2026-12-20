@@ -39,7 +39,7 @@
 
 int tw_tpop_tty(tw_term_t * terminal)
 {
-    tw_node_t *temp;
+    tw_mode_t *temp;
     int stat;
 
     if (terminal->mode_stack != NULL)

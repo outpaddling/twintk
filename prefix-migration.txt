@@ -13,3 +13,7 @@ load_termcap -> tw_tload_termcap
 load_tinfo -> tw_tload_terminfo
 raw_print -> tw_traw_print
 tredraw -> tw_tredraw_region
+tw_node_t -> tw_mode_t
+tw_tw_attr_t -> tw_win_attr_t
+tw_win_st -> tw_win
+tw_node_st -> tw_mode

@@ -47,43 +47,5 @@ typedef struct
     int     type;
 }   mouse_t;
 
-
-/* atibus.c */
-int get_ati_packet (
-	int mouse_fd, 
-	packet_t *packet);
-
-/* microsoft.c */
-int get_microsoft_packet (
-	int mouse_fd, 
-	packet_t *packet);
-
-/* mouselib.c */
-int open_mouse (
-	mouse_t *mouse, 
-	char *device, 
-	int type);
-void close_mouse (
-	mouse_t *mouse);
-int get_raw_mouse_packet (
-	mouse_t *mouse, 
-	packet_t *packet);
-
-/* mousesys.c */
-int get_mouse_systems_packet (
-	int mouse_fd, 
-	packet_t *packet);
-
-/* ps2.c */
-int get_ps2_packet (
-	int mouse_fd, 
-	packet_t *packet);
-
-/* scobus.c */
-int get_scobus_packet (
-	int mouse_fd, 
-	packet_t *packet);
-
-/* tmouse.c */
-void orphan (void);
+#include "twintk-mouse-protos.h"
 

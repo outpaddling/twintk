@@ -102,14 +102,14 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		{
 		    --first_pos;
 		    tw_move_to(win, line, col);
-		    for (p = first_pos; p < MIN(len, first_pos + field_width);
+		    for (p = first_pos; p < TW_MIN(len, first_pos + field_width);
 		        ++p)
 			tw_get_string_putc(win, temp[p], string_type);
 		    tw_move_to(win, line, col + pos - first_pos);
 		} else
 		{
 		    tw_move_to(win, line, col + pos - first_pos);
-		    for (p = pos; p < MIN(len, first_pos + field_width); ++p)
+		    for (p = pos; p < TW_MIN(len, first_pos + field_width); ++p)
 			tw_get_string_putc(win, temp[p], string_type);
 		    tw_putc(win, ' ');
 		    tw_move_to(win, line, col + pos - first_pos);
@@ -129,7 +129,7 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		    {
 			--first_pos;
 			for (p = first_pos;
-			    p < MIN(len, first_pos + field_width); ++p)
+			    p < TW_MIN(len, first_pos + field_width); ++p)
 			    tw_get_string_putc(win, temp[p], string_type);
 			tw_move_to(win, line, col);
 		    }
@@ -246,14 +246,14 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		    if (pos < first_pos + field_width)
 		    {
 			for (p = pos;
-			    p <= MIN(len, first_pos + field_width - 1); ++p)
+			    p <= TW_MIN(len, first_pos + field_width - 1); ++p)
 			    tw_get_string_putc(win, temp[p], string_type);
 		    } else      /* Scroll left and add new char */
 		    {
 			++first_pos;
 			tw_move_to(win, line, col);
 			for (p = first_pos;
-			    p <= MIN(len, first_pos + field_width - 1); ++p)
+			    p <= TW_MIN(len, first_pos + field_width - 1); ++p)
 			    tw_get_string_putc(win, temp[p], string_type);
 		    }
 		    ++len;
@@ -268,7 +268,7 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 
     temp[len] = '\0';
     tw_move_to(win, line, col);
-    for (p = 0; p < MIN(len, field_width); ++p)
+    for (p = 0; p < TW_MIN(len, field_width); ++p)
 	tw_get_string_putc(win, temp[p], string_type);
     strlcpy(string, temp, maxlen);
 
