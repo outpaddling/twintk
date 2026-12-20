@@ -1,4 +1,11 @@
-General:
+Goals:
+    o   Prefix all symbols with 'tw_' or 'TW_'.
+    o   Prefix followed by 'i', 't', 'w', or 'p' to indicate image, terminal,
+	win, or panel functions, unless the name contains 'image', 'term',
+	'win', or 'panel'.
+	Ex: tw_wgetc(), tw_new_win()
+    
+General changes:
     Most symbols were simply prefixed with tw_ or TW_ if they were not before.
 
 twintk-image.h:
