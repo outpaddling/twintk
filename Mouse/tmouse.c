@@ -47,7 +47,7 @@
  *
  * Command line arguments:
  *      device: The special file referring to the mouse
- *      mouse type: constant defined in direct.h
+ *      mouse type: constant defined in twintk-term.h
  *
  * Modification history:
  * 

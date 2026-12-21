@@ -9,6 +9,10 @@
 #define TW_SUCCESS 0
 #define TW_FAILURE -1
 
+// FIXME:
+//  Bundle with the character to something like tw_char_t.
+//  Currently using parallel arrays of char and tw_attr_t.
+//  Move to a separate header with opaque structure and treat as a class.
 typedef struct
 {
     short mode;                 /* Underline, bright, etc. */
@@ -16,14 +20,19 @@ typedef struct
     char background;            /* Background color */
 } tw_attr_t;
 
-typedef struct tw_mode tw_mode_t;
+typedef struct tw_mode_llist tw_mode_llist_t;
 
-struct tw_mode
+// FIXME:
+//  Move to a separate header with opaque structure and treat as a class.
+struct tw_mode_llist
 {
     struct termios mode;
-    tw_mode_t *next;
+    tw_mode_llist_t *next;
 };
 
+
+// FIXME:
+//  Move to a separate header with opaque structure and treat as a class.
 /* upper_left should be first and right_tee last to stay compatible
    with functions that loop through the structure */
 typedef struct
@@ -167,4 +176,3 @@ extern int TERM_DEBUG;
 #define TW_IS_SUB_IMAGE(i)         ((i)->sub_image)
 
 #include "twintk-image-protos.h"
-

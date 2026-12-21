@@ -406,7 +406,7 @@ typedef struct
 
     /* Terminal settings */
     struct termios  tty_mode,startup_tty_mode;
-    tw_mode_t          *mode_stack;
+    tw_mode_llist_t          *mode_stack;
 
     /* Screen image and control */
     tw_image_t     image;

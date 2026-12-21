@@ -9,7 +9,7 @@ all:    tmouse
 tmouse: $(OBJ)
 	$(CC) -o tmouse $(OBJ) -L.. -ltwin -L${LOCALBASE}/lib -lxtend
 
-%.o:    %.c ../Image/image.h ../Terminal/direct.h ../Windows/windows.h
+%.o:    %.c ../Image/image.h ../Terminal/twintk-term.h ../Windows/windows.h
 	$(CC) -c $(CFLAGS) $(CPPFLAGS) $< -o $@
 
 clean:

@@ -30,3 +30,5 @@ Other:
     tw_tw_attr_t -> tw_win_attr_t
     tw_win_st -> tw_win
     tw_node_st -> tw_mode
+tw_mode_t -> tw_mode_llist_t
+tw_mode -> tw_mode_llist

@@ -12,7 +12,7 @@ typedef struct
 }   tw_win_attr_t;
 
 /* Window stuff */
-/* tw_win_t typedefed in direct.h for winlist */
+/* tw_win_t typedefed in twintk-term.h for winlist */
 struct tw_win
 {                               /* Virtual screen image information */
     int     first_vis_line;     /* Position of view win on virtal win */

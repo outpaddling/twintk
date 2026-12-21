@@ -26,7 +26,7 @@
 */
 
 #include <stdio.h>
-#include <local/direct.h>
+#include <local/twintk-term.h>
 
 int     main()
 
