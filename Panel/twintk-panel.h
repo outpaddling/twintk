@@ -72,6 +72,15 @@ typedef struct
 #define     TW_NEXT_FIELD(panel)   ((panel)->fields + (panel)->count++)
 #define     TW_RESET_PANEL(panel)  ((panel)->count = 0)
 
+#define TW_LAST_FIELD(s)    ((s)&0xff)  /* Index of field when exited */
+#define TW_EXIT_KEY(s)      ((s)>>8)    /* Which key exited screen_input() */
+
+/* Constants for tw_get_pathname */
+#define TWC_SPEC_LEN        28
+#define TWC_MAX_FILENAMES   2000
+#define TWC_ST_LEN          54
+#define TWC_MAX_SPECS       20
+
 /* Input panel - array of fields */
 typedef struct
 {

@@ -54,8 +54,10 @@ struct tw_win
 #define TWC_INPUT_DONE     '\004'
 #define TWC_INPUT_CANCEL   '\003'
 
-#define TW_LAST_FIELD(s)    ((s)&0xff)  /* Index of field when exited */
-#define TW_EXIT_KEY(s)      ((s)>>8)    /* Which key exited screen_input() */
+typedef enum { TWC_ENUM, TWC_STRING, TWC_CHAR, TWC_UCHAR, TWC_SHORT, TWC_USHORT,
+	    TWC_INT, TWC_UINT, TWC_LONG, TWC_ULONG, TWC_LONG_LONG, TWC_ULONG_LONG,
+	    TWC_FLOAT, TWC_DOUBLE, TWC_LONG_DOUBLE, TWC_MENU }   tw_data_t;
+typedef enum { TWC_VERBATIM, TWC_CAPS, TWC_UPPER_CASE, TWC_LOWER_CASE, TWC_SECURE } tw_str_t;
 
 #define TW_END_INPUT(c,e) ( (c==TW_KEY_ENTER) || (c=='\r') || (c=='\n') || \
 			(c==16) || (c==TWC_INPUT_DONE) || \
@@ -65,17 +67,6 @@ struct tw_win
 
 /* Column where centered string should begin */
 #define TW_CENTER_STRING_COL(w,s)  ((unsigned)(TW_COLS(w) - strlen(s)) >> 1)
-
-typedef enum { TWC_ENUM, TWC_STRING, TWC_CHAR, TWC_UCHAR, TWC_SHORT, TWC_USHORT,
-	    TWC_INT, TWC_UINT, TWC_LONG, TWC_ULONG, TWC_LONG_LONG, TWC_ULONG_LONG,
-	    TWC_FLOAT, TWC_DOUBLE, TWC_LONG_DOUBLE, TWC_MENU }   tw_data_t;
-typedef enum { TWC_VERBATIM, TWC_CAPS, TWC_UPPER_CASE, TWC_LOWER_CASE, TWC_SECURE } tw_str_t;
-
-/* Constants for tw_get_pathname */
-#define TWC_SPEC_LEN        28
-#define TWC_MAX_FILENAMES   2000
-#define TWC_ST_LEN          54
-#define TWC_MAX_SPECS       20
 
 extern int TWC_WIN_DEBUG;
 
