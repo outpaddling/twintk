@@ -45,7 +45,7 @@ int tw_tset_foreground(tw_term_t * terminal, int color)
 	 * || (terminal->no_color_video != -1) )
 	 * {
 	 */
-	ISET_FOREGROUND(&terminal->image, color);
+	TW_ISET_FOREGROUND(&terminal->image, color);
 	if (terminal->set_a_foreground != NULL)
 	    tw_traw_print(terminal, tw_tparm(terminal->set_a_foreground, color));
 	else

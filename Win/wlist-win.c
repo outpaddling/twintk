@@ -2,11 +2,11 @@
 #include "twintk.h"
 
 /*
- * Enhancement: Include location, possibly TWC_CENTER_WIN or - values
- * for offset from right or bottom.  ( Like tw_new_win and tw_sub_win )
+ * Enhancement: Include location, possibly TW_WCENTER_WIN or - values
+ * for offset from right or bottom.  ( Like tw_wnew_win and tw_wsub_win )
  */
 
-void tw_list_win(tw_win_t * win, int parent_line, int parent_col)
+void tw_wlist(tw_win_t * win, int parent_line, int parent_col)
 {
     tw_winlist_t *temp;
     tw_term_t *terminal = win->terminal;

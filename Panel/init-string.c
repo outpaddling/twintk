@@ -3,7 +3,7 @@
 #include "twintk.h"
 
 void tw_init_string(tw_panel_t * panel, int line, int col, int string_len,
-    int field_len, tw_str_t tw_str_type, char *prompt, char *help,
+    int field_len, tw_wstr_t tw_str_type, char *prompt, char *help,
     char *string_ptr)
 {
     tw_field_t *field;

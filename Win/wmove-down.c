@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tw_move_down(tw_win_t * win)
+int tw_wmove_down(tw_win_t * win)
 {
     int stat;
 

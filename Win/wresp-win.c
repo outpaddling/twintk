@@ -3,7 +3,7 @@
 #include "twintk.h"
 
 int
-tw_response_win(tw_term_t * term, int line, int col, char *message[],
+tw_wresponse_win(tw_term_t * term, int line, int col, char *message[],
     char *buttons[], int extra_flags, tw_border_t * border)
 {
     tw_win_t *win;
@@ -21,16 +21,16 @@ tw_response_win(tw_term_t * term, int line, int col, char *message[],
     width = TW_MIN(width, TW_TCOLS(term) - 2);
     height = 6 + (p - message);
 
-    win = tw_new_win(term, height, width, line, col, flags);
-    TW_SET_MODES(win, TW_MODE_REVERSE);
-    TW_SET_BORDER(win, *border);
-    tw_clear_win(win);
-    tw_draw_border(win);
-    tw_shadow(win);
-    TW_REDRAW_WIN(win);
+    win = tw_wnew_win(term, height, width, line, col, flags);
+    TW_WSET_MODES(win, TW_MODE_REVERSE);
+    TW_WSET_BORDER(win, *border);
+    tw_wclear_win(win);
+    tw_wdraw_border(win);
+    tw_wshadow(win);
+    TW_WREDRAW_WIN(win);
     for (l = 2, p = message; *p != NULL; ++p, ++l)
-	tw_print_at(win, l, 4, *p);
-    ch = tw_button_response(win, l + 1, buttons);
-    tw_del_win(&win);
+	tw_wprint_at(win, l, 4, *p);
+    ch = tw_wbutton_response(win, l + 1, buttons);
+    tw_wdel_win(&win);
     return ch;
 }

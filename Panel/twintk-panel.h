@@ -7,6 +7,10 @@ extern "C" {
 
 #include "twintk-win.h"
 
+typedef enum { TWC_ENUM, TWC_STRING, TWC_CHAR, TWC_UCHAR, TWC_SHORT, TWC_USHORT,
+	    TWC_INT, TWC_UINT, TWC_LONG, TWC_ULONG, TWC_LONG_LONG, TWC_ULONG_LONG,
+	    TWC_FLOAT, TWC_DOUBLE, TWC_LONG_DOUBLE, TWC_MENU }   tw_data_t;
+
 typedef union
 {
     char                *string_ptr;
@@ -26,11 +30,11 @@ typedef union
 /* Structure for input panels */
 typedef struct
 {
-    tw_win_t       *win;           /* For tw_get_menu() to list items in */
+    tw_win_t       *win;           /* For tw_wget_menu() to list items in */
     int         line;
     int         col;
     tw_data_t   data_type;
-    tw_str_t    string_type;
+    tw_wstr_t    string_type;
     char        *prompt;
     char        *help;
     int         string_len;

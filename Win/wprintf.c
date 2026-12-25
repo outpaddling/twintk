@@ -3,9 +3,9 @@
 #include "twintk.h"
 
 #if defined(__STDC__) || defined(SCO_SV)
-int tw_printf(tw_win_t * win, const char *format, ...)
+int tw_wprintf(tw_win_t * win, const char *format, ...)
 #else
-int tw_printf(win, format)
+int tw_wprintf(win, format)
 	tw_win_t *win;
 	const char *format;
 #endif
@@ -17,6 +17,6 @@ int tw_printf(win, format)
 
     va_start(list, format);
     numchars = vsnprintf(temp, 1024, format, list);
-    tw_puts(win, temp);
+    tw_wputs(win, temp);
     return (numchars);
 }

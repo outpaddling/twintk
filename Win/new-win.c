@@ -6,7 +6,7 @@
  *  Create a new window on the specified terminal screen.
  */
 
-tw_win_t *tw_new_win(tw_term_t * terminal,    /* The terminal in which the window should be created */
+tw_win_t *tw_wnew_win(tw_term_t * terminal,    /* The terminal in which the window should be created */
     int lines,                  /* Height of the new window */
     int cols,                   /* Width of the new window */
     int screen_line,            /* Location of top line of window on terminal */
@@ -19,7 +19,7 @@ tw_win_t *tw_new_win(tw_term_t * terminal,    /* The terminal in which the windo
 
     /*
      * Shut off shadow and outborder for shadow or border win
-     * to avoid problems with TW_REDRAW_WIN() 
+     * to avoid problems with TW_WREDRAW_WIN() 
      */
     int shadow_traits = (traits & ~(TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER)) | TW_IMAGE_NO_AUTO_SCROLL;
 
@@ -27,30 +27,30 @@ tw_win_t *tw_new_win(tw_term_t * terminal,    /* The terminal in which the windo
      * Check for special position specifiers 
      */
     border_line =
-        screen_line == TWC_CENTER_WIN ? TWC_CENTER_WIN : screen_line - 1;
+        screen_line == TW_WCENTER_WIN ? TW_WCENTER_WIN : screen_line - 1;
     border_col =
-        screen_col == TWC_CENTER_WIN ? TWC_CENTER_WIN : screen_col - 1;
+        screen_col == TW_WCENTER_WIN ? TW_WCENTER_WIN : screen_col - 1;
 
     switch (traits & (TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER))
     {
     case TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER:
-	temp_win = simple_win(terminal, lines + 3, cols + 3,
+	temp_win = tw_wsimple_win(terminal, lines + 3, cols + 3,
 	    border_line, border_col, shadow_traits);
-	win = tw_sub_win(temp_win, lines, cols, 1, 1, traits);
+	win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
 	break;
     case TW_IMAGE_OUT_BORDER:
-	temp_win = simple_win(terminal, lines + 2, cols + 2,
+	temp_win = tw_wsimple_win(terminal, lines + 2, cols + 2,
 	    border_line, border_col, shadow_traits);
-	win = tw_sub_win(temp_win, lines, cols, 1, 1, traits);
+	win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
 	break;
     case TW_IMAGE_SHADOW:
-	temp_win = simple_win(terminal, lines + 1, cols + 1,
+	temp_win = tw_wsimple_win(terminal, lines + 1, cols + 1,
 	    screen_line, screen_col, shadow_traits);
-	win = tw_sub_win(temp_win, lines, cols, 0, 0, traits);
+	win = tw_wsub_win(temp_win, lines, cols, 0, 0, traits);
 	break;
     default:
 	win =
-	    simple_win(terminal, lines, cols, screen_line, screen_col, traits);
+	    tw_wsimple_win(terminal, lines, cols, screen_line, screen_col, traits);
     }
 
     /*
@@ -62,7 +62,7 @@ tw_win_t *tw_new_win(tw_term_t * terminal,    /* The terminal in which the windo
 }
 
 
-tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
+tw_win_t *tw_wsimple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     int screen_col, int traits)
 {
     tw_win_t *win;
@@ -71,13 +71,13 @@ tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     /*
      * Check for special position specifiers 
      */
-    check_position(&screen_line, &screen_col, lines, cols,
+    tw_check_position(&screen_line, &screen_col, lines, cols,
         TW_TLINES(terminal), TW_TCOLS(terminal));
 
     win = (tw_win_t *) malloc(sizeof(tw_win_t));
     if (win == NULL)
     {
-	fprintf(stderr, "tw_new_win(): out of memory.\n");
+	fprintf(stderr, "tw_wnew_win(): out of memory.\n");
 	return (NULL);
     }
 
@@ -87,9 +87,9 @@ tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     win->terminal = terminal;
 
     /*
-     * Put window in terminal list for tw_redraw_all 
+     * Put window in terminal list for tw_wredraw_all 
      */
-    tw_list_win(win, save_line, save_col);
+    tw_wlist(win, save_line, save_col);
 
     /*
      * Set up window image 
@@ -99,20 +99,20 @@ tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     /*
      * Check for special position specifiers 
      */
-    check_position(&screen_line, &screen_col, lines, cols,
+    tw_check_position(&screen_line, &screen_col, lines, cols,
         TW_TLINES(terminal), TW_TCOLS(terminal));
 
     /*
      * Set view size 
      */
-    init_win(win, lines, cols);
+    tw_winit_win(win, lines, cols);
 
     /*
      * Set screen position 
      */
     if (screen_line >= TW_TLINES(terminal))
     {
-	fprintf(stderr, "tw_new_win(): screen_line (%d) is off the screen.\n",
+	fprintf(stderr, "tw_wnew_win(): screen_line (%d) is off the screen.\n",
 	    screen_line);
 	return (NULL);
     } else
@@ -120,7 +120,7 @@ tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
 
     if (screen_col >= TW_TCOLS(terminal))
     {
-	fprintf(stderr, "tw_new_win(): screen_col (%d) is off the screen.\n",
+	fprintf(stderr, "tw_wnew_win(): screen_col (%d) is off the screen.\n",
 	    screen_col);
 	return (NULL);
     } else
@@ -133,14 +133,14 @@ tw_win_t *simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
     win->parent_win = NULL;
     win->traits = traits;       /* OK? Was missing and causeing crash in
                                  * resize */
-    default_win_attr(win);
+    tw_wdefault_attr(win);
     tw_clear_image(&win->image);
     return (win);
 }
 
 
 void
-check_position(int *line_ptr, int *col_ptr, int lines, int cols,
+tw_check_position(int *line_ptr, int *col_ptr, int lines, int cols,
     int parent_lines, int parent_cols)
 {
     int screen_line = *line_ptr, screen_col = *col_ptr;
@@ -148,9 +148,9 @@ check_position(int *line_ptr, int *col_ptr, int lines, int cols,
     /*
      * Check for CENTER option 
      */
-    if (screen_line == TWC_CENTER_WIN)
+    if (screen_line == TW_WCENTER_WIN)
 	screen_line = (parent_lines - lines) >> 1;
-    if (screen_col == TWC_CENTER_WIN)
+    if (screen_col == TW_WCENTER_WIN)
 	screen_col = (parent_cols - cols) >> 1;
 
     /*
@@ -166,7 +166,7 @@ check_position(int *line_ptr, int *col_ptr, int lines, int cols,
 }
 
 
-void default_win_attr(tw_win_t * win)
+void tw_wdefault_attr(tw_win_t * win)
 {
     win->win_attr.normal.foreground = TW_WHITE;
     win->win_attr.normal.background = TW_BLACK;
@@ -184,7 +184,7 @@ void default_win_attr(tw_win_t * win)
 }
 
 
-void init_win(tw_win_t * win, int lines, int cols)
+void tw_winit_win(tw_win_t * win, int lines, int cols)
 {
     win->view_lines = lines;
     win->view_cols = cols;

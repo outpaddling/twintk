@@ -5,25 +5,25 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void tw_get_string_putc(tw_win_t * win, int ch, tw_str_t string_type)
+void tw_wget_string_putc(tw_win_t * win, int ch, tw_wstr_t string_type)
 {
-    if (string_type == TWC_SECURE)
-	tw_putc(win, '*');
+    if (string_type == TW_WSECURE)
+	tw_wputc(win, '*');
     else
-	tw_putc(win, ch);
+	tw_wputc(win, ch);
 }
 
 
-char *tw_get_string(tw_win_t * win, char *string, int maxlen, int field_width,
-    tw_str_t string_type, tw_event_t * event)
+char *tw_wget_string(tw_win_t * win, char *string, int maxlen, int field_width,
+    tw_wstr_t string_type, tw_event_t * event)
 {
-    return tw_get_string_hist(win, string, maxlen, field_width, string_type,
+    return tw_wget_string_hist(win, string, maxlen, field_width, string_type,
         event, NULL);
 }
 
 
-char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
-    int field_width, tw_str_t string_type, tw_event_t * event, char *history[])
+char *tw_wget_string_hist(tw_win_t * win, char *string, int maxlen,
+    int field_width, tw_wstr_t string_type, tw_event_t * event, char *history[])
 {
     int len, pos = 0, first_pos = 0, p, ch, line, col, touched = 0,
         cooked, hist_index = 0, hist_count = 0;
@@ -33,7 +33,7 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
     /*
      * If secure (invisible) input, always start with a blank string. 
      */
-    if (string_type == TWC_SECURE)
+    if (string_type == TW_WSECURE)
 	*string = '\0';
 
     /*
@@ -68,16 +68,16 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
     len = strlen(string);
     strlcpy(temp, string, maxlen);
 
-    TW_FIND_CURSOR(win, line, col);
-    tw_move_to(win, line, col);
-    tw_add_string(win, string, field_width);
-    tw_blank_field(win, TW_MAX(field_width - len, 0));
-    tw_move_to(win, line, col);
+    TW_WFIND_CURSOR(win, line, col);
+    tw_wmove_to(win, line, col);
+    tw_wadd_string(win, string, field_width);
+    tw_wblank_field(win, TW_MAX(field_width - len, 0));
+    tw_wmove_to(win, line, col);
 
     TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
-	ch = tw_get_event(win, event);
+	ch = tw_wget_event(win, event);
 	switch (ch)
 	{
 	    /*
@@ -101,18 +101,18 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		if ((first_pos > 0) && (ch == TW_KEY_BACKSPACE))
 		{
 		    --first_pos;
-		    tw_move_to(win, line, col);
+		    tw_wmove_to(win, line, col);
 		    for (p = first_pos; p < TW_MIN(len, first_pos + field_width);
 		        ++p)
-			tw_get_string_putc(win, temp[p], string_type);
-		    tw_move_to(win, line, col + pos - first_pos);
+			tw_wget_string_putc(win, temp[p], string_type);
+		    tw_wmove_to(win, line, col + pos - first_pos);
 		} else
 		{
-		    tw_move_to(win, line, col + pos - first_pos);
+		    tw_wmove_to(win, line, col + pos - first_pos);
 		    for (p = pos; p < TW_MIN(len, first_pos + field_width); ++p)
-			tw_get_string_putc(win, temp[p], string_type);
-		    tw_putc(win, ' ');
-		    tw_move_to(win, line, col + pos - first_pos);
+			tw_wget_string_putc(win, temp[p], string_type);
+		    tw_wputc(win, ' ');
+		    tw_wmove_to(win, line, col + pos - first_pos);
 		}
 	    }
 	    break;
@@ -122,7 +122,7 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		--pos;
 		if (pos >= first_pos)
 		{
-		    tw_move_left(win);
+		    tw_wmove_left(win);
 		} else
 		{
 		    if (first_pos > 0)
@@ -130,8 +130,8 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 			--first_pos;
 			for (p = first_pos;
 			    p < TW_MIN(len, first_pos + field_width); ++p)
-			    tw_get_string_putc(win, temp[p], string_type);
-			tw_move_to(win, line, col);
+			    tw_wget_string_putc(win, temp[p], string_type);
+			tw_wmove_to(win, line, col);
 		    }
 		}
 	    }
@@ -141,13 +141,13 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 	    {
 		++pos;
 		if (pos <= first_pos + field_width)
-		    tw_move_right(win);
+		    tw_wmove_right(win);
 		else
 		{
 		    ++first_pos;
-		    tw_move_to(win, line, col);
+		    tw_wmove_to(win, line, col);
 		    for (p = pos - field_width; p < pos; ++p)
-			tw_get_string_putc(win, temp[p], string_type);
+			tw_wget_string_putc(win, temp[p], string_type);
 		}
 	    }
 	    break;
@@ -167,10 +167,10 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 	case '\002':           /* Ctrl+B = goto beginning */
 	case TW_KEY_HOME:
 	    pos = first_pos = 0;
-	    tw_move_to(win, line, col);
+	    tw_wmove_to(win, line, col);
 	    for (p = 0; (p < field_width) && (p < len); ++p)
-		tw_get_string_putc(win, temp[p], string_type);
-	    tw_move_to(win, line, col);
+		tw_wget_string_putc(win, temp[p], string_type);
+	    tw_wmove_to(win, line, col);
 	    break;
 	case '\005':           /* Ctrl-E = goto eoln */
 	case TW_KEY_END:
@@ -178,17 +178,17 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 	    if (pos > first_pos + field_width)
 	    {
 		first_pos = len - field_width;
-		tw_move_to(win, line, col);
+		tw_wmove_to(win, line, col);
 		for (p = first_pos; p < len; ++p)
-		    tw_get_string_putc(win, temp[p], string_type);
+		    tw_wget_string_putc(win, temp[p], string_type);
 	    } else
-		tw_move_to(win, line, col + pos - first_pos);
+		tw_wmove_to(win, line, col + pos - first_pos);
 	    break;
 	case '\013':           /* Ctrl-K = kill rest of line */
 	    for (p = pos; (p < len) && (p < first_pos + field_width); ++p)
-		tw_putc(win, ' ');
+		tw_wputc(win, ' ');
 	    len = pos;
-	    tw_move_to(win, line, col + pos - first_pos);
+	    tw_wmove_to(win, line, col + pos - first_pos);
 	    break;
 	case TW_KEY_UP:
 	    if (history != NULL)
@@ -215,7 +215,7 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 	    {
 		if (!touched)
 		{
-		    tw_blank_field(win, len);
+		    tw_wblank_field(win, len);
 		    len = 0;
 		}
 		if (len < maxlen)
@@ -223,10 +223,10 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		    memmove(temp + pos + 1, temp + pos, len - pos);
 		    switch (string_type)
 		    {
-		    case TWC_UPPER_CASE:
+		    case TW_WUPPER_CASE:
 			temp[pos] = toupper(ch);
 			break;
-		    case TWC_CAPS:
+		    case TW_WCAPS:
 			if ((pos == 0) || ((pos > 0)
 			        && isspace(temp[pos - 1])))
 			{
@@ -247,29 +247,29 @@ char *tw_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		    {
 			for (p = pos;
 			    p <= TW_MIN(len, first_pos + field_width - 1); ++p)
-			    tw_get_string_putc(win, temp[p], string_type);
+			    tw_wget_string_putc(win, temp[p], string_type);
 		    } else      /* Scroll left and add new char */
 		    {
 			++first_pos;
-			tw_move_to(win, line, col);
+			tw_wmove_to(win, line, col);
 			for (p = first_pos;
 			    p <= TW_MIN(len, first_pos + field_width - 1); ++p)
-			    tw_get_string_putc(win, temp[p], string_type);
+			    tw_wget_string_putc(win, temp[p], string_type);
 		    }
 		    ++len;
 		    ++pos;
 		    if (pos < len)
-			tw_move_to(win, line, col + pos - first_pos);
+			tw_wmove_to(win, line, col + pos - first_pos);
 		}
 	    }
 	}                       /* Switch */
 	touched = 1;
-    } while (!TW_END_INPUT(ch, event));
+    } while (!TW_WEND_INPUT(ch, event));
 
     temp[len] = '\0';
-    tw_move_to(win, line, col);
+    tw_wmove_to(win, line, col);
     for (p = 0; p < TW_MIN(len, field_width); ++p)
-	tw_get_string_putc(win, temp[p], string_type);
+	tw_wget_string_putc(win, temp[p], string_type);
     strlcpy(string, temp, maxlen);
 
     if (history != NULL)

@@ -4,16 +4,16 @@
 #include "twintk.h"
 
 float
-tw_get_float(tw_win_t * win, double incoming, double min, double max,
+tw_wget_float(tw_win_t * win, double incoming, double min, double max,
     tw_event_t * event)
 {
-    return (float)tw_get_double(win, (long)incoming, (long)min, (long)max,
+    return (float)tw_wget_double(win, (long)incoming, (long)min, (long)max,
         event);
 }
 
 
 double
-tw_get_double(tw_win_t * win, double incoming, double min, double max,
+tw_wget_double(tw_win_t * win, double incoming, double min, double max,
     tw_event_t * event)
 {
     int len, pos = 0, p, ch, line, col, maxlen, touched = 0, cooked;
@@ -35,9 +35,9 @@ tw_get_double(tw_win_t * win, double incoming, double min, double max,
     snprintf(temp, 19, "%f", incoming);
     len = strlen(temp);
 
-    TW_FIND_CURSOR(win, line, col);
-    tw_add_string(win, temp, maxlen);
-    tw_move_to(win, line, col);
+    TW_WFIND_CURSOR(win, line, col);
+    tw_wadd_string(win, temp, maxlen);
+    tw_wmove_to(win, line, col);
 
     /*
      * Check terminal modes 
@@ -54,7 +54,7 @@ tw_get_double(tw_win_t * win, double incoming, double min, double max,
 
     do
     {
-	ch = tw_get_event(win, event);
+	ch = tw_wget_event(win, event);
 	switch (ch)
 	{
 	    /*
@@ -72,36 +72,36 @@ tw_get_double(tw_win_t * win, double incoming, double min, double max,
 	    {
 		--len;
 		memmove(temp + pos, temp + pos + 1, len - pos);
-		tw_move_to(win, line, col + pos);
+		tw_wmove_to(win, line, col + pos);
 		for (p = pos; p < len; ++p)
-		    tw_putc(win, temp[p]);
-		tw_putc(win, ' ');
-		tw_move_to(win, line, col + pos);
+		    tw_wputc(win, temp[p]);
+		tw_wputc(win, ' ');
+		tw_wmove_to(win, line, col + pos);
 	    }
 	    break;
 	case TW_KEY_LEFT:
 	    if (pos > 0)
 	    {
 		--pos;
-		tw_move_left(win);
+		tw_wmove_left(win);
 	    }
 	    break;
 	case TW_KEY_RIGHT:
 	    if (pos < len)
 	    {
 		++pos;
-		tw_move_right(win);
+		tw_wmove_right(win);
 	    }
 	    break;
 	case '\005':           /* Ctrl-E = goto eoln */
 	    pos = len;
-	    tw_move_to(win, line, col + pos);
+	    tw_wmove_to(win, line, col + pos);
 	    break;
 	case '\013':           /* Ctrl-K = kill rest of line */
 	    for (p = pos; p < len; ++p)
-		tw_putc(win, ' ');
+		tw_wputc(win, ' ');
 	    len = pos;
-	    tw_move_to(win, line, col + pos);
+	    tw_wmove_to(win, line, col + pos);
 	    break;
 	case '.':
 	case 'e':
@@ -109,18 +109,18 @@ tw_get_double(tw_win_t * win, double incoming, double min, double max,
 	    /*
 	     * Only allow one of these per number 
 	     */
-	    tw_insert_float_digit(win, temp, ch, &pos, maxlen, line, col, &len,
+	    tw_winsert_float_digit(win, temp, ch, &pos, maxlen, line, col, &len,
 	        touched);
 	    break;
 	case '-':
 	    if (pos != 0)       /* Only accept - sign at first column */
 		break;
 	default:
-	    tw_insert_float_digit(win, temp, ch, &pos, maxlen, line, col, &len,
+	    tw_winsert_float_digit(win, temp, ch, &pos, maxlen, line, col, &len,
 	        touched);
 	}
 	touched = 1;
-    } while (!TW_END_INPUT(ch, event));
+    } while (!TW_WEND_INPUT(ch, event));
 
     temp[len] = '\0';
     outgoing = strtod(temp, &tail);
@@ -135,31 +135,31 @@ tw_get_double(tw_win_t * win, double incoming, double min, double max,
 }
 
 
-int tw_insert_float_digit(tw_win_t * win, char *temp, int ch, int *pos,
+int tw_winsert_float_digit(tw_win_t * win, char *temp, int ch, int *pos,
     int maxlen, int line, int col, int *len, int touched)
 {
     int p;
 
-    if ((strchr("-.Ee", ch) != NULL) || (digit(ch, 10) != TWC_INVALID_DIGIT))
+    if ((strchr("-.Ee", ch) != NULL) || (tw_digit(ch, 10) != TW_WINVALID_DIGIT))
     {
 	if (!touched)
 	{
-	    tw_blank_field(win, maxlen);
+	    tw_wblank_field(win, maxlen);
 	    temp[0] = ch;
 	    temp[1] = '\0';
 	    *len = 1;
 	    *pos = 1;
-	    tw_putc(win, ch);
+	    tw_wputc(win, ch);
 	} else if (*len < maxlen)
 	{
 	    memmove(temp + *pos + 1, temp + *pos, *len - *pos);
 	    temp[*pos] = ch;
 	    for (p = *pos; p <= *len; ++p)
-		tw_putc(win, temp[p]);
+		tw_wputc(win, temp[p]);
 	    ++*len;
 	    ++*pos;
 	    if (*pos < *len)
-		tw_move_to(win, line, col + *pos);
+		tw_wmove_to(win, line, col + *pos);
 	}
     }
     return 0;

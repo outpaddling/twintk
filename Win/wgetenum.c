@@ -3,7 +3,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-int tw_get_enum(tw_win_t * win, char *string, char *list[],
+int tw_wget_enum(tw_win_t * win, char *string, char *list[],
     int str_max, tw_event_t * event)
 {
     int c = 0, ch, x, y, cooked, last_item;
@@ -30,10 +30,10 @@ int tw_get_enum(tw_win_t * win, char *string, char *list[],
     /*
      * Display incoming string, or 1st if incoming was not in list 
      */
-    TW_FIND_CURSOR(win, y, x);
-    tw_add_string(win, list[c], str_max);
-    tw_blank_field(win, str_max - strlen(list[c]));
-    tw_move_to(win, y, x);
+    TW_WFIND_CURSOR(win, y, x);
+    tw_wadd_string(win, list[c], str_max);
+    tw_wblank_field(win, str_max - strlen(list[c]));
+    tw_wmove_to(win, y, x);
 
     /*
      * Check terminal modes 
@@ -52,7 +52,7 @@ int tw_get_enum(tw_win_t * win, char *string, char *list[],
      */
     do
     {
-	ch = tw_get_event(win, event);
+	ch = tw_wget_event(win, event);
 	switch (ch)
 	{
 	    /*
@@ -67,24 +67,24 @@ int tw_get_enum(tw_win_t * win, char *string, char *list[],
 	case TW_KEY_NPAGE:
 	case TW_KEY_RIGHT:
 	    c = (list[++c] == NULL) ? 0 : c;
-	    tw_blank_field(win, str_max);
-	    TW_FIND_CURSOR(win, y, x);
-	    tw_add_string(win, list[c], str_max);
-	    tw_move_to(win, y, x);
+	    tw_wblank_field(win, str_max);
+	    TW_WFIND_CURSOR(win, y, x);
+	    tw_wadd_string(win, list[c], str_max);
+	    tw_wmove_to(win, y, x);
 	    break;
 	case TW_KEY_PPAGE:
 	case TW_KEY_LEFT:
 	    if (--c == -1)
 		c = last_item;
-	    tw_blank_field(win, str_max);
-	    TW_FIND_CURSOR(win, y, x);
-	    tw_add_string(win, list[c], str_max);
-	    tw_move_to(win, y, x);
+	    tw_wblank_field(win, str_max);
+	    TW_WFIND_CURSOR(win, y, x);
+	    tw_wadd_string(win, list[c], str_max);
+	    tw_wmove_to(win, y, x);
 	    break;
 	default:
 	    break;
 	}
-    } while (!TW_END_INPUT(ch, event));
+    } while (!TW_WEND_INPUT(ch, event));
 
     if (cooked)
 	tw_tpop_tty(win->terminal);

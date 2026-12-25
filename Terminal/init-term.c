@@ -156,8 +156,8 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      */
     if (TW_TCOLOR_TERM(terminal))
     {
-        ISET_FOREGROUND(&terminal->image, -1);
-        ISET_BACKGROUND(&terminal->image, -1);
+        TW_ISET_FOREGROUND(&terminal->image, -1);
+        TW_ISET_BACKGROUND(&terminal->image, -1);
     }
 
     /*

@@ -4,25 +4,25 @@
 
 #define MAX_BUTTONS 20
 
-void tw_draw_button(tw_win_t * win, int line, int col, char *button)
+void tw_wdraw_button(tw_win_t * win, int line, int col, char *button)
 {
-    int save = TW_CUR_MODES(win);
+    int save = TW_WCUR_MODES(win);
 
-    tw_move_to(win, line, col);
+    tw_wmove_to(win, line, col);
     while (!isalnum(*button) && (*button != '\0'))
-	tw_putc(win, *button++);
+	tw_wputc(win, *button++);
     if (TW_THAS_UNDERLINE_MODE(win->terminal))
-	TW_SET_MODES(win, save | TW_MODE_UNDERLINE);
+	TW_WSET_MODES(win, save | TW_MODE_UNDERLINE);
     else
-	TW_SET_MODES(win, save | TW_MODE_BOLD);
-    tw_putc(win, *button++);
-    TW_SET_MODES(win, save);
+	TW_WSET_MODES(win, save | TW_MODE_BOLD);
+    tw_wputc(win, *button++);
+    TW_WSET_MODES(win, save);
     while (*button != '\0')
-	tw_putc(win, *button++);
+	tw_wputc(win, *button++);
 }
 
 
-int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
+int tw_wbutton_response(tw_win_t * win, int button_line, char *buttons[])
 {
     tw_event_t event;
     int ch, center, start[MAX_BUTTONS], len[MAX_BUTTONS], c, total_len,
@@ -38,7 +38,7 @@ int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
     for (c = 0, total_len = 0; (buttons[c] != NULL) && (c < MAX_BUTTONS); ++c)
     {
 	start[c] = total_len;
-	key[c] = tw_button_action_key(buttons[c]);
+	key[c] = tw_wbutton_action_key(buttons[c]);
 	len[c] = strlen(buttons[c]);
 	total_len += len[c] + 2;
     }
@@ -49,11 +49,11 @@ int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
     /*
      * Display all but first button 
      */
-    center = TW_COLS(win) / 2;
+    center = TW_WCOLS(win) / 2;
     first_col = center - total_len / 2;
-    TW_SET_MODES(win, TW_MODE_REVERSE);
+    TW_WSET_MODES(win, TW_MODE_REVERSE);
     for (c = 1; (buttons[c] != NULL) && (c < MAX_BUTTONS); ++c)
-	tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
+	tw_wdraw_button(win, button_line, first_col + start[c], buttons[c]);
 
     /*
      * Get button selkection from user 
@@ -63,13 +63,13 @@ int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
     TW_TIGNORE_EVENT(win->terminal, TW_MOTION);
     do
     {
-	TW_SET_MODES(win, TW_MODE_NORMAL);
-	tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
+	TW_WSET_MODES(win, TW_MODE_NORMAL);
+	tw_wdraw_button(win, button_line, first_col + start[c], buttons[c]);
 
-	TW_CURSOR_INVISIBLE(win);
-	ch = tw_get_event(win, &event);
-	TW_CURSOR_NORMAL(win);
-	TW_SET_MODES(win, TW_MODE_REVERSE);
+	TW_WCURSOR_INVISIBLE(win);
+	ch = tw_wget_event(win, &event);
+	TW_WCURSOR_NORMAL(win);
+	TW_WSET_MODES(win, TW_MODE_REVERSE);
 
 	/*
 	 * slackware 3.2 isupper() doesn't verify isascii 
@@ -95,12 +95,12 @@ int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
 	    break;
 	case TW_KEY_LEFT:
 	case TW_KEY_BTAB:
-	    tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
+	    tw_wdraw_button(win, button_line, first_col + start[c], buttons[c]);
 	    c = c == 0 ? button_count - 1 : c - 1;
 	    break;
 	case TW_KEY_RIGHT:
 	case '\t':
-	    tw_draw_button(win, button_line, first_col + start[c], buttons[c]);
+	    tw_wdraw_button(win, button_line, first_col + start[c], buttons[c]);
 	    c = (c + 1) % button_count;
 	    break;
 	case TW_KEY_ENTER:
@@ -114,7 +114,7 @@ int tw_button_response(tw_win_t * win, int button_line, char *buttons[])
 }
 
 
-int tw_button_action_key(char *str)
+int tw_wbutton_action_key(char *str)
 {
     while (!isalnum(*str) && (*str != '\0'))
 	++str;

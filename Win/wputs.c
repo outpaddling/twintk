@@ -1,14 +1,14 @@
 #include "twintk.h"
 
-void tw_puts(tw_win_t * win, char *string)
+void tw_wputs(tw_win_t * win, char *string)
 {
     while (*string != '\0')
-	tw_putc(win, *string++);
+	tw_wputc(win, *string++);
 }
 
 
-void tw_nputs(tw_win_t * win, char *string, int maxlen)
+void tw_wnputs(tw_win_t * win, char *string, int maxlen)
 {
     while ((*string != '\0') && (maxlen-- > 0))
-	tw_putc(win, *string++);
+	tw_wputc(win, *string++);
 }

@@ -144,10 +144,10 @@ extern int TERM_DEBUG;
 #define TW_MODE_DIM         TW_MODE_HALF_BRIGHT
 #define TW_MODE_FLASH       TW_MODE_BLINK
 
-#define ISET_FOREGROUND(i,c)     ((i)->cur_attr.foreground = (c))
-#define ISET_BACKGROUND(i,c)     ((i)->cur_attr.background = (c))
-#define IFOREGROUND(i,line,col) ((i)->attr[line][col].foreground)
-#define IBACKGROUND(i,line,col) ((i)->attr[line][col].background)
+#define TW_ISET_FOREGROUND(i,c)     ((i)->cur_attr.foreground = (c))
+#define TW_ISET_BACKGROUND(i,c)     ((i)->cur_attr.background = (c))
+#define TW_IFOREGROUND(i,line,col) ((i)->attr[line][col].foreground)
+#define TW_IBACKGROUND(i,line,col) ((i)->attr[line][col].background)
 
 #define TW_ICUR_FOREGROUND(i)      ((i)->cur_attr.foreground)
 #define TW_ICUR_BACKGROUND(i)      ((i)->cur_attr.background)

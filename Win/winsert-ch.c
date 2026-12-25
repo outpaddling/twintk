@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_insertc(tw_win_t * win, int ch)
+void tw_winsertc(tw_win_t * win, int ch)
 {
     /*
      * Update screen image 
@@ -11,12 +11,12 @@ void tw_insertc(tw_win_t * win, int ch)
     /*
      * Update physical screen 
      */
-    TW_SYNC_COLORS(win);
-    tw_sync_modes(win);
+    TW_WSYNC_COLORS(win);
+    tw_wsync_modes(win);
 
-    if (TW_FULL_WIDTH_VIEW(win))
+    if (TW_WFULL_WIDTH_VIEW(win))
 	tw_tinsert_ch(win->terminal, ch);
     else
-	tw_redraw_line(win, TW_CUR_LINE(win), TW_CUR_COL(win) - 1,
-            TW_COLS(win) - 1);
+	tw_wredraw_line(win, TW_WCUR_LINE(win), TW_WCUR_COL(win) - 1,
+            TW_WCOLS(win) - 1);
 }

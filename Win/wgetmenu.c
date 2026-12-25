@@ -4,13 +4,13 @@
 #include <xtend/time.h>
 #include "twintk.h"
 
-#define LINE_POS(c) (1 + ((c)-first_str) % (TW_LINES(win)-2))
-#define COL_POS(c)  (2 + ((c)-first_str) / (TW_LINES(win)-2) * (maxlen+1))
-#define MAX_DISPLAYED(w,ml) ( TW_MAX((TW_COLS(w) - 4) / (ml + 1),1) *\
-			    (TW_LINES(w) - 2))
+#define LINE_POS(c) (1 + ((c)-first_str) % (TW_WLINES(win)-2))
+#define COL_POS(c)  (2 + ((c)-first_str) / (TW_WLINES(win)-2) * (maxlen+1))
+#define MAX_DISPLAYED(w,ml) ( TW_MAX((TW_WCOLS(w) - 4) / (ml + 1),1) *\
+			    (TW_WLINES(w) - 2))
 
 int
-tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
+tw_wget_menu(tw_win_t * win, char *string, char *list[], int str_max,
     tw_event_t * event)
 {
     int ch,
@@ -19,7 +19,7 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
         len,
         line,
         col,
-        lines = TW_LINES(win) - 2,
+        lines = TW_WLINES(win) - 2,
         cols,
         c,
         total_strings,
@@ -50,17 +50,17 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	if ((len = strlen(*p)) > maxlen)
 	    maxlen = len;
     total_strings = p - list;
-    maxlen = TW_MIN(maxlen, TW_COLS(win) - 4);
+    maxlen = TW_MIN(maxlen, TW_WCOLS(win) - 4);
     cols = MAX_DISPLAYED(win, maxlen) / lines;
 
     /*
      * Set cur_str if incoming event is a mouse click from another
      * tw_input_panel() field 
      */
-    if ((event->value == TWC_CLICK_MENU) &&
+    if ((event->value == TW_WCLICK_MENU) &&
         (event->mouse_line > 0) && (event->mouse_col > 0) &&
-        (event->mouse_line < TW_LINES(win) - 1) &&
-        (event->mouse_col < TW_COLS(win) - 1))
+        (event->mouse_line < TW_WLINES(win) - 1) &&
+        (event->mouse_col < TW_WCOLS(win) - 1))
     {
 	line = event->mouse_line - 1;
 	col = (event->mouse_col - 2) / (maxlen + 1);
@@ -77,7 +77,7 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	 * Update scroll bar 
 	 */
 	if (win->bscroll_bar != NULL)
-	    tw_move_scroll_bar(win->bscroll_bar, first_str, total_strings);
+	    tw_wmove_scroll_bar(win->bscroll_bar, first_str, total_strings);
 	done = 0;
 
 	/*
@@ -85,7 +85,7 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	 */
 	if (cur_str != prev_str)
 	{
-	    display_strings(win, list, first_str);
+	    tw_wdisplay_strings(win, list, first_str);
 	    prev_str = cur_str;
 	}
 
@@ -94,15 +94,15 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	 */
 	if (list[cur_str] != NULL)
 	{
-	    tw_move_to(win, LINE_POS(cur_str), COL_POS(cur_str));
+	    tw_wmove_to(win, LINE_POS(cur_str), COL_POS(cur_str));
 	    TW_SET_HIGHLIGHT(win);
-	    tw_nputs(win, list[cur_str], maxlen);
+	    tw_wnputs(win, list[cur_str], maxlen);
 	}
 
 	/*
 	 * Get next action 
 	 */
-	ch = tw_get_event(win, event);
+	ch = tw_wget_event(win, event);
 	switch (ch)
 	{
 	case TW_KEY_DOWN:
@@ -132,23 +132,23 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 	case TW_KEY_MOUSE:
 	    if (event->type == TW_BUTTON1_PRESS)
 	    {
-		if (tw_mouse_in_win(win, win, event) &&
+		if (tw_wmouse_in_win(win, win, event) &&
 		    (event->mouse_line > 0) && (event->mouse_col > 0) &&
-		    (event->mouse_col < TW_COLS(win) - 1))
+		    (event->mouse_col < TW_WCOLS(win) - 1))
 		{
 		    /*
 		     * Click on scroll bar? 
 		     */
 		    if ((win->bscroll_bar != NULL) &&
-		        (event->mouse_line == TW_LINES(win) - 1))
+		        (event->mouse_line == TW_WLINES(win) - 1))
 		    {
-			int block_pos = TW_HBAR_POS(win->bscroll_bar,
+			int block_pos = TW_WHBAR_POS(win->bscroll_bar,
 			    first_str, total_strings);
 
 			/*
 			 * Click on right arrow? 
 			 */
-			if ((event->mouse_col == TW_COLS(win) - 2) &&
+			if ((event->mouse_col == TW_WCOLS(win) - 2) &&
 			    (first_str < total_strings - lines))
 			    cur_str = first_str += lines;
 			/*
@@ -212,11 +212,11 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 		first_str -= lines;
 	}
 
-	TW_SET_NORMAL(win);
-	tw_move_to(win, LINE_POS(cur_str), COL_POS(cur_str));
-	tw_nputs(win, list[cur_str], maxlen);
+	TW_WSET_NORMAL(win);
+	tw_wmove_to(win, LINE_POS(cur_str), COL_POS(cur_str));
+	tw_wnputs(win, list[cur_str], maxlen);
     }
-    while ((ch != '\t') && (ch != TWC_INPUT_DONE) && (ch != TWC_INPUT_CANCEL)
+    while ((ch != '\t') && (ch != TW_WINPUT_DONE) && (ch != TW_WINPUT_CANCEL)
         && (ch != 16) && (ch != '\n') && (ch != '\r') && (ch != TW_KEY_ENTER)
         && !outside_click && !done);
 
@@ -235,7 +235,7 @@ tw_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 }
 
 
-void display_strings(tw_win_t * win, char *list[], int first_str)
+void tw_wdisplay_strings(tw_win_t * win, char *list[], int first_str)
 {
     int c, c2, total_strings, maxlen = 0, len;
     char *p;
@@ -246,7 +246,7 @@ void display_strings(tw_win_t * win, char *list[], int first_str)
     for (total_strings = 0; list[total_strings] != NULL; ++total_strings)
 	if ((len = strlen(list[total_strings])) > maxlen)
 	    maxlen = len;
-    maxlen = TW_MIN(maxlen, TW_COLS(win) - 4);
+    maxlen = TW_MIN(maxlen, TW_WCOLS(win) - 4);
 
     /*
      * Print as many strings as will fit in the window 
@@ -271,5 +271,5 @@ void display_strings(tw_win_t * win, char *list[], int first_str)
 	    tw_iputc(&win->image, ' ');
 	++c;
     }
-    TW_RESTORE_WIN(win);
+    TW_WRESTORE_WIN(win);
 }

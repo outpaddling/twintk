@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_del_ch(tw_win_t * win)
+void tw_wdel_ch(tw_win_t * win)
 {
     /*
      * Update screen image 
@@ -11,14 +11,14 @@ void tw_del_ch(tw_win_t * win)
     /*
      * Update physical screen 
      */
-    TW_SYNC_COLORS(win);
-    tw_sync_modes(win);
+    TW_WSYNC_COLORS(win);
+    tw_wsync_modes(win);
 
-    if (TW_FULL_WIDTH_VIEW(win))
+    if (TW_WFULL_WIDTH_VIEW(win))
     {
-	TW_SYNC_CURSOR(win);
+	TW_WSYNC_CURSOR(win);
 	tw_tdelete_ch(win->terminal);
     } else
-	tw_redraw_line(win, TW_CUR_LINE(win), TW_CUR_COL(win),
-            TW_COLS(win) - 1);
+	tw_wredraw_line(win, TW_WCUR_LINE(win), TW_WCUR_COL(win),
+            TW_WCOLS(win) - 1);
 }

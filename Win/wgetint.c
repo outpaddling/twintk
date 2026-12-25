@@ -5,40 +5,40 @@
 #include "twintk.h"
 
 short
-tw_get_short(tw_win_t * win, int incoming, int min, int max, int base,
+tw_wget_short(tw_win_t * win, int incoming, int min, int max, int base,
     tw_event_t * event)
 {
-    return (short)tw_get_long(win, (long)incoming, (long)min, (long)max, base,
+    return (short)tw_wget_long(win, (long)incoming, (long)min, (long)max, base,
         event);
 }
 
 
 int
-tw_get_int(tw_win_t * win, int incoming, int min, int max, int base,
+tw_wget_int(tw_win_t * win, int incoming, int min, int max, int base,
     tw_event_t * event)
 {
-    return (int)tw_get_long(win, (long)incoming, (long)min, (long)max, base,
+    return (int)tw_wget_long(win, (long)incoming, (long)min, (long)max, base,
         event);
 }
 
 
-unsigned short tw_get_ushort(tw_win_t * win, unsigned short incoming,
+unsigned short tw_wget_ushort(tw_win_t * win, unsigned short incoming,
     unsigned short min, unsigned short max, int base, tw_event_t * event)
 {
-    return (unsigned short)tw_get_ulong(win, (unsigned long)incoming,
+    return (unsigned short)tw_wget_ulong(win, (unsigned long)incoming,
         (unsigned long)min, (unsigned long)max, base, event);
 }
 
 
-unsigned int tw_get_uint(tw_win_t * win, unsigned int incoming, unsigned int min,
+unsigned int tw_wget_uint(tw_win_t * win, unsigned int incoming, unsigned int min,
     unsigned int max, int base, tw_event_t * event)
 {
-    return (unsigned int)tw_get_ulong(win, (unsigned long)incoming,
+    return (unsigned int)tw_wget_ulong(win, (unsigned long)incoming,
         (unsigned long)min, (unsigned long)max, base, event);
 }
 
 
-long tw_get_long(tw_win_t * win, long incoming, long min, long max, int base,
+long tw_wget_long(tw_win_t * win, long incoming, long min, long max, int base,
     tw_event_t * event)
 {
     char temp[20], *tail;
@@ -56,7 +56,7 @@ long tw_get_long(tw_win_t * win, long incoming, long min, long max, int base,
      */
     xt_ltostrn(temp, incoming, base, 19);
 
-    tw_get_int_string(win, maxlen, base, event, temp);
+    tw_wget_int_string(win, maxlen, base, event, temp);
 
     outgoing = strtol(temp, &tail, base);
     if (outgoing > max)
@@ -67,7 +67,7 @@ long tw_get_long(tw_win_t * win, long incoming, long min, long max, int base,
 }
 
 
-unsigned long tw_get_ulong(tw_win_t * win, unsigned long incoming,
+unsigned long tw_wget_ulong(tw_win_t * win, unsigned long incoming,
     unsigned long min, unsigned long max, int base, tw_event_t * event)
 {
     char temp[20], *tail;
@@ -85,7 +85,7 @@ unsigned long tw_get_ulong(tw_win_t * win, unsigned long incoming,
      */
     xt_ltostrn(temp, incoming, base, 19);
 
-    tw_get_int_string(win, maxlen, base, event, temp);
+    tw_wget_int_string(win, maxlen, base, event, temp);
 
     outgoing = strtol(temp, &tail, base);
     if (outgoing > max)
@@ -96,14 +96,14 @@ unsigned long tw_get_ulong(tw_win_t * win, unsigned long incoming,
 }
 
 
-void tw_get_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
+void tw_wget_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
     char *temp)
 {
     int len = strlen(temp), line, col, pos = 0, p, ch, touched = 0, cooked;
 
-    TW_FIND_CURSOR(win, line, col);
-    tw_add_string(win, temp, maxlen);
-    tw_move_to(win, line, col);
+    TW_WFIND_CURSOR(win, line, col);
+    tw_wadd_string(win, temp, maxlen);
+    tw_wmove_to(win, line, col);
 
     /*
      * Check terminal modes 
@@ -120,7 +120,7 @@ void tw_get_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
 
     do
     {
-	ch = tw_get_event(win, event);
+	ch = tw_wget_event(win, event);
 	switch (ch)
 	{
 	    /*
@@ -138,66 +138,66 @@ void tw_get_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
 	    {
 		--len;
 		memmove(temp + pos, temp + pos + 1, len - pos);
-		tw_move_to(win, line, col + pos);
+		tw_wmove_to(win, line, col + pos);
 		for (p = pos; p < len; ++p)
-		    tw_putc(win, temp[p]);
-		tw_putc(win, ' ');
-		tw_move_to(win, line, col + pos);
+		    tw_wputc(win, temp[p]);
+		tw_wputc(win, ' ');
+		tw_wmove_to(win, line, col + pos);
 	    }
 	    break;
 	case TW_KEY_LEFT:
 	    if (pos > 0)
 	    {
 		--pos;
-		tw_move_left(win);
+		tw_wmove_left(win);
 	    }
 	    break;
 	case TW_KEY_RIGHT:
 	    if (pos < len)
 	    {
 		++pos;
-		tw_move_right(win);
+		tw_wmove_right(win);
 	    }
 	    break;
 	case '\005':           /* Ctrl-E = goto eoln */
 	    pos = len;
-	    tw_move_to(win, line, col + pos);
+	    tw_wmove_to(win, line, col + pos);
 	    break;
 	case '\013':           /* Ctrl-K = kill rest of line */
 	    for (p = pos; p < len; ++p)
-		tw_putc(win, ' ');
+		tw_wputc(win, ' ');
 	    len = pos;
-	    tw_move_to(win, line, col + pos);
+	    tw_wmove_to(win, line, col + pos);
 	    break;
 	case '-':
 	    if (pos != 0)       /* Only accept - sign at first column */
 		break;
 	default:
-	    if ((ch == '-') || (digit(ch, base) != TWC_INVALID_DIGIT))
+	    if ((ch == '-') || (tw_digit(ch, base) != TW_WINVALID_DIGIT))
 	    {
 		if (!touched)
 		{
-		    tw_blank_field(win, maxlen);
+		    tw_wblank_field(win, maxlen);
 		    temp[0] = ch;
 		    temp[1] = '\0';
 		    len = 1;
 		    pos = 1;
-		    tw_putc(win, ch);
+		    tw_wputc(win, ch);
 		} else if (len < maxlen)
 		{
 		    memmove(temp + pos + 1, temp + pos, len - pos);
 		    temp[pos] = ch;
 		    for (p = pos; p <= len; ++p)
-			tw_putc(win, temp[p]);
+			tw_wputc(win, temp[p]);
 		    ++len;
 		    ++pos;
 		    if (pos < len)
-			tw_move_to(win, line, col + pos);
+			tw_wmove_to(win, line, col + pos);
 		}
 	    }
 	}
 	touched = 1;
-    } while (!TW_END_INPUT(ch, event));
+    } while (!TW_WEND_INPUT(ch, event));
     temp[len] = '\0';
 
     if (cooked)
@@ -206,7 +206,7 @@ void tw_get_int_string(tw_win_t * win, int maxlen, int base, tw_event_t * event,
 }
 
 
-int digit(int ch, int base)
+int tw_digit(int ch, int base)
 {
     int d;
 
@@ -215,10 +215,10 @@ int digit(int ch, int base)
     else if (isalpha(ch))
 	d = tolower(ch) - 'a' + 10;
     else
-	return TWC_INVALID_DIGIT;
+	return TW_WINVALID_DIGIT;
 
     if (d < base)
 	return d;
     else
-	return TWC_INVALID_DIGIT;
+	return TW_WINVALID_DIGIT;
 }

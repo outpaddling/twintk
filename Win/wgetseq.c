@@ -1,15 +1,15 @@
 #include <ctype.h>
 #include "twintk.h"
 
-int tw_get_seq(tw_win_t * win, char *sequence, size_t max_len)
+int tw_wget_seq(tw_win_t * win, char *sequence, size_t max_len)
 {
     int ch;
 
     /*
      * Make sure terminal cursor is in the right place 
      */
-    TW_SYNC_CURSOR(win);
-    TW_SYNC_COLORS(win);
+    TW_WSYNC_CURSOR(win);
+    TW_WSYNC_COLORS(win);
 
     /*
      * Read character 

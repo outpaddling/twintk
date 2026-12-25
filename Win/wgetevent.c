@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tw_get_event(tw_win_t * win, tw_event_t * event)
+int tw_wget_event(tw_win_t * win, tw_event_t * event)
 {
     tw_event_t temp_event;
 
@@ -8,8 +8,8 @@ int tw_get_event(tw_win_t * win, tw_event_t * event)
     switch (temp_event.value)
     {
     case TW_KEY_MOUSE:
-	temp_event.mouse_line = temp_event.mouse_line - TW_SCREEN_LINE(win);
-	temp_event.mouse_col = temp_event.mouse_col - TW_SCREEN_COL(win);
+	temp_event.mouse_line = temp_event.mouse_line - TW_WSCREEN_LINE(win);
+	temp_event.mouse_col = temp_event.mouse_col - TW_WSCREEN_COL(win);
 	break;
     default:
 	break;

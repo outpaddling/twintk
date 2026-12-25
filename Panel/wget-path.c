@@ -32,17 +32,17 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	/*
 	 * sprintw(2,TWC_ST_LEN,"Cannot determine current working directory.");
 	 */
-	return TWC_INPUT_CANCEL;
+	return TW_WINPUT_CANCEL;
     }
     strlcpy(old_dir, current_dir, PATH_MAX);
 
     /*
      * Create subwindows with same attributes, minus drop tw_shadows 
      */
-    names_win = tw_sub_win(win, TW_LINES(win) - 8,
-        TW_COLS(win) - 20, 1, 1, TW_IMAGE_NO_AUTO_SCROLL);
-    dirs_win = tw_sub_win(win, TW_LINES(win) - 8, 18, 1,
-        TW_COLS(win) - 19, TW_IMAGE_NO_AUTO_SCROLL);
+    names_win = tw_wsub_win(win, TW_WLINES(win) - 8,
+        TW_WCOLS(win) - 20, 1, 1, TW_IMAGE_NO_AUTO_SCROLL);
+    dirs_win = tw_wsub_win(win, TW_WLINES(win) - 8, 18, 1,
+        TW_WCOLS(win) - 19, TW_IMAGE_NO_AUTO_SCROLL);
     /*
      * Give subwindows the same default attributes as the main window 
      */
@@ -52,30 +52,30 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
     /*
      * Set up scroll bars 
      */
-    TW_NEW_BOTTOM_SCROLL_BAR(names_win);
-    TW_NEW_BOTTOM_SCROLL_BAR(dirs_win);
+    TW_WNEW_BOTTOM_SCROLL_BAR(names_win);
+    TW_WNEW_BOTTOM_SCROLL_BAR(dirs_win);
 
-    TW_SET_BORDER(win, TW_BORDER(win));
-    TW_SET_BORDER(names_win, TW_BORDER(win));
-    TW_SET_BORDER(dirs_win, TW_BORDER(win));
-    if (TW_TCOLOR_TERM(win->terminal) && !TW_NO_COLOR(win))
+    TW_WSET_BORDER(win, TW_WBORDER(win));
+    TW_WSET_BORDER(names_win, TW_WBORDER(win));
+    TW_WSET_BORDER(dirs_win, TW_WBORDER(win));
+    if (TW_TCOLOR_TERM(win->terminal) && !TW_WNO_COLOR(win))
     {
-	tw_set_foreground(win, TW_CUR_FOREGROUND(win));
-	tw_set_background(win, TW_CUR_BACKGROUND(win));
-	tw_set_foreground(names_win, TW_CUR_FOREGROUND(win));
-	tw_set_background(names_win, TW_CUR_BACKGROUND(win));
-	tw_set_foreground(dirs_win, TW_CUR_FOREGROUND(win));
-	tw_set_background(dirs_win, TW_CUR_BACKGROUND(win));
+	tw_wset_foreground(win, TW_WCUR_FOREGROUND(win));
+	tw_wset_background(win, TW_WCUR_BACKGROUND(win));
+	tw_wset_foreground(names_win, TW_WCUR_FOREGROUND(win));
+	tw_wset_background(names_win, TW_WCUR_BACKGROUND(win));
+	tw_wset_foreground(dirs_win, TW_WCUR_FOREGROUND(win));
+	tw_wset_background(dirs_win, TW_WCUR_BACKGROUND(win));
     } else if (TW_THAS_REVERSE_MODE(win->terminal))
     {
-	TW_SET_MODES(win, TW_MODE_REVERSE);
-	TW_SET_MODES(names_win, TW_MODE_REVERSE);
-	TW_SET_MODES(dirs_win, TW_MODE_REVERSE);
+	TW_WSET_MODES(win, TW_MODE_REVERSE);
+	TW_WSET_MODES(names_win, TW_MODE_REVERSE);
+	TW_WSET_MODES(dirs_win, TW_MODE_REVERSE);
     } else
     {
-	TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
-	TW_SET_MODES(names_win, TW_MODE_HIGHLIGHT);
-	TW_SET_MODES(dirs_win, TW_MODE_HIGHLIGHT);
+	TW_WSET_MODES(win, TW_MODE_HIGHLIGHT);
+	TW_WSET_MODES(names_win, TW_MODE_HIGHLIGHT);
+	TW_WSET_MODES(dirs_win, TW_MODE_HIGHLIGHT);
     }
     tw_clear_image(&win->image);
     /*
@@ -95,8 +95,8 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	 * List files in current directory 
 	 */
 	strlcpy(request_dir, current_dir, PATH_MAX);
-	tw_init_string(&panel, TW_LINES(win) - 6, 3, PATH_MAX,
-	    TW_COLS(win) - 18, TWC_VERBATIM, "Filename? ",
+	tw_init_string(&panel, TW_WLINES(win) - 6, 3, PATH_MAX,
+	    TW_WCOLS(win) - 18, TW_WVERBATIM, "Filename? ",
 	    "Enter the name of the file to load.", temp_name);
 	tw_init_menu(&panel, names_win, PATH_MAX,
 	    file_names,
@@ -105,20 +105,20 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	tw_init_menu(&panel, dirs_win, PATH_MAX, dir_names,
 	    "Use arrows to move, <Ctrl>+d to open directory, TAB to exit menu.",
 	    menu_request_dir);
-	tw_init_string(&panel, TW_LINES(win) - 7, 3, PATH_MAX, 30,
-	    TWC_VERBATIM, "Directory? ",
+	tw_init_string(&panel, TW_WLINES(win) - 7, 3, PATH_MAX, 30,
+	    TW_WVERBATIM, "Directory? ",
 	    "Enter a full or relative directory name, then type <Ctrl>+d.",
 	    request_dir);
-	tw_init_string(&panel, TW_LINES(win) - 7, 46, TWC_SPEC_LEN,
-	    TW_COLS(win) - 61, TWC_VERBATIM, "File spec? ",
+	tw_init_string(&panel, TW_WLINES(win) - 7, 46, TWC_SPEC_LEN,
+	    TW_WCOLS(win) - 61, TW_WVERBATIM, "File spec? ",
 	    "Specify which files to list, then type <Ctrl>+d.", file_spec);
 
 	/*
 	 * Set up file window 
 	 */
-	if (TW_HAS_SHADOW(win))
-	    tw_shadow(win);
-	tw_draw_border(win);
+	if (TW_WHAS_SHADOW(win))
+	    tw_wshadow(win);
+	tw_wdraw_border(win);
 
 	/*
 	 * Get list of matching files 
@@ -140,13 +140,13 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	 * Window drawing can be choppy.  Better here at the end of the
 	 * file listing than elsewhere 
 	 */
-	TW_RESTORE_WIN(win);
-	TW_FLUSH_OUT(win);
+	TW_WRESTORE_WIN(win);
+	TW_WFLUSH_OUT(win);
 
 	/*
 	 * Invoke input panel 
 	 */
-	status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
+	status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
 	last_field = TW_LAST_FIELD(status);
 
 	/*
@@ -186,12 +186,12 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
     /*
      * Make sure directory hasn't changed if no new file is loaded 
      */
-    if ((*temp_name == '\0') || (TW_EXIT_KEY(status) == TWC_INPUT_CANCEL))
+    if ((*temp_name == '\0') || (TW_EXIT_KEY(status) == TW_WINPUT_CANCEL))
 	chdir(old_dir);
     else
 	xt_strshellcpy(file_name, temp_name, PATH_MAX);
-    tw_del_win(&dirs_win);
-    tw_del_win(&names_win);
+    tw_wdel_win(&dirs_win);
+    tw_wdel_win(&names_win);
     return status;
 }
 

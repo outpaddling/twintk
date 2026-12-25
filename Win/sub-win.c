@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-tw_win_t *tw_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_line,
+tw_win_t *tw_wsub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_line,
     int parent_col, int traits)
 {
     tw_win_t *win;
@@ -10,14 +10,14 @@ tw_win_t *tw_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_li
     /*
      * Check for special position specifiers 
      */
-    check_position(&parent_line, &parent_col, wlines, wcols,
-        TW_LINES(parent_win), TW_COLS(parent_win));
+    tw_check_position(&parent_line, &parent_col, wlines, wcols,
+        TW_WLINES(parent_win), TW_WCOLS(parent_win));
 
-    if ((wlines + parent_line > TW_LINES(parent_win)) ||
-        (wcols + parent_col > TW_COLS(parent_win)))
+    if ((wlines + parent_line > TW_WLINES(parent_win)) ||
+        (wcols + parent_col > TW_WCOLS(parent_win)))
     {
 	fprintf(stderr,
-	    "tw_sub_win(): %dx%d at %d,%d does not fit in parent window.\n",
+	    "tw_wsub_win(): %dx%d at %d,%d does not fit in parent window.\n",
 	    wlines, wcols, parent_line, parent_col);
 	return (NULL);
     }
@@ -31,15 +31,15 @@ tw_win_t *tw_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_li
 	win->terminal = parent_win->terminal;
 
 	/*
-	 * Put in terminal list for tw_redraw_all 
+	 * Put in terminal list for tw_wredraw_all 
 	 */
-	tw_list_win(win, save_line, save_col);
+	tw_wlist(win, save_line, save_col);
 
 	/*
 	 * Set window traits (image traits set by tw_sub_image()) 
 	 */
 	win->traits = traits;
-	default_win_attr(win);
+	tw_wdefault_attr(win);
 
 	/*
 	 * Set up window image 
@@ -50,13 +50,13 @@ tw_win_t *tw_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_li
 	/*
 	 * Set view size 
 	 */
-	init_win(win, wlines, wcols);
+	tw_winit_win(win, wlines, wcols);
 
 	/*
 	 * Set screen position - already checked above 
 	 */
-	win->screen_line = TW_SCREEN_LINE(parent_win) + parent_line;
-	win->screen_col = TW_SCREEN_COL(parent_win) + parent_col;
+	win->screen_line = TW_WSCREEN_LINE(parent_win) + parent_line;
+	win->screen_col = TW_WSCREEN_COL(parent_win) + parent_col;
 
 	/*
 	 * Set window position on buffer 
@@ -66,7 +66,7 @@ tw_win_t *tw_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_li
 	return (win);
     } else
     {
-	fprintf(stderr, "tw_sub_win(): Cannot allocate window.\n");
+	fprintf(stderr, "tw_wsub_win(): Cannot allocate window.\n");
 	return (NULL);
     }
 }

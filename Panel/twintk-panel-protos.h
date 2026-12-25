@@ -14,7 +14,7 @@ void tw_init_long(tw_panel_t *panel, int line, int col, long min, long max, char
 /* Panel/init-menu.c */
 void tw_init_menu(tw_panel_t *panel, tw_win_t *win, int string_len, char *list[], char *help, char *string_ptr);
 /* Panel/init-string.c */
-void tw_init_string(tw_panel_t *panel, int line, int col, int string_len, int field_len, tw_str_t tw_str_type, char *prompt, char *help, char *string_ptr);
+void tw_init_string(tw_panel_t *panel, int line, int col, int string_len, int field_len, tw_wstr_t tw_str_type, char *prompt, char *help, char *string_ptr);
 /* Panel/panel-check.c */
 void tw_expand_panel_if_needed(tw_panel_t *panel);
 /* Panel/print-cur.c */

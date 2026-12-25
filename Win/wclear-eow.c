@@ -1,15 +1,15 @@
 #include "twintk.h"
 
-void tw_clear_to_eow(tw_win_t * win)
+void tw_wclear_to_eow(tw_win_t * win)
 {
     int l, start_line, start_col;
 
-    TW_FIND_CURSOR(win, start_line, start_col);
+    TW_WFIND_CURSOR(win, start_line, start_col);
 
     /*
      * If window bottom is screen bottom 
      */
-    if (TW_BOTTOM_OF_SCREEN(win) && TW_FULL_WIDTH_VIEW(win))
+    if (TW_WBOTTOM_OF_SCREEN(win) && TW_WFULL_WIDTH_VIEW(win))
     {
 	tw_iclear_eos(&win->image);
 	tw_tclear_eos(win->terminal);
@@ -18,16 +18,16 @@ void tw_clear_to_eow(tw_win_t * win)
 	/*
 	 * Clear from cursor to eol 
 	 */
-	tw_clear_to_eol(win);
+	tw_wclear_win(win);
 
 	/*
 	 * Clear remaining lines 
 	 */
-	for (l = TW_CUR_LINE(win) + 1; l < TW_VIEW_LINES(win); ++l)
+	for (l = TW_WCUR_LINE(win) + 1; l < TW_WVIEW_LINES(win); ++l)
 	{
-	    tw_move_to(win, l, 0);
-	    tw_clear_to_eol(win);
+	    tw_wmove_to(win, l, 0);
+	    tw_wclear_win(win);
 	}
     }
-    tw_move_to(win, start_line, start_col);
+    tw_wmove_to(win, start_line, start_col);
 }

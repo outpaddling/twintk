@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void tw_unlist_win(tw_win_t * win)
+void tw_wunlist_win(tw_win_t * win)
 {
     tw_winlist_t *p, *parent;
     tw_term_t *terminal = win->terminal;
@@ -48,7 +48,7 @@ void tw_unlist_win(tw_win_t * win)
 }
 
 
-int tw_show_list(tw_term_t * terminal)
+int tw_wshow_list(tw_term_t * terminal)
 {
     tw_winlist_t *p;
 

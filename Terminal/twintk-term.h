@@ -918,8 +918,8 @@ typedef struct
 #define TW_TCHAR(t,line,col)       TW_ICHAR(&(t)->image,line,col)
 #define TW_TATTR(t,line,col)       TW_IATTR(&(t)->image,line,col)
 #define TW_TMODES(t,line,col)      TW_IMODES(&(t)->image,line,col)
-#define TW_TFOREGROUND(t,line,col) IFOREGROUND(&(t)->image,line,col)
-#define TW_TBACKGROUND(t,line,col) IBACKGROUND(&(t)->image,line,col)
+#define TW_TFOREGROUND(t,line,col) TW_IFOREGROUND(&(t)->image,line,col)
+#define TW_TBACKGROUND(t,line,col) TW_IBACKGROUND(&(t)->image,line,col)
 
 #define TW_TCUR_FOREGROUND(t)      TW_ICUR_FOREGROUND(&(t)->image)
 #define TW_TCUR_BACKGROUND(t)      TW_ICUR_BACKGROUND(&(t)->image)

@@ -6,27 +6,27 @@
  * a '.' in normal text.
  **************************************************************/
 
-void tw_high_print(tw_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
+void tw_whigh_print(tw_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 {
     int c, ch;
     tw_term_t *terminal = win->terminal;
     tw_image_t *image = &win->image;
 
-    if (TW_TCOLOR_TERM(terminal) && !TW_NO_COLOR(win))
+    if (TW_TCOLOR_TERM(terminal) && !TW_WNO_COLOR(win))
     {
-	ISET_FOREGROUND(image, fg);
-	ISET_BACKGROUND(image, bg);
+	TW_ISET_FOREGROUND(image, fg);
+	TW_ISET_BACKGROUND(image, bg);
 	for (c = 0; text[c] != '\0'; ++c)
 	{
 	    if (text[c] == '.')
 	    {
-		ISET_FOREGROUND(image, hlfg);
-		ISET_BACKGROUND(image, hlbg);
+		TW_ISET_FOREGROUND(image, hlfg);
+		TW_ISET_BACKGROUND(image, hlbg);
 		if (islower(ch = text[++c]))
 		    ch = toupper(ch);
 		tw_iputc(image, ch);
-		ISET_FOREGROUND(image, fg);
-		ISET_BACKGROUND(image, bg);
+		TW_ISET_FOREGROUND(image, fg);
+		TW_ISET_BACKGROUND(image, bg);
 	    } else
 		tw_iputc(image, text[c]);
 	}

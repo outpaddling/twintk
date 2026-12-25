@@ -3,9 +3,9 @@
 #include <stdarg.h>
 
 #if (defined(__STDC__) || defined(_CFE)) && !defined(osf1)
-void tw_print_center(tw_win_t * win, int line, char *format, ...)
+void tw_wprint_center(tw_win_t * win, int line, char *format, ...)
 #else
-void tw_print_center(win, line, format)
+void tw_wprint_center(win, line, format)
 	tw_win_t *win;
 	int line;
 	char *format;
@@ -17,7 +17,7 @@ void tw_print_center(win, line, format)
 
     va_start(list, format);
     vsnprintf(temp, 1024, format, list);
-    tw_move_to(win, line, TW_CENTER_STRING_COL(win, temp));
-    tw_puts(win, temp);
+    tw_wmove_to(win, line, TW_WCENTER_STRING_COL(win, temp));
+    tw_wputs(win, temp);
     va_end(list);
 }

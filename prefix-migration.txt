@@ -1,9 +1,9 @@
 Goals:
     o   Prefix all symbols with 'tw_' or 'TW_'.
-    o   Prefix followed by 'i', 't', 'w', or 'p' to indicate image, terminal,
-	win, or panel functions, unless the name contains 'image', 'term',
-	'win', or 'panel'.
-	Ex: tw_wgetc(), tw_new_win()
+    o   Prefix followed by 'I|i', 'T|t', 'W|w', or 'P|p' to indicate image,
+	terminal, win, or panel functions, unless the name contains 'image',
+	'term', 'win', or 'panel'.
+	Ex: tw_wgetc(), tw_new_win(), TW_WCOLS()
     
 General changes:
     Most symbols were simply prefixed with tw_ or TW_ if they were not before.
@@ -32,3 +32,35 @@ Other:
     tw_node_st -> tw_mode
 tw_mode_t -> tw_mode_llist_t
 tw_mode -> tw_mode_llist
+TWC_HLINE -> TW_WHLINE
+TWC_OUTSIDE_WIN -> TW_WOUTSIDE_WIN
+TWC_HIT_HLINE -> TW_WHIT_HLINE
+TWC_MENU_TEXT_LEN -> TW_WMENU_TEXT_LEN
+TWC_INVALID_DIGIT -> TW_WINVALID_DIGIT
+TWC_CLICK_MENU -> TW_WCLICK_MENU
+TWC_CENTER_WIN -> TW_WCENTER_WIN
+TWC_INPUT_DONE -> TW_WINPUT_DONE
+TWC_INPUT_CANCEL -> TW_WINPUT_CANCEL
+TWC_VERBATIM -> TW_WVERBATIM
+TWC_CAPS -> TW_WCAPS
+TWC_UPPER_CASE -> TW_WUPPER_CASE
+TWC_LOWER_CASE -> TW_WLOWER_CASE
+TWC_SECURE -> TW_WSECURE
+TW_END_INPUT -> TW_WEND_INPUT
+TW_CENTER_STRING_COL -> TW_WCENTER_STRING_COL
+tw_win_attr_t -> tw_wattr_t
+tw_wdel_win -> tw_del_win
+simple_win -> tw_simple_win
+check_position -> tw_check_position
+default_win_attr -> tw_wdefault_attr
+init_win -> tw_init_win
+mouse_action -> tw_wmouse_action
+digit -> tw_digit
+display_strings -> tw_wdisplay_strings
+highlight_last_char -> tw_whighlight_last_char
+tw_home_win -> tw_home
+tw_list_win -> tw_wlist
+ptw_scroll_forward -> tw_wscroll_forward_physical
+ptw_scroll_reverse -> tw_wscroll_reverse_physical
+tw_set_win_attr -> tw_wset_attr
+tw_wclear_to_eol -> tw_wclear_eol

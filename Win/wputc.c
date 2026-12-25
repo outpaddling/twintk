@@ -10,42 +10,42 @@
  *  to the output stream, but may or may not immediately appear on screen
  *  due to stream buffering.  Calling fflush(terminal->fpout) will cause
  *  immediate display of all characters in the stream buffer, as will
- *  calling any TWIN function that performs an fflush(), such as tw_getc().
+ *  calling any TWIN function that performs an fflush(), such as tw_wgetc().
  */
 
-void tw_putc(tw_win_t * win, int ch)
+void tw_wputc(tw_win_t * win, int ch)
 {
     static int start_line, start_col, modes;
     static int acs_missing;
 
-    acs_missing = (ch & TW_ACS_MISSING) && (TW_CUR_MODES(win) & TW_MODE_ACS);
+    acs_missing = (ch & TW_ACS_MISSING) && (TW_WCUR_MODES(win) & TW_MODE_ACS);
     if (acs_missing)
     {
-	modes = TW_CUR_MODES(win);
-	TW_SET_MODES(win, modes & ~TW_MODE_ACS);
+	modes = TW_WCUR_MODES(win);
+	TW_WSET_MODES(win, modes & ~TW_MODE_ACS);
 	ch &= ~TW_ACS_MISSING;     /* Strip off TW_ACS_MISSING flag */
     }
 
     /*
      * Check for insert mode 
      */
-    if (TW_INSERT_MODE_ON(win))
+    if (TW_WINSERT_MODE_ON(win))
     {
-	tw_insertc(win, ch);
+	tw_winsertc(win, ch);
 	return;
     }
 
     /*
      * Set terminal color if necessary 
      */
-    TW_SYNC_COLORS(win);
-    tw_sync_modes(win);
-    TW_SYNC_CURSOR(win);
+    TW_WSYNC_COLORS(win);
+    tw_wsync_modes(win);
+    TW_WSYNC_CURSOR(win);
 
     /*
      * Get starting cursor position 
      */
-    TW_FIND_CURSOR(win, start_line, start_col);
+    TW_WFIND_CURSOR(win, start_line, start_col);
 
     /*
      * Update image 
@@ -55,7 +55,7 @@ void tw_putc(tw_win_t * win, int ch)
     /*
      * Print character on screen 
      */
-    if (TW_CURSOR_IN_VIEW(win) && (isprint(ch) || (ch > 127)))
+    if (TW_WCURSOR_IN_VIEW(win) && (isprint(ch) || (ch > 127)))
 	tw_tputc(win->terminal, ch);
 
     /*
@@ -71,9 +71,9 @@ void tw_putc(tw_win_t * win, int ch)
      * }
      */
 
-    if ((ch == '\n') || (start_col == TW_COLS(win) - 1))
+    if ((ch == '\n') || (start_col == TW_WCOLS(win) - 1))
     {
-	if ((start_line == TW_SCROLL_BOTTOM(win)) && TW_AUTO_SCROLL(win))
+	if ((start_line == TW_WSCROLL_BOTTOM(win)) && TW_WAUTO_SCROLL(win))
 	{
 	    /*
 	     * tw_iputc() already scrolled image 
@@ -82,12 +82,12 @@ void tw_putc(tw_win_t * win, int ch)
 	     * Watch for bottom line of terminal - terminal will auto
 	     * scroll when at bottom right 
 	     */
-	    if ((TW_SCREEN_LINE(win) + start_line != TW_TLINES(win->terminal) - 1)
+	    if ((TW_WSCREEN_LINE(win) + start_line != TW_TLINES(win->terminal) - 1)
 	        || (ch == '\n'))
-		ptw_scroll_forward(win);
-	    tw_move_to(win, TW_CUR_LINE(win), 0);
+		tw_wscroll_forward_physical(win);
+	    tw_wmove_to(win, TW_WCUR_LINE(win), 0);
 	}
     }
     if (acs_missing)
-	TW_SET_MODES(win, modes);
+	TW_WSET_MODES(win, modes);
 }

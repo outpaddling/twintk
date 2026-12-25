@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_clear_to_eol(tw_win_t * win)
+void tw_wclear_eol(tw_win_t * win)
 {
     /*
      * Clear buffer to eol 
@@ -12,19 +12,19 @@ void tw_clear_to_eol(tw_win_t * win)
     /*
      * Clear to end of screen line 
      */
-    TW_SYNC_COLORS(win);
-    tw_sync_modes(win);
-    TW_SYNC_CURSOR(win);
+    TW_WSYNC_COLORS(win);
+    tw_wsync_modes(win);
+    TW_WSYNC_CURSOR(win);
 
-    if ((TW_FULL_WIDTH_VIEW(win)) && (TW_TCAN_CLEAR_TO_EOL(win->terminal)))
+    if ((TW_WFULL_WIDTH_VIEW(win)) && (TW_TCAN_CLEAR_TO_EOL(win->terminal)))
     {
-	/*
-	 * Clear terminal to eol 
-	 */
-	tw_tclear_eol(win->terminal);
+        /*
+         * Clear terminal to eol 
+         */
+        tw_tclear_eol(win->terminal);
     } else
     {
-	tw_redraw_line(win, TW_CUR_LINE(win), TW_CUR_COL(win),
-	    TW_COLS(win) - 1);
+        tw_wredraw_line(win, TW_WCUR_LINE(win), TW_WCUR_COL(win),
+            TW_WCOLS(win) - 1);
     }
 }

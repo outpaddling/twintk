@@ -6,20 +6,20 @@
 
 void goto_field(tw_win_t * win, tw_field_t * field, int original_mode)
 {
-    tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));
+    tw_wmove_to(win, (field)->line, (field)->col + strlen((field)->prompt));
     if (!TW_TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
     {
-        TW_SET_MODES(win, original_mode | TW_MODE_BOLD);
+        TW_WSET_MODES(win, original_mode | TW_MODE_BOLD);
     }
     TW_TCURSOR_NORMAL(win->terminal);
 }
 
 /* FIXME: Remove after fully testing goto_field() above
 #define GOTO_FIELD(win,field)\
-    tw_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));\
+    tw_wmove_to(win, (field)->line, (field)->col + strlen((field)->prompt));\
     if ( !TW_TNO_COLOR_VIDEO(win->terminal,TW_NCV_BOLD) )\
     {\
-        TW_SET_MODES(win,original_mode|TW_MODE_BOLD);\
+        TW_WSET_MODES(win,original_mode|TW_MODE_BOLD);\
     }\
     TW_TCURSOR_NORMAL(win->terminal)
 */
@@ -28,7 +28,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
 {
     int c, c2, ch, nfields = panel->count;
     char *help;
-    int original_mode = TW_CUR_MODES(win);
+    int original_mode = TW_WCUR_MODES(win);
     tw_event_t event;
     int *menu_str_link = (int *)malloc(nfields * sizeof(int));
     tw_field_t *fields = panel->fields;
@@ -48,7 +48,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
      * Display help string 
      */
     help = "Move: (Arrows or TAB),  [ OK ] (Enter),  [ Cancel ] (Esc)";
-    tw_print_center(win, help_line, help);
+    tw_wprint_center(win, help_line, help);
 
     /*
      * Initialize fields 
@@ -62,53 +62,53 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
     do
     {
         TW_TCURSOR_INVISIBLE(win->terminal);
-        TW_SET_MODES(win, original_mode);
+        TW_WSET_MODES(win, original_mode);
 
         /*
          * Print help message 
          */
-        tw_move_to(win, help_line - 1, 1);
-        tw_blank_field(win,
-            (int)(TW_COLS(win) - strlen(fields[c].help) - 1) >> 1);
-        tw_print_center(win, help_line - 1, fields[c].help);
-        tw_blank_field(win,
-            (int)(TW_COLS(win) - strlen(fields[c].help) - 1) >> 1);
+        tw_wmove_to(win, help_line - 1, 1);
+        tw_wblank_field(win,
+            (int)(TW_WCOLS(win) - strlen(fields[c].help) - 1) >> 1);
+        tw_wprint_center(win, help_line - 1, fields[c].help);
+        tw_wblank_field(win,
+            (int)(TW_WCOLS(win) - strlen(fields[c].help) - 1) >> 1);
 
         if (fields[c].data_type != TWC_MENU)
             goto_field(win, fields + c, original_mode);
         switch (fields[c].data_type)
         {
         case TWC_STRING:
-            tw_get_string(win, fields[c].temp_data.string_ptr,
+            tw_wget_string(win, fields[c].temp_data.string_ptr,
                 fields[c].string_len, fields[c].field_len,
                 fields[c].string_type, &event);
             break;
         case TWC_SHORT:
-            *fields[c].temp_data.short_ptr = (short)tw_get_int(win,
+            *fields[c].temp_data.short_ptr = (short)tw_wget_int(win,
                 (long)*fields[c].temp_data.short_ptr,
                 fields[c].short_min, fields[c].short_max, 10, &event);
             break;
         case TWC_INT:
-            *fields[c].temp_data.int_ptr = (int)tw_get_int(win,
+            *fields[c].temp_data.int_ptr = (int)tw_wget_int(win,
                 (long)*fields[c].temp_data.int_ptr,
                 fields[c].int_min, fields[c].int_max, 10, &event);
             break;
         case TWC_UINT:
-            *fields[c].temp_data.int_ptr = (int)tw_get_uint(win,
+            *fields[c].temp_data.int_ptr = (int)tw_wget_uint(win,
                 (long)*fields[c].temp_data.uint_ptr,
                 fields[c].uint_min, fields[c].uint_max, 10, &event);
             break;
         case TWC_LONG:
-            *fields[c].temp_data.long_ptr = tw_get_int(win,
+            *fields[c].temp_data.long_ptr = tw_wget_int(win,
                 *fields[c].temp_data.long_ptr,
                 fields[c].long_min, fields[c].long_max, 10, &event);
             break;
         case TWC_ENUM:
-            ch = tw_get_enum(win, fields[c].temp_data.string_ptr,
+            ch = tw_wget_enum(win, fields[c].temp_data.string_ptr,
                 fields[c].enum_list, fields[c].string_len, &event);
             break;
         case TWC_MENU:
-            ch = tw_get_menu(fields[c].win, fields[c].temp_data.string_ptr,
+            ch = tw_wget_menu(fields[c].win, fields[c].temp_data.string_ptr,
                 fields[c].enum_list, fields[c].string_len, &event);
             /*
              * If this menu is linked to a string field, copy 
@@ -122,24 +122,24 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
                 strlcpy(fields[c2].temp_data.string_ptr,
                     fields[c].temp_data.string_ptr, fields[c2].string_len);
                 goto_field(win, fields + c2, original_mode);
-                tw_blank_field(win, fields[c2].field_len);
-                tw_puts(win, fields[c2].temp_data.string_ptr);
+                tw_wblank_field(win, fields[c2].field_len);
+                tw_wputs(win, fields[c2].temp_data.string_ptr);
             }
             if (ch == TW_KEY_MOUSE)
             {
                 event.mouse_line +=
-                    (TW_SCREEN_LINE(fields[c].win) - TW_SCREEN_LINE(win));
+                    (TW_WSCREEN_LINE(fields[c].win) - TW_WSCREEN_LINE(win));
                 event.mouse_col +=
-                    (TW_SCREEN_COL(fields[c].win) - TW_SCREEN_COL(win));
+                    (TW_WSCREEN_COL(fields[c].win) - TW_WSCREEN_COL(win));
             }
             break;
         case TWC_FLOAT:
-            *fields[c].temp_data.float_ptr = tw_get_float(win,
+            *fields[c].temp_data.float_ptr = tw_wget_float(win,
                 *fields[c].temp_data.float_ptr,
                 fields[c].float_min, fields[c].float_max, &event);
             break;
         case TWC_DOUBLE:
-            *fields[c].temp_data.double_ptr = tw_get_double(win,
+            *fields[c].temp_data.double_ptr = tw_wget_double(win,
                 *fields[c].temp_data.double_ptr,
                 fields[c].double_min, fields[c].double_max, &event);
             break;
@@ -163,10 +163,10 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
         case TW_KEY_ENTER:        /* Go to next field */
         case '\n':
         case '\r':
-            ch = TWC_INPUT_DONE;
+            ch = TW_WINPUT_DONE;
             break;
         case '\033':
-            ch = TWC_INPUT_CANCEL;
+            ch = TW_WINPUT_CANCEL;
             break;
         case TW_KEY_DOWN:
         case '\t':
@@ -181,13 +181,13 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
         default:
             break;
         }
-    } while ((ch != TWC_INPUT_DONE) && (ch != TWC_INPUT_CANCEL));
+    } while ((ch != TW_WINPUT_DONE) && (ch != TW_WINPUT_CANCEL));
 
-    if (ch == TWC_INPUT_DONE)
+    if (ch == TW_WINPUT_DONE)
         tw_copy_data(fields, nfields, menu_str_link);
     tw_free_temp_fields(fields, nfields);
 
-    TW_SET_MODES(win, original_mode);
+    TW_WSET_MODES(win, original_mode);
     tw_tpop_tty(win->terminal);
     free(menu_str_link);
     return c | (ch << 8);       /* Return the field # existed from */
@@ -275,24 +275,24 @@ int  tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, cha
     /*
      * Clicked on "Done" or "Cancel"? 
      */
-    done_col = TW_CENTER_STRING_COL(win, help) + strstr(help, "[ OK ]") - help;
+    done_col = TW_WCENTER_STRING_COL(win, help) + strstr(help, "[ OK ]") - help;
     cancel_col =
-        TW_CENTER_STRING_COL(win, help) + strstr(help, "[ Cancel ]") - help;
+        TW_WCENTER_STRING_COL(win, help) + strstr(help, "[ Cancel ]") - help;
     if (event->mouse_line == help_line)
     {
         if ((event->mouse_col >= done_col) &&
             (event->mouse_col < done_col + 6))
-            ch = TWC_INPUT_DONE;        /* Done */
+            ch = TW_WINPUT_DONE;        /* Done */
         else if ((event->mouse_col >= cancel_col) &&
             (event->mouse_col < cancel_col + 10))
-            ch = TWC_INPUT_CANCEL;      /* Done */
+            ch = TW_WINPUT_CANCEL;      /* Done */
     } else                      /* Didn't click done or cancel */
     {
         for (c2 = 0; c2 < nfields; ++c2)
         {
             if (fields[c2].data_type == TWC_MENU)
             {
-                if (tw_mouse_in_win(fields[c2].win, win, event))
+                if (tw_wmouse_in_win(fields[c2].win, win, event))
                 {
                     /*
                      * Set field number to go to menu field 
@@ -302,11 +302,11 @@ int  tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, cha
                     /*
                      * Adjust coordinates of event to menu window 
                      */
-                    event->mouse_line += TW_SCREEN_LINE(win) -
-                        TW_SCREEN_LINE(fields[c2].win);
-                    event->mouse_col += TW_SCREEN_COL(win) -
-                        TW_SCREEN_COL(fields[c2].win);
-                    event->value = TWC_CLICK_MENU;
+                    event->mouse_line += TW_WSCREEN_LINE(win) -
+                        TW_WSCREEN_LINE(fields[c2].win);
+                    event->mouse_col += TW_WSCREEN_COL(win) -
+                        TW_WSCREEN_COL(fields[c2].win);
+                    event->value = TW_WCLICK_MENU;
                     break;
                 }
             }

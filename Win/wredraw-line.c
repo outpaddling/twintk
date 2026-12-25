@@ -1,17 +1,17 @@
 #include "twintk.h"
 
-void tw_redraw_line(tw_win_t * win, int line, int leftcol, int rightcol)
+void tw_wredraw_line(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
-    TW_FIND_CURSOR(win, save_line, save_col);
-    tw_redraw_line_leave_cursor(win, line, leftcol, rightcol);
-    tw_move_to(win, save_line, save_col);
+    TW_WFIND_CURSOR(win, save_line, save_col);
+    tw_wredraw_line_leave_cursor(win, line, leftcol, rightcol);
+    tw_wmove_to(win, save_line, save_col);
 }
 
 
 void
-tw_redraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
+tw_wredraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
 {
     unsigned char *char_ptr, *last_char_ptr;
     int tcur_mode, tcur_fg, tcur_bg, color;
@@ -24,12 +24,12 @@ tw_redraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
     tcur_fg = TW_TCUR_FOREGROUND(terminal);
     tcur_bg = TW_TCUR_BACKGROUND(terminal);
 
-    attr_ptr = &TW_ATTR(win, line, leftcol);
-    char_ptr = &TW_CHAR(win, line, leftcol);
-    last_char_ptr = &TW_CHAR(win, line, rightcol);
+    attr_ptr = &TW_WATTR(win, line, leftcol);
+    char_ptr = &TW_WCHAR(win, line, leftcol);
+    last_char_ptr = &TW_WCHAR(win, line, rightcol);
     //col = leftcol;
 
-    tw_move_to(win, line, leftcol);
+    tw_wmove_to(win, line, leftcol);
     while (char_ptr <= last_char_ptr)
     {
 	/*
