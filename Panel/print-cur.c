@@ -3,13 +3,13 @@
 #include <xtend/math.h>
 #include "twintk.h"
 
-void tw_print_current(tw_win_t * win, tw_field_t * fields, int nfields)
+void tw_pprint_current(tw_win_t * win, tw_pfield_t * fields, int nfields)
 {
     int c, d, original_modes = TW_WCUR_MODES(win);
 
     for (c = 0; c < nfields; ++c)
     {
-	if (fields[c].data_type != TWC_MENU)
+	if (fields[c].data_type != TW_PMENU)
 	{
 	    tw_wmove_to(win, fields[c].line, fields[c].col);
 	    tw_wputs(win, fields[c].prompt);
@@ -18,37 +18,37 @@ void tw_print_current(tw_win_t * win, tw_field_t * fields, int nfields)
 	}
 	switch (fields[c].data_type)
 	{
-	case TWC_STRING:
-	case TWC_ENUM:
+	case TW_PSTRING:
+	case TW_PENUM:
 	    tw_wblank_field(win, fields[c].field_len);
 	    tw_wadd_string(win, fields[c].data.string_ptr, fields[c].field_len);
 	    break;
-	case TWC_SHORT:
-	case TWC_INT:
+	case TW_PSHORT:
+	case TW_PINT:
 	    d = TW_MAX(xt_digits(fields[c].int_max, 10),
 	        xt_digits(fields[c].int_min, 10));
 	    tw_wblank_field(win, d);
 	    tw_wprintf(win, "%d", *fields[c].data.int_ptr);
 	    break;
-	case TWC_UINT:
+	case TW_PUINT:
 	    d = TW_MAX(xt_digits(fields[c].uint_max, 10),
 	        xt_digits(fields[c].uint_min, 10));
 	    tw_wblank_field(win, d);
 	    tw_wprintf(win, "%u", *fields[c].data.uint_ptr);
 	    break;
-	case TWC_LONG:
+	case TW_PLONG:
 	    d = TW_MAX(xt_digits(fields[c].long_max, 10),
 	        xt_digits(fields[c].long_min, 10));
 	    tw_wblank_field(win, d);
 	    tw_wprintf(win, "%ld", *fields[c].data.long_ptr);
 	    break;
-	case TWC_DOUBLE:
+	case TW_PDOUBLE:
 	    d = TW_MAX(xt_digits(fields[c].double_max, 10),
 	        xt_digits(fields[c].double_min, 10));
 	    tw_wblank_field(win, d);
 	    tw_wprintf(win, "%f", *fields[c].data.double_ptr);
 	    break;
-	case TWC_MENU:
+	case TW_PMENU:
 	    /*
 	     * Display border 
 	     */
@@ -60,7 +60,7 @@ void tw_print_current(tw_win_t * win, tw_field_t * fields, int nfields)
 	    TW_WRESTORE_WIN(fields[c].win);
 	    break;
 	default:
-	    fprintf(stderr, "tw_print_current(): Invalid data type.\n");
+	    fprintf(stderr, "tw_pprint_current(): Invalid data type.\n");
 	    return;
 	}
 	TW_WSET_MODES(win, original_modes);

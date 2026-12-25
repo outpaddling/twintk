@@ -4,7 +4,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void goto_field(tw_win_t * win, tw_field_t * field, int original_mode)
+void tw_pgoto_field(tw_win_t * win, tw_pfield_t * field, int original_mode)
 {
     tw_wmove_to(win, (field)->line, (field)->col + strlen((field)->prompt));
     if (!TW_TNO_COLOR_VIDEO(win->terminal, TW_NCV_BOLD))
@@ -15,14 +15,14 @@ void goto_field(tw_win_t * win, tw_field_t * field, int original_mode)
 }
 
 
-int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
+int tw_pinput_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
 {
     int c, c2, ch, nfields = panel->count;
     char *help;
     int original_mode = TW_WCUR_MODES(win);
     tw_event_t event;
     int *menu_str_link = (int *)malloc(nfields * sizeof(int));
-    tw_field_t *fields = panel->fields;
+    tw_pfield_t *fields = panel->fields;
 
     /*
      * Go into cbreak mode for input session 
@@ -33,7 +33,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
     /*
      * Display current data in fields 
      */
-    tw_print_current(win, fields, nfields);
+    tw_pprint_current(win, fields, nfields);
 
     /*
      * Display help string 
@@ -44,7 +44,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
     /*
      * Initialize fields 
      */
-    tw_init_fields(fields, menu_str_link, nfields);
+    tw_pinit_fields(fields, menu_str_link, nfields);
 
     /*
      * Input new data 
@@ -65,40 +65,40 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
         tw_wblank_field(win,
             (int)(TW_WCOLS(win) - strlen(fields[c].help) - 1) >> 1);
 
-        if (fields[c].data_type != TWC_MENU)
-            goto_field(win, fields + c, original_mode);
+        if (fields[c].data_type != TW_PMENU)
+            tw_pgoto_field(win, fields + c, original_mode);
         switch (fields[c].data_type)
         {
-        case TWC_STRING:
+        case TW_PSTRING:
             tw_wget_string(win, fields[c].temp_data.string_ptr,
                 fields[c].string_len, fields[c].field_len,
                 fields[c].string_type, &event);
             break;
-        case TWC_SHORT:
+        case TW_PSHORT:
             *fields[c].temp_data.short_ptr = (short)tw_wget_int(win,
                 (long)*fields[c].temp_data.short_ptr,
                 fields[c].short_min, fields[c].short_max, 10, &event);
             break;
-        case TWC_INT:
+        case TW_PINT:
             *fields[c].temp_data.int_ptr = (int)tw_wget_int(win,
                 (long)*fields[c].temp_data.int_ptr,
                 fields[c].int_min, fields[c].int_max, 10, &event);
             break;
-        case TWC_UINT:
+        case TW_PUINT:
             *fields[c].temp_data.int_ptr = (int)tw_wget_uint(win,
                 (long)*fields[c].temp_data.uint_ptr,
                 fields[c].uint_min, fields[c].uint_max, 10, &event);
             break;
-        case TWC_LONG:
+        case TW_PLONG:
             *fields[c].temp_data.long_ptr = tw_wget_int(win,
                 *fields[c].temp_data.long_ptr,
                 fields[c].long_min, fields[c].long_max, 10, &event);
             break;
-        case TWC_ENUM:
+        case TW_PENUM:
             ch = tw_wget_enum(win, fields[c].temp_data.string_ptr,
                 fields[c].enum_list, fields[c].string_len, &event);
             break;
-        case TWC_MENU:
+        case TW_PMENU:
             ch = tw_wget_menu(fields[c].win, fields[c].temp_data.string_ptr,
                 fields[c].enum_list, fields[c].string_len, &event);
             /*
@@ -112,7 +112,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
                 c2 = menu_str_link[c];
                 strlcpy(fields[c2].temp_data.string_ptr,
                     fields[c].temp_data.string_ptr, fields[c2].string_len);
-                goto_field(win, fields + c2, original_mode);
+                tw_pgoto_field(win, fields + c2, original_mode);
                 tw_wblank_field(win, fields[c2].field_len);
                 tw_wputs(win, fields[c2].temp_data.string_ptr);
             }
@@ -124,12 +124,12 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
                     (TW_WSCREEN_COL(fields[c].win) - TW_WSCREEN_COL(win));
             }
             break;
-        case TWC_FLOAT:
+        case TW_PFLOAT:
             *fields[c].temp_data.float_ptr = tw_wget_float(win,
                 *fields[c].temp_data.float_ptr,
                 fields[c].float_min, fields[c].float_max, &event);
             break;
-        case TWC_DOUBLE:
+        case TW_PDOUBLE:
             *fields[c].temp_data.double_ptr = tw_wget_double(win,
                 *fields[c].temp_data.double_ptr,
                 fields[c].double_min, fields[c].double_max, &event);
@@ -166,7 +166,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
         case TW_KEY_MOUSE:
             if (event.type != TW_BUTTON1_PRESS)
                 break;
-            ch = tw_mouse_event(win, fields, &event, help, help_line,
+            ch = tw_pmouse_event(win, fields, &event, help, help_line,
                 nfields, ch, &c);
             break;
         default:
@@ -175,8 +175,8 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
     } while ((ch != TW_WINPUT_DONE) && (ch != TW_WINPUT_CANCEL));
 
     if (ch == TW_WINPUT_DONE)
-        tw_copy_data(fields, nfields, menu_str_link);
-    tw_free_temp_fields(fields, nfields);
+        tw_pcopy_data(fields, nfields, menu_str_link);
+    tw_pfree_temp_fields(fields, nfields);
 
     TW_WSET_MODES(win, original_mode);
     tw_tpop_tty(win->terminal);
@@ -185,7 +185,7 @@ int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
 }
 
 
-void tw_init_fields(tw_field_t fields[], int menu_str_link[], int nfields)
+void tw_pinit_fields(tw_pfield_t fields[], int menu_str_link[], int nfields)
 {
     int c, c2;
 
@@ -202,55 +202,55 @@ void tw_init_fields(tw_field_t fields[], int menu_str_link[], int nfields)
          */
         switch (fields[c].data_type)
         {
-        case TWC_MENU:
+        case TW_PMENU:
             for (c2 = 0; c2 < nfields; ++c2)
-                if ((fields[c2].data_type == TWC_STRING) &&
+                if ((fields[c2].data_type == TW_PSTRING) &&
                     (fields[c2].data.string_ptr == fields[c].data.string_ptr))
                     menu_str_link[c] = c2;
-        case TWC_STRING:
-        case TWC_ENUM:
+        case TW_PSTRING:
+        case TW_PENUM:
             fields[c].temp_data.string_ptr =
                 TW_MALLOC(fields[c].string_len + 1, char);
             strlcpy(fields[c].temp_data.string_ptr,
                 fields[c].data.string_ptr, fields[c].string_len);
             break;
-        case TWC_LONG:
+        case TW_PLONG:
             fields[c].temp_data.long_ptr = TW_MALLOC(1, long);
 
             *fields[c].temp_data.long_ptr = *fields[c].data.long_ptr;
             break;
-        case TWC_INT:
+        case TW_PINT:
             fields[c].temp_data.int_ptr = TW_MALLOC(1, int);
 
             *fields[c].temp_data.int_ptr = *fields[c].data.int_ptr;
             break;
-        case TWC_UINT:
+        case TW_PUINT:
             fields[c].temp_data.uint_ptr = TW_MALLOC(1, unsigned int);
 
             *fields[c].temp_data.uint_ptr = *fields[c].data.uint_ptr;
             break;
-        case TWC_SHORT:
+        case TW_PSHORT:
             fields[c].temp_data.short_ptr = TW_MALLOC(1, short);
 
             *fields[c].temp_data.short_ptr = *fields[c].data.short_ptr;
             break;
-        case TWC_FLOAT:
+        case TW_PFLOAT:
             fields[c].temp_data.float_ptr = TW_MALLOC(1, float);
 
             *fields[c].temp_data.float_ptr = *fields[c].data.float_ptr;
             break;
-        case TWC_DOUBLE:
+        case TW_PDOUBLE:
             fields[c].temp_data.double_ptr = TW_MALLOC(1, double);
 
             *fields[c].temp_data.double_ptr = *fields[c].data.double_ptr;
             break;
-        case TWC_CHAR:
-        case TWC_UCHAR:
-        case TWC_USHORT:
-        case TWC_ULONG:
-        case TWC_LONG_LONG:
-        case TWC_ULONG_LONG:
-        case TWC_LONG_DOUBLE:
+        case TW_PCHAR:
+        case TW_PUCHAR:
+        case TW_PUSHORT:
+        case TW_PULONG:
+        case TW_PLONG_LONG:
+        case TW_PULONG_LONG:
+        case TW_PLONG_DOUBLE:
             break;
         }
     }
@@ -258,7 +258,7 @@ void tw_init_fields(tw_field_t fields[], int menu_str_link[], int nfields)
 
 
 // FIXME: Does this belong in Panel?
-int  tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, char *help,
+int  tw_pmouse_event(tw_win_t * win, tw_pfield_t fields[], tw_event_t * event, char *help,
     int help_line, int nfields, int ch, int *c)
 {
     int done_col, cancel_col, c2;
@@ -281,7 +281,7 @@ int  tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, cha
     {
         for (c2 = 0; c2 < nfields; ++c2)
         {
-            if (fields[c2].data_type == TWC_MENU)
+            if (fields[c2].data_type == TW_PMENU)
             {
                 if (tw_wmouse_in_win(fields[c2].win, win, event))
                 {
@@ -318,7 +318,7 @@ int  tw_mouse_event(tw_win_t * win, tw_field_t fields[], tw_event_t * event, cha
 }
 
 
-void tw_copy_data(tw_field_t fields[], int nfields, int menu_str_link[])
+void tw_pcopy_data(tw_pfield_t fields[], int nfields, int menu_str_link[])
 {
     int c, c2;
 
@@ -326,9 +326,9 @@ void tw_copy_data(tw_field_t fields[], int nfields, int menu_str_link[])
     {
         switch (fields[c].data_type)
         {
-        case TWC_STRING:
-        case TWC_ENUM:
-        case TWC_MENU:
+        case TW_PSTRING:
+        case TW_PENUM:
+        case TW_PMENU:
             if ((c2 = menu_str_link[c]) >= 0)
                 strlcpy(fields[c].data.string_ptr,
                     fields[c2].temp_data.string_ptr, fields[c].string_len);
@@ -336,38 +336,38 @@ void tw_copy_data(tw_field_t fields[], int nfields, int menu_str_link[])
                 strlcpy(fields[c].data.string_ptr,
                     fields[c].temp_data.string_ptr, fields[c].string_len);
             break;
-        case TWC_LONG:
+        case TW_PLONG:
             *fields[c].data.long_ptr = *fields[c].temp_data.long_ptr;
             break;
-        case TWC_INT:
+        case TW_PINT:
             *fields[c].data.int_ptr = *fields[c].temp_data.int_ptr;
             break;
-        case TWC_UINT:
+        case TW_PUINT:
             *fields[c].data.uint_ptr = *fields[c].temp_data.uint_ptr;
             break;
-        case TWC_SHORT:
+        case TW_PSHORT:
             *fields[c].data.short_ptr = *fields[c].temp_data.short_ptr;
             break;
-        case TWC_DOUBLE:
+        case TW_PDOUBLE:
             *fields[c].data.double_ptr = *fields[c].temp_data.double_ptr;
             break;
-        case TWC_FLOAT:
+        case TW_PFLOAT:
             *fields[c].data.float_ptr = *fields[c].temp_data.float_ptr;
             break;
-        case TWC_CHAR:
-        case TWC_UCHAR:
-        case TWC_USHORT:
-        case TWC_ULONG:
-        case TWC_LONG_LONG:
-        case TWC_ULONG_LONG:
-        case TWC_LONG_DOUBLE:
+        case TW_PCHAR:
+        case TW_PUCHAR:
+        case TW_PUSHORT:
+        case TW_PULONG:
+        case TW_PLONG_LONG:
+        case TW_PULONG_LONG:
+        case TW_PLONG_DOUBLE:
             break;
         }
     }
 }
 
 
-void tw_free_temp_fields(tw_field_t fields[], int nfields)
+void tw_pfree_temp_fields(tw_pfield_t fields[], int nfields)
 {
     int c;
 

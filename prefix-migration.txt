@@ -64,3 +64,5 @@ ptw_scroll_forward -> tw_wscroll_forward_physical
 ptw_scroll_reverse -> tw_wscroll_reverse_physical
 tw_set_win_attr -> tw_wset_attr
 tw_wclear_to_eol -> tw_wclear_eol
+list_files -> tw_plist_files
+goto_field -> tw_pgoto_field

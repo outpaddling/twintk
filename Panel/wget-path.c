@@ -13,24 +13,24 @@
  * List files matching filespec and enter a filename
  ****************************************************/
 
-int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
+int tw_pget_pathname(tw_win_t * win, char *file_name, char *file_spec)
 {
     tw_win_t *names_win, *dirs_win;
-    tw_panel_t panel = TWC_PANEL_INIT;
-    char old_file_spec[TWC_SPEC_LEN + 1] = "",
+    tw_panel_t panel = TW_PPANEL_INIT;
+    char old_file_spec[TW_PSPEC_LEN + 1] = "",
         old_dir[PATH_MAX + 1] = "",
         current_dir[PATH_MAX + 1] = "",
         request_dir[PATH_MAX + 1] = "",
         temp_name[PATH_MAX + 1] = "",
         menu_request_dir[PATH_MAX + 1] = "",
-        *file_names[TWC_MAX_FILENAMES + 1],
-        *dir_names[TWC_MAX_FILENAMES + 1], **p;
+        *file_names[TW_PMAX_FILENAMES + 1],
+        *dir_names[TW_PMAX_FILENAMES + 1], **p;
     int dir_spec_changed, file_spec_changed, last_field, status;
 
     if (getcwd(current_dir, PATH_MAX - 1) == NULL)
     {
 	/*
-	 * sprintw(2,TWC_ST_LEN,"Cannot determine current working directory.");
+	 * sprintw(2,TW_PST_LEN,"Cannot determine current working directory.");
 	 */
 	return TW_WINPUT_CANCEL;
     }
@@ -89,27 +89,27 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
     *file_name = '\0';
     do
     {
-	TW_RESET_PANEL(&panel);
+	TW_PRESET_PANEL(&panel);
 
 	/*
 	 * List files in current directory 
 	 */
 	strlcpy(request_dir, current_dir, PATH_MAX);
-	tw_init_string(&panel, TW_WLINES(win) - 6, 3, PATH_MAX,
+	tw_pinit_string(&panel, TW_WLINES(win) - 6, 3, PATH_MAX,
 	    TW_WCOLS(win) - 18, TW_WVERBATIM, "Filename? ",
 	    "Enter the name of the file to load.", temp_name);
-	tw_init_menu(&panel, names_win, PATH_MAX,
+	tw_pinit_menu(&panel, names_win, PATH_MAX,
 	    file_names,
 	    "Use arrows to move, <Ctrl>+d to open file, TAB to exit menu.",
 	    temp_name);
-	tw_init_menu(&panel, dirs_win, PATH_MAX, dir_names,
+	tw_pinit_menu(&panel, dirs_win, PATH_MAX, dir_names,
 	    "Use arrows to move, <Ctrl>+d to open directory, TAB to exit menu.",
 	    menu_request_dir);
-	tw_init_string(&panel, TW_WLINES(win) - 7, 3, PATH_MAX, 30,
+	tw_pinit_string(&panel, TW_WLINES(win) - 7, 3, PATH_MAX, 30,
 	    TW_WVERBATIM, "Directory? ",
 	    "Enter a full or relative directory name, then type <Ctrl>+d.",
 	    request_dir);
-	tw_init_string(&panel, TW_WLINES(win) - 7, 46, TWC_SPEC_LEN,
+	tw_pinit_string(&panel, TW_WLINES(win) - 7, 46, TW_PSPEC_LEN,
 	    TW_WCOLS(win) - 61, TW_WVERBATIM, "File spec? ",
 	    "Specify which files to list, then type <Ctrl>+d.", file_spec);
 
@@ -123,7 +123,7 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	/*
 	 * Get list of matching files 
 	 */
-	list_files(file_names, file_spec, S_IFREG, TWC_MAX_FILENAMES);
+	tw_plist_files(file_names, file_spec, S_IFREG, TW_PMAX_FILENAMES);
 	if (*file_names == NULL)
 	{
 	    /*
@@ -132,9 +132,9 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	    *file_names = strdup("untitled");
 	    file_names[1] = NULL;
 	}
-	strlcpy(old_file_spec, file_spec, TWC_SPEC_LEN);
+	strlcpy(old_file_spec, file_spec, TW_PSPEC_LEN);
 	*menu_request_dir = '\0';
-	list_files(dir_names, "*", S_IFDIR, TWC_MAX_FILENAMES);
+	tw_plist_files(dir_names, "*", S_IFDIR, TW_PMAX_FILENAMES);
 
 	/*
 	 * Window drawing can be choppy.  Better here at the end of the
@@ -146,8 +146,8 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	/*
 	 * Invoke input panel 
 	 */
-	status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
-	last_field = TW_LAST_FIELD(status);
+	status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
+	last_field = TW_PLAST_FIELD(status);
 
 	/*
 	 * See if user used the directory menu 
@@ -168,7 +168,7 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
 	    if (chdir(request_dir) == -1)
 	    {
 		/*
-		 * sprintw(2,TWC_ST_LEN,"Cannot open directory \"%s\".",request_dir);
+		 * sprintw(2,TW_PST_LEN,"Cannot open directory \"%s\".",request_dir);
 		 */
 	    } else
 		getcwd(current_dir, PATH_MAX - 1);
@@ -186,7 +186,7 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
     /*
      * Make sure directory hasn't changed if no new file is loaded 
      */
-    if ((*temp_name == '\0') || (TW_EXIT_KEY(status) == TW_WINPUT_CANCEL))
+    if ((*temp_name == '\0') || (TW_PEXIT_KEY(status) == TW_WINPUT_CANCEL))
 	chdir(old_dir);
     else
 	xt_strshellcpy(file_name, temp_name, PATH_MAX);
@@ -200,20 +200,20 @@ int tw_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
  * List files matching the file specification and file type
  **************************************************************/
 
-int list_files(char *names[], char *pattern, int file_type, size_t max_names)
+int tw_plist_files(char *names[], char *pattern, int file_type, size_t max_names)
 {
     int maxlen = 0, len, c;
     DIR *dp;
     struct dirent *dir_entry;
     struct stat st;
-    char **p = names, temp_pattern[TWC_SPEC_LEN + 1], *specs[TWC_MAX_SPECS];
+    char **p = names, temp_pattern[TW_PSPEC_LEN + 1], *specs[TW_PMAX_SPECS];
 
     if ((dp = opendir(".")) != NULL)
     {
 	/*
 	 * Separate filespecs 
 	 */
-	strlcpy(temp_pattern, pattern, TWC_SPEC_LEN);
+	strlcpy(temp_pattern, pattern, TW_PSPEC_LEN);
 	specs[0] = strtok(temp_pattern, " \t");
 	for (c = 1; (specs[c] = strtok(NULL, " \t")) != NULL; ++c)
 	    ;

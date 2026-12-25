@@ -3,17 +3,17 @@
 #include <xtend/math.h>
 #include "twintk.h"
 
-void tw_init_long(tw_panel_t * panel, int line, int col, long min, long max,
+void tw_pinit_long(tw_panel_t * panel, int line, int col, long min, long max,
     char *prompt, char *help, long *long_ptr)
 {
-    tw_field_t *field;
+    tw_pfield_t *field;
 
-    tw_expand_panel_if_needed(panel);
-    field = TW_NEXT_FIELD(panel);
+    tw_pexpand_panel_if_needed(panel);
+    field = TW_PNEXT_FIELD(panel);
 
     field->line = line;
     field->col = col;
-    field->data_type = TWC_LONG;
+    field->data_type = TW_PLONG;
     field->long_min = min;
     field->long_max = max;
     field->prompt = prompt;

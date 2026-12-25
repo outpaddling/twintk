@@ -55,7 +55,7 @@ tw_wget_menu(tw_win_t * win, char *string, char *list[], int str_max,
 
     /*
      * Set cur_str if incoming event is a mouse click from another
-     * tw_input_panel() field 
+     * tw_pinput_panel() field 
      */
     if ((event->value == TW_WCLICK_MENU) &&
         (event->mouse_line > 0) && (event->mouse_col > 0) &&

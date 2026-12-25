@@ -7,10 +7,10 @@ while [ -n "$sym" ]; do
 	fgrep -rl $sym .
 	if echo $sym | cut -c 1,1 | grep -q '[a-z]'; then
 	    # prefix="tw_"
-	    prefix="tw_w"
+	    prefix="tw_p"
 	else
 	    # prefix="TW_"
-	    prefix="TW_W"
+	    prefix="TW_P"
 	fi
 	# prefixed_sym=${prefix}$sym
 	prefixed_sym=${prefix}${sym#*_}
