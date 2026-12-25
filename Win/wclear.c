@@ -25,7 +25,7 @@ void tw_wclear_win(tw_win_t * win)
 	for (line = 0; line < win->view_lines; ++line)
 	{
 	    tw_wmove_to(win, line, 0);
-	    tw_wclear_win(win);
+	    tw_wclear_eol(win);
 	}
     } else                      /* View window is not full width */
     {
