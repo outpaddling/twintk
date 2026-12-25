@@ -18,7 +18,7 @@ void tw_wclear_to_eow(tw_win_t * win)
 	/*
 	 * Clear from cursor to eol 
 	 */
-	tw_wclear_win(win);
+	tw_wclear_eol(win);
 
 	/*
 	 * Clear remaining lines 
@@ -26,7 +26,7 @@ void tw_wclear_to_eow(tw_win_t * win)
 	for (l = TW_WCUR_LINE(win) + 1; l < TW_WVIEW_LINES(win); ++l)
 	{
 	    tw_wmove_to(win, l, 0);
-	    tw_wclear_win(win);
+	    tw_wclear_eol(win);
 	}
     }
     tw_wmove_to(win, start_line, start_col);

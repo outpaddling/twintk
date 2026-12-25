@@ -26,7 +26,7 @@ void tw_wdel_line(tw_win_t * win)
 	     */
 	    TW_WFIND_CURSOR(win, line, col);
 	    tw_wmove_to(win, TW_WLINES(win) - 1, 0);
-	    tw_wclear_win(win);
+	    tw_wclear_eol(win);
 	    tw_wmove_to(win, line, col);
 	}
     } else
