@@ -30,7 +30,8 @@ typedef union
 /* Structure for input panels */
 typedef struct
 {
-    tw_win_t       *win;           /* For tw_wget_menu() to list items in */
+    // FIXME: Can fields of one panel actually be in different windows?
+    tw_win_t    *win;           /* For tw_wget_menu() to list items in */
     int         line;
     int         col;
     tw_data_t   data_type;

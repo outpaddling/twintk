@@ -14,15 +14,6 @@ void goto_field(tw_win_t * win, tw_field_t * field, int original_mode)
     TW_TCURSOR_NORMAL(win->terminal);
 }
 
-/* FIXME: Remove after fully testing goto_field() above
-#define GOTO_FIELD(win,field)\
-    tw_wmove_to(win, (field)->line, (field)->col + strlen((field)->prompt));\
-    if ( !TW_TNO_COLOR_VIDEO(win->terminal,TW_NCV_BOLD) )\
-    {\
-        TW_WSET_MODES(win,original_mode|TW_MODE_BOLD);\
-    }\
-    TW_TCURSOR_NORMAL(win->terminal)
-*/
 
 int tw_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
 {
