@@ -1,6 +1,10 @@
 #ifndef _TWINTK_TERM_H_
 #define _TWINTK_TERM_H_
 
+#ifdef  __cplusplus
+extern "C" {
+#endif
+
 /***********************************************************************
  * (c) Copyright 1996 by Jason W. Bacon.  All Rights Reserved.
  *
@@ -994,5 +998,9 @@ typedef struct
 #define TW_TIGNORE_EVENT(t,m)      ((t)->event_mask &= ~(m))
 
 #include "twintk-terminal-protos.h"
+
+#ifdef  __cplusplus
+}
+#endif
 
 #endif  // _TWINTK_TERM_H

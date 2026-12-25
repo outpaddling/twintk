@@ -1,13 +1,15 @@
+#ifndef _TWINTK_IMAGE_H_
+#define _TWINTK_IMAGE_H_
+
+#ifdef  __cplusplus
+extern "C" {
+#endif
+
 #ifndef _SYS_TERMIOS_H_
 #include <termios.h>
 #endif
 
 #include "twintk-common.h"
-
-#define __IMAGE_H__
-
-#define TW_SUCCESS 0
-#define TW_FAILURE -1
 
 // FIXME:
 //  Bundle with the character to something like tw_char_t.
@@ -29,7 +31,6 @@ struct tw_mode_llist
     struct termios mode;
     tw_mode_llist_t *next;
 };
-
 
 // FIXME:
 //  Move to a separate header with opaque structure and treat as a class.
@@ -84,8 +85,6 @@ typedef struct
     boolean sub_image;          /* Image is a sub image */
 } tw_image_t;
 
-extern int TERM_DEBUG;
-
 /**********************
  * Attributes & colors
  **********************/
@@ -118,25 +117,28 @@ extern int TERM_DEBUG;
 
 /* Attributes.  draw_modes_bar() depends on TW_MODE_NORMAL being first and
    TW_MODE_HIGHLIGHT last */
-#define TW_MODE_NORMAL      0x0001
-#define TW_MODE_BLINK       0x0002
-#define TW_MODE_REVERSE     0x0004
-#define TW_MODE_BRIGHT      0x0008
-#define TW_MODE_HALF_BRIGHT 0x0010
-#define TW_MODE_UNDERLINE   0x0020
-#define TW_MODE_STANDOUT    0x0040
-#define TW_MODE_HIGHLIGHT   0x0080
-#define TW_MODE_ACS         0x0100
+#define TW_MODE_NORMAL      0x001
+#define TW_MODE_BLINK       0x002
+#define TW_MODE_REVERSE     0x004
+#define TW_MODE_BRIGHT      0x008
+#define TW_MODE_HALF_BRIGHT 0x010
+#define TW_MODE_UNDERLINE   0x020
+#define TW_MODE_STANDOUT    0x040
+#define TW_MODE_HIGHLIGHT   0x080
+#define TW_MODE_ACS         0x100
 
-/* Bit masks for terminfo ncv (no color video capability) */
-#define TW_NCV_STANDOUT      0x01
-#define TW_NCV_UNDERLINE     0x02
-#define TW_NCV_REVERSE       0x04
-#define TW_NCV_BLINK         0x08
-#define TW_NCV_DIM           0x10
-#define TW_NCV_BOLD          0x20
-#define TW_NCV_INVIS         0x40
-#define TW_NCV_PROTECT       0x80
+/*
+ *  Bit masks for terminfo ncv (no color video capability).
+ *  I.e. which attributes cannot be used with color.
+ */
+#define TW_NCV_STANDOUT      0x001
+#define TW_NCV_UNDERLINE     0x002
+#define TW_NCV_REVERSE       0x004
+#define TW_NCV_BLINK         0x008
+#define TW_NCV_DIM           0x010
+#define TW_NCV_BOLD          0x020
+#define TW_NCV_INVIS         0x040
+#define TW_NCV_PROTECT       0x080
 #define TW_NCV_ACS           0x100
 
 /* Synonyms */
@@ -144,6 +146,7 @@ extern int TERM_DEBUG;
 #define TW_MODE_DIM         TW_MODE_HALF_BRIGHT
 #define TW_MODE_FLASH       TW_MODE_BLINK
 
+/* Accessors, mutators */
 #define TW_ISET_FOREGROUND(i,c)     ((i)->cur_attr.foreground = (c))
 #define TW_ISET_BACKGROUND(i,c)     ((i)->cur_attr.background = (c))
 #define TW_IFOREGROUND(i,line,col) ((i)->attr[line][col].foreground)
@@ -176,3 +179,9 @@ extern int TERM_DEBUG;
 #define TW_IS_SUB_IMAGE(i)         ((i)->sub_image)
 
 #include "twintk-image-protos.h"
+
+#ifdef  __cplusplus
+}
+#endif
+
+#endif  // #ifndef _TWINTK_IMAGE_H_

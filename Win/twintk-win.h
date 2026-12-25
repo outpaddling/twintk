@@ -1,6 +1,10 @@
 #ifndef _TWINTK_WIN_H_
 #define _TWINTK_WIN_H_
 
+#ifdef  __cplusplus
+extern "C" {
+#endif
+
 // #define TWC_MAX_VIEW_COLS 256
 
 #include "twintk-term.h"
@@ -210,5 +214,9 @@ typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
 	    ((win)->tscroll_bar = tw_wsub_win(win, 1, TW_WCOLS(win)-2, 0, 1, TW_IMAGE_NO_AUTO_SCROLL))
 
 #include "twintk-win-protos.h"
+
+#ifdef  __cplusplus
+}
+#endif
 
 #endif  // _TWINTK_WIN_H_
