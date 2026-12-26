@@ -1,21 +1,21 @@
 #include <ctype.h>
 #include "twintk.h"
 
-int tw_wgetc(tw_win_t * win)
+int tww_getc(tw_win_t * win)
 {
     int ch;
 
     /*
      * Make sure terminal cursor is in the right place 
      */
-    TW_WSYNC_CURSOR(win);
-    TW_WSYNC_COLORS(win);
+    TWW_SYNC_CURSOR(win);
+    TWW_SYNC_COLORS(win);
 
     /*
      * Read character 
      */
-    ch = tw_tgetc(win->terminal);
-    if (TW_TTY_LFLAG_ON(win->terminal, ECHO) && isascii(ch) && isprint(ch))
-	tw_iputc(&win->image, ch);
+    ch = twt_getc(win->terminal);
+    if (TWT_TTY_LFLAG_ON(win->terminal, ECHO) && isascii(ch) && isprint(ch))
+	twi_putc(&win->image, ch);
     return (ch);
 }

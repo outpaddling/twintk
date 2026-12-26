@@ -1,19 +1,42 @@
 #!/bin/sh -e
 
+usage()
+{
+    printf "Usage: $0 [prefix]\n"
+    exit 64     # sysexits(3) EX_USAGE
+}
+
+
+##########################################################################
+#   Main
+##########################################################################
+
+if [ $# = 1 ]; then
+    prefix="$1"
+elif [ $# = 0 ]; then
+    prefix="tw_"
+else
+    usage
+fi
+
 sym='x'
 while [ -n "$sym" ]; do
     read -p "Sym? " sym
     if [ -n "$sym" ]; then
 	fgrep -rl $sym .
 	if echo $sym | cut -c 1,1 | grep -q '[a-z]'; then
-	    # prefix="tw_"
-	    prefix="tw_p"
+	    prefix=$(echo $prefix | tr "[:upper:]" "[:lower:]")
 	else
-	    # prefix="TW_"
-	    prefix="TW_P"
+	    prefix=$(echo $prefix | tr "[:lower:]" "[:upper:]")
 	fi
-	# prefixed_sym=${prefix}$sym
-	prefixed_sym=${prefix}${sym#*_}
+	trimmed_prefix=$(echo $prefix | sed -e 's|.$||')
+	if echo $trimmed_prefix | fgrep -v '_'; then
+	    # Last char of prefix is '_': Add prefix
+	    prefixed_sym=${prefix}$sym
+	else
+	    # Last char of prefix is not '_': Replace prefix
+	    prefixed_sym=${prefix}${sym#*_}
+	fi
 	read -p "Replace with? [$prefixed_sym] " new_sym
 	if [ -n "$new_sym" ]; then
 	    prefixed_sym=$new_sym

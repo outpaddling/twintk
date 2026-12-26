@@ -1,11 +1,11 @@
 #include "twintk-image.h"
 
-int tw_imove_right(tw_image_t * image)
+int twi_move_right(tw_image_t * image)
 {
-    if (TW_ICUR_COL(image) < TW_ICOLS(image) - 1)
+    if (TWI_CUR_COL(image) < TWI_COLS(image) - 1)
     {
 	++image->cur_col;
-	return (TW_SUCCESS);
+	return (TWC_SUCCESS);
     } else
-	return (TW_FAILURE);
+	return (TWC_FAILURE);
 }

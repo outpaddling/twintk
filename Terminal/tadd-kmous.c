@@ -3,7 +3,7 @@
 //#include <xtend.h>
 #include "twintk-term.h"
 
-void tw_tadd_key_mouse(tw_term_t * terminal)
+void twt_add_key_mouse(tw_term_t * terminal)
 {
     if (((terminal->key_mouse == NULL) || (*terminal->key_mouse == '\0')) &&
         (getenv("WINDOWID") != NULL) &&
@@ -27,6 +27,6 @@ void tw_tadd_key_mouse(tw_term_t * terminal)
     {
         terminal->get_mouse = "\033[?%p1%dh";
         terminal->key_mouse = "\033[M";
-        tw_taddseq(terminal, terminal->key_mouse, TW_KEY_MOUSE);
+        twt_addseq(terminal, terminal->key_mouse, TWT_KEY_MOUSE);
     }
 }

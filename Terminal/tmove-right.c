@@ -30,19 +30,19 @@
 
 #include "twintk-term.h"
 
-int tw_tmove_right(tw_term_t * terminal)
+int twt_move_right(tw_term_t * terminal)
 {
     int stat, line, col;
 
-    stat = tw_imove_right(&terminal->image);
-    if (stat == TW_SUCCESS)
+    stat = twi_move_right(&terminal->image);
+    if (stat == TWC_SUCCESS)
     {
 	if (terminal->cursor_right != NULL)
-	    tw_traw_print(terminal, terminal->cursor_right);
+	    twt_raw_print(terminal, terminal->cursor_right);
 	else
 	{
-	    TW_TFIND_CURSOR(terminal, line, col);
-	    tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line, col));
+	    TWT_FIND_CURSOR(terminal, line, col);
+	    twt_raw_print(terminal, twt_parm(terminal->cursor_address, line, col));
 	}
     }
     return (stat);

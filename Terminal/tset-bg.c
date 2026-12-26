@@ -28,9 +28,9 @@
 
 #include "twintk-term.h"
 
-int tw_tset_background(tw_term_t * terminal, int color)
+int twt_set_background(tw_term_t * terminal, int color)
 {
-    if (TW_TMAX_COLORS(terminal) != -1)
+    if (TWT_MAX_COLORS(terminal) != -1)
     {
 	/*
 	 * FIXME: twintk gets confused by this condition if the terminal
@@ -38,15 +38,15 @@ int tw_tset_background(tw_term_t * terminal, int color)
 	 * to set every character to a known state would solve the problem.
 	 * It would be nice to eliminate unnecessary color setting sequences
 	 * from the stream.
-	 * if ((color != TW_TCUR_BACKGROUND(terminal))
+	 * if ((color != TWT_CUR_BACKGROUND(terminal))
 	 * || (terminal->no_color_video != -1) )
 	 * {
 	 */
-	TW_ISET_BACKGROUND(&terminal->image, color);
+	TWI_SET_BACKGROUND(&terminal->image, color);
 	if (terminal->set_a_background != NULL)
-	    tw_traw_print(terminal, tw_tparm(terminal->set_a_background, color));
+	    twt_raw_print(terminal, twt_parm(terminal->set_a_background, color));
 	else
-	    tw_traw_print(terminal, tw_tparm(terminal->set_background, color));
+	    twt_raw_print(terminal, twt_parm(terminal->set_background, color));
 	/*
 	 * }
 	 */

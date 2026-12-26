@@ -1,22 +1,22 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_winsertc(tw_win_t * win, int ch)
+void tww_insertc(tw_win_t * win, int ch)
 {
     /*
      * Update screen image 
      */
-    tw_iinsert_ch(&win->image, ch);
+    twi_insert_ch(&win->image, ch);
 
     /*
      * Update physical screen 
      */
-    TW_WSYNC_COLORS(win);
-    tw_wsync_modes(win);
+    TWW_SYNC_COLORS(win);
+    tww_sync_modes(win);
 
-    if (TW_WFULL_WIDTH_VIEW(win))
-	tw_tinsert_ch(win->terminal, ch);
+    if (TWW_FULL_WIDTH_VIEW(win))
+	twt_insert_ch(win->terminal, ch);
     else
-	tw_wredraw_line(win, TW_WCUR_LINE(win), TW_WCUR_COL(win) - 1,
-            TW_WCOLS(win) - 1);
+	tww_redraw_line(win, TWW_CUR_LINE(win), TWW_CUR_COL(win) - 1,
+            TWW_COLS(win) - 1);
 }

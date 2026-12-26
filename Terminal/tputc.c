@@ -30,26 +30,26 @@
 #include <string.h>
 #include "twintk-term.h"
 
-void tw_tputc(tw_term_t * terminal, int ch)
+void twt_putc(tw_term_t * terminal, int ch)
 {
     static int wrapped = 0;
 
 #if 0
-    acs_missing = (ch & TW_ACS_MISSING) && (TW_TCUR_MODES(terminal) & TW_MODE_ACS);
+    acs_missing = (ch & TWT_ACS_MISSING) && (TWT_CUR_MODES(terminal) & TWC_MODE_ACS);
     if (acs_missing)
     {
-	modes = TW_TCUR_MODES(terminal);
-	tw_tset_modes(terminal, modes & ~TW_MODE_ACS);
-	ch &= ~TW_ACS_MISSING;     /* Strip off TW_ACS_MISSING flag */
+	modes = TWT_CUR_MODES(terminal);
+	twt_set_modes(terminal, modes & ~TWC_MODE_ACS);
+	ch &= ~TWT_ACS_MISSING;     /* Strip off TWT_ACS_MISSING flag */
     }
 #endif
 
     /*
      * Check for insert mode 
      */
-    if (TW_TINSERT_MODE_ON(terminal))
+    if (TWT_INSERT_MODE_ON(terminal))
     {
-	tw_tinsert_ch(terminal, ch);
+	twt_insert_ch(terminal, ch);
     } else
     {
 	/*
@@ -64,12 +64,12 @@ void tw_tputc(tw_term_t * terminal, int ch)
 	{
 	    if (wrapped && (ch == '\n'))
 	    {
-		if (TW_TCUR_LINE(terminal) == TW_TLINES(terminal) - 1)
-		    tw_traw_print(terminal, terminal->scroll_forward);
+		if (TWT_CUR_LINE(terminal) == TWT_LINES(terminal) - 1)
+		    twt_raw_print(terminal, terminal->scroll_forward);
 		else
 		    putc('\n', terminal->fpout);
 	    }
-	    if (TW_ICUR_COL(&terminal->image) == TW_ICOLS(&terminal->image) - 1)
+	    if (TWI_CUR_COL(&terminal->image) == TWI_COLS(&terminal->image) - 1)
 		wrapped = 1;
 	    else
 		wrapped = 0;
@@ -78,10 +78,10 @@ void tw_tputc(tw_term_t * terminal, int ch)
 	/*
 	 * Update image - must be done AFTER screen update 
 	 */
-	tw_iputc(&terminal->image, ch);
+	twi_putc(&terminal->image, ch);
     }
 #if 0
     if (acs_missing)
-	tw_tset_modes(terminal, modes);
+	twt_set_modes(terminal, modes);
 #endif
 }

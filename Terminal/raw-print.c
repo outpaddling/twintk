@@ -6,7 +6,7 @@
 #include <termios.h>
 #include "twintk-term.h"
 
-void tw_traw_print(tw_term_t * terminal, char *str)
+void twt_raw_print(tw_term_t * terminal, char *str)
 {
     struct termios new, old;
     char *p;
@@ -28,8 +28,8 @@ void tw_traw_print(tw_term_t * terminal, char *str)
          */
         for (p = str; *p != '\0'; ++p)
         {
-            if ((*p == TW_TAB) || (*p == TW_NL) ||
-                (*p == TW_EOT) || (*p == TW_DLE))
+            if ((*p == TWT_TAB) || (*p == TWT_NL) ||
+                (*p == TWT_EOT) || (*p == TWT_DLE))
                 has_ctrl_chars = 1;
         }
         if (has_ctrl_chars)
@@ -60,7 +60,7 @@ void tw_traw_print(tw_term_t * terminal, char *str)
                     ++str;
             }
             break;
-        case '\\':             /* tw_tparm() adds \ before special characters e.g. $, \ */
+        case '\\':             /* twt_parm() adds \ before special characters e.g. $, \ */
             /*
              * This will allow cup motions for ibm3101, etc. 
              */
@@ -85,25 +85,25 @@ void tw_traw_print(tw_term_t * terminal, char *str)
         switch (cfgetospeed(&terminal->tty_mode))
         {
         case B1200:
-            pad_cnt = TW_CEIL(.120 * delay);
+            pad_cnt = TWC_CEIL(.120 * delay);
             break;
         case B2400:
-            pad_cnt = TW_CEIL(.240 * delay);
+            pad_cnt = TWC_CEIL(.240 * delay);
             break;
         case B4800:
-            pad_cnt = TW_CEIL(.480 * delay);
+            pad_cnt = TWC_CEIL(.480 * delay);
             break;
         case B9600:
-            pad_cnt = TW_CEIL(.960 * delay);
+            pad_cnt = TWC_CEIL(.960 * delay);
             break;
         case B19200:
-            pad_cnt = TW_CEIL(1.92 * delay);
+            pad_cnt = TWC_CEIL(1.92 * delay);
             break;
         case B38400:
-            pad_cnt = TW_CEIL(3.84 * delay);
+            pad_cnt = TWC_CEIL(3.84 * delay);
             break;
         default:
-            pad_cnt = TW_CEIL(delay);
+            pad_cnt = TWC_CEIL(delay);
         }
         /*
          * Send padding to implement delay 

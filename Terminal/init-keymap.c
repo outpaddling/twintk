@@ -9,7 +9,7 @@
  * so put return earlier in code below.
  */
 
-void tw_tinit_keymap(tw_term_t * terminal)
+void twt_init_keymap(tw_term_t * terminal)
 {
     /*
      * Add Terminfo-defined keys or common defaults for things
@@ -17,7 +17,7 @@ void tw_tinit_keymap(tw_term_t * terminal)
      */
 
     if (terminal->key_enter != NULL)
-        tw_taddseq(terminal, terminal->key_enter, TW_KEY_ENTER);
+        twt_addseq(terminal, terminal->key_enter, TWT_KEY_ENTER);
 
     /*
      * Return and Enter keys differ on some terminals (e.g. vt220), so
@@ -28,31 +28,31 @@ void tw_tinit_keymap(tw_term_t * terminal)
             || (strcmp(terminal->key_enter, "\r") != 0))
         && ((terminal->key_backspace != NULL)
             && (strcmp(terminal->key_backspace, "\r") != 0)))
-        tw_taddseq(terminal, "\r", TW_KEY_ENTER);
+        twt_addseq(terminal, "\r", TWT_KEY_ENTER);
 
     /*
      * Arrow keys - these come first so they override colliding keys 
      */
     if (terminal->key_left != NULL)
-        tw_taddseq(terminal, terminal->key_left, TW_KEY_LEFT);
+        twt_addseq(terminal, terminal->key_left, TWT_KEY_LEFT);
     if (terminal->key_right != NULL)
-        tw_taddseq(terminal, terminal->key_right, TW_KEY_RIGHT);
+        twt_addseq(terminal, terminal->key_right, TWT_KEY_RIGHT);
     if (terminal->key_down != NULL)
-        tw_taddseq(terminal, terminal->key_down, TW_KEY_DOWN);
+        twt_addseq(terminal, terminal->key_down, TWT_KEY_DOWN);
     if (terminal->key_up != NULL)
-        tw_taddseq(terminal, terminal->key_up, TW_KEY_UP);
+        twt_addseq(terminal, terminal->key_up, TWT_KEY_UP);
 
     /*
      * Motion keys.  Put here before BS for dg200 HOME=\b 
      */
     if (terminal->key_home != NULL)
-        tw_taddseq(terminal, terminal->key_home, TW_KEY_HOME);
+        twt_addseq(terminal, terminal->key_home, TWT_KEY_HOME);
     if (terminal->key_npage != NULL)
-        tw_taddseq(terminal, terminal->key_npage, TW_KEY_NPAGE);
+        twt_addseq(terminal, terminal->key_npage, TWT_KEY_NPAGE);
     if (terminal->key_ppage != NULL)
-        tw_taddseq(terminal, terminal->key_ppage, TW_KEY_PPAGE);
+        twt_addseq(terminal, terminal->key_ppage, TWT_KEY_PPAGE);
     if (terminal->key_end != NULL)
-        tw_taddseq(terminal, terminal->key_end, TW_KEY_END);
+        twt_addseq(terminal, terminal->key_end, TWT_KEY_END);
 
     /*
      * Should come after down arrow so arrows works on collision 
@@ -62,11 +62,11 @@ void tw_tinit_keymap(tw_term_t * terminal)
      */
     if (terminal->key_backspace != NULL)
     {
-        tw_taddseq(terminal, terminal->key_backspace, TW_KEY_BACKSPACE);
+        twt_addseq(terminal, terminal->key_backspace, TWT_KEY_BACKSPACE);
         if (*terminal->key_backspace != '\b')
-            tw_taddseq(terminal, "\b", TW_KEY_BACKSPACE);
+            twt_addseq(terminal, "\b", TWT_KEY_BACKSPACE);
     } else
-        tw_taddseq(terminal, "\b", TW_KEY_BACKSPACE);
+        twt_addseq(terminal, "\b", TWT_KEY_BACKSPACE);
 
     /*
      * Delete key 
@@ -76,92 +76,92 @@ void tw_tinit_keymap(tw_term_t * terminal)
         /*
          * fprintf(stderr,"Adding %d as key_dc...\n",*terminal->key_dc); 
          */
-        tw_taddseq(terminal, terminal->key_dc, TW_KEY_DC);
+        twt_addseq(terminal, terminal->key_dc, TWT_KEY_DC);
     }
 
     /*
      * Mouse 
      */
     if (terminal->key_mouse != NULL)
-        tw_taddseq(terminal, terminal->key_mouse, TW_KEY_MOUSE);
+        twt_addseq(terminal, terminal->key_mouse, TWT_KEY_MOUSE);
 
     /*
      * Function keys 
      */
     if (terminal->key_f0 != NULL)
-        tw_taddseq(terminal, terminal->key_f0, TW_KEY_F0);
+        twt_addseq(terminal, terminal->key_f0, TWT_KEY_F0);
     if (terminal->key_f1 != NULL)
-        tw_taddseq(terminal, terminal->key_f1, TW_KEY_F1);
+        twt_addseq(terminal, terminal->key_f1, TWT_KEY_F1);
     if (terminal->key_f2 != NULL)
-        tw_taddseq(terminal, terminal->key_f2, TW_KEY_F2);
+        twt_addseq(terminal, terminal->key_f2, TWT_KEY_F2);
     if (terminal->key_f3 != NULL)
-        tw_taddseq(terminal, terminal->key_f3, TW_KEY_F3);
+        twt_addseq(terminal, terminal->key_f3, TWT_KEY_F3);
     if (terminal->key_f4 != NULL)
-        tw_taddseq(terminal, terminal->key_f4, TW_KEY_F4);
+        twt_addseq(terminal, terminal->key_f4, TWT_KEY_F4);
     if (terminal->key_f5 != NULL)
-        tw_taddseq(terminal, terminal->key_f5, TW_KEY_F5);
+        twt_addseq(terminal, terminal->key_f5, TWT_KEY_F5);
     if (terminal->key_f6 != NULL)
-        tw_taddseq(terminal, terminal->key_f6, TW_KEY_F6);
+        twt_addseq(terminal, terminal->key_f6, TWT_KEY_F6);
     if (terminal->key_f7 != NULL)
-        tw_taddseq(terminal, terminal->key_f7, TW_KEY_F7);
+        twt_addseq(terminal, terminal->key_f7, TWT_KEY_F7);
     if (terminal->key_f8 != NULL)
-        tw_taddseq(terminal, terminal->key_f8, TW_KEY_F8);
+        twt_addseq(terminal, terminal->key_f8, TWT_KEY_F8);
     if (terminal->key_f9 != NULL)
-        tw_taddseq(terminal, terminal->key_f9, TW_KEY_F9);
+        twt_addseq(terminal, terminal->key_f9, TWT_KEY_F9);
     if (terminal->key_f10 != NULL)
-        tw_taddseq(terminal, terminal->key_f10, TW_KEY_F10);
+        twt_addseq(terminal, terminal->key_f10, TWT_KEY_F10);
     if (terminal->key_f11 != NULL)
-        tw_taddseq(terminal, terminal->key_f11, TW_KEY_F11);
+        twt_addseq(terminal, terminal->key_f11, TWT_KEY_F11);
     if (terminal->key_f12 != NULL)
-        tw_taddseq(terminal, terminal->key_f12, TW_KEY_F12);
+        twt_addseq(terminal, terminal->key_f12, TWT_KEY_F12);
 
     /*
      * Insert character/insert mode 
      */
     if (terminal->key_ic != NULL)
-        tw_taddseq(terminal, terminal->key_ic, TW_KEY_IC);
+        twt_addseq(terminal, terminal->key_ic, TWT_KEY_IC);
 
     /*
      * Delete line 
      */
     if (terminal->key_dl != NULL)
-        tw_taddseq(terminal, terminal->key_dl, TW_KEY_DL);
+        twt_addseq(terminal, terminal->key_dl, TWT_KEY_DL);
 
     /*
      * Clear to end of line 
      */
     if (terminal->key_eol != NULL)
-        tw_taddseq(terminal, terminal->key_eol, TW_KEY_EOL);
+        twt_addseq(terminal, terminal->key_eol, TWT_KEY_EOL);
 
     /*
      * Insert line 
      */
     if (terminal->key_il != NULL)
-        tw_taddseq(terminal, terminal->key_il, TW_KEY_IL);
+        twt_addseq(terminal, terminal->key_il, TWT_KEY_IL);
 
     if (terminal->key_help != NULL)
-        tw_taddseq(terminal, terminal->key_help, TW_KEY_HELP);
+        twt_addseq(terminal, terminal->key_help, TWT_KEY_HELP);
     if (terminal->key_undo != NULL)
-        tw_taddseq(terminal, terminal->key_undo, TW_KEY_UNDO);
+        twt_addseq(terminal, terminal->key_undo, TWT_KEY_UNDO);
     if (terminal->key_btab != NULL)
-        tw_taddseq(terminal, terminal->key_btab, TW_KEY_BTAB);
+        twt_addseq(terminal, terminal->key_btab, TWT_KEY_BTAB);
     if (terminal->key_find != NULL)
-        tw_taddseq(terminal, terminal->key_find, TW_KEY_FIND);
+        twt_addseq(terminal, terminal->key_find, TWT_KEY_FIND);
     if (terminal->key_mark != NULL)
-        tw_taddseq(terminal, terminal->key_mark, TW_KEY_MARK);
+        twt_addseq(terminal, terminal->key_mark, TWT_KEY_MARK);
     if (terminal->key_copy != NULL)
-        tw_taddseq(terminal, terminal->key_copy, TW_KEY_COPY);
+        twt_addseq(terminal, terminal->key_copy, TWT_KEY_COPY);
 
     /*
      * Workaround DEC Unix bug with \r for refresh key 
      */
     if (terminal->key_refresh != NULL)
-        tw_taddseq(terminal, terminal->key_refresh, TW_KEY_REFRESH);
+        twt_addseq(terminal, terminal->key_refresh, TWT_KEY_REFRESH);
 
     if (terminal->key_replace != NULL)
-        tw_taddseq(terminal, terminal->key_replace, TW_KEY_REPLACE);
+        twt_addseq(terminal, terminal->key_replace, TWT_KEY_REPLACE);
     if (terminal->key_save != NULL)
-        tw_taddseq(terminal, terminal->key_save, TW_KEY_SAVE);
+        twt_addseq(terminal, terminal->key_save, TWT_KEY_SAVE);
 
 #if 0
     /*
@@ -171,133 +171,133 @@ void tw_tinit_keymap(tw_term_t * terminal)
      * Includes key_f13 and beyond 
      */
     if (terminal->key_catab != NULL)
-        tw_taddseq(terminal, terminal->key_catab, TW_KEY_CATAB);
+        twt_addseq(terminal, terminal->key_catab, TWT_KEY_CATAB);
     if (terminal->key_clear != NULL)
-        tw_taddseq(terminal, terminal->key_clear, TW_KEY_CLEAR);
+        twt_addseq(terminal, terminal->key_clear, TWT_KEY_CLEAR);
     if (terminal->key_ctab != NULL)
-        tw_taddseq(terminal, terminal->key_ctab, TW_KEY_CTAB);
+        twt_addseq(terminal, terminal->key_ctab, TWT_KEY_CTAB);
     if (terminal->key_eic != NULL)
-        tw_taddseq(terminal, terminal->key_eic, TW_KEY_EIC);
+        twt_addseq(terminal, terminal->key_eic, TWT_KEY_EIC);
     if (terminal->key_eos != NULL)
-        tw_taddseq(terminal, terminal->key_eos, TW_KEY_EOS);
+        twt_addseq(terminal, terminal->key_eos, TWT_KEY_EOS);
     if (terminal->key_ll != NULL)
-        tw_taddseq(terminal, terminal->key_ll, TW_KEY_LL);
+        twt_addseq(terminal, terminal->key_ll, TWT_KEY_LL);
     if (terminal->key_sf != NULL)
-        tw_taddseq(terminal, terminal->key_sf, TW_KEY_SF);
+        twt_addseq(terminal, terminal->key_sf, TWT_KEY_SF);
     if (terminal->key_sr != NULL)
-        tw_taddseq(terminal, terminal->key_sr, TW_KEY_SR);
+        twt_addseq(terminal, terminal->key_sr, TWT_KEY_SR);
     if (terminal->key_stab != NULL)
-        tw_taddseq(terminal, terminal->key_stab, TW_KEY_STAB);
+        twt_addseq(terminal, terminal->key_stab, TWT_KEY_STAB);
     if (terminal->pkey_key != NULL)
-        tw_taddseq(terminal, terminal->pkey_key, TW_PKEY_KEY);
+        twt_addseq(terminal, terminal->pkey_key, TWT_PKEY_KEY);
     if (terminal->pkey_local != NULL)
-        tw_taddseq(terminal, terminal->pkey_local, TW_PKEY_LOCAL);
+        twt_addseq(terminal, terminal->pkey_local, TWT_PKEY_LOCAL);
     if (terminal->pkey_xmit != NULL)
-        tw_taddseq(terminal, terminal->pkey_xmit, TW_PKEY_XMIT);
+        twt_addseq(terminal, terminal->pkey_xmit, TWT_PKEY_XMIT);
     if (terminal->key_a1 != NULL)
-        tw_taddseq(terminal, terminal->key_a1, TW_KEY_A1);
+        twt_addseq(terminal, terminal->key_a1, TWT_KEY_A1);
     if (terminal->key_a3 != NULL)
-        tw_taddseq(terminal, terminal->key_a3, TW_KEY_A3);
+        twt_addseq(terminal, terminal->key_a3, TWT_KEY_A3);
     if (terminal->key_b2 != NULL)
-        tw_taddseq(terminal, terminal->key_b2, TW_KEY_B2);
+        twt_addseq(terminal, terminal->key_b2, TWT_KEY_B2);
     if (terminal->key_c1 != NULL)
-        tw_taddseq(terminal, terminal->key_c1, TW_KEY_C1);
+        twt_addseq(terminal, terminal->key_c1, TWT_KEY_C1);
     if (terminal->key_c3 != NULL)
-        tw_taddseq(terminal, terminal->key_c3, TW_KEY_C3);
+        twt_addseq(terminal, terminal->key_c3, TWT_KEY_C3);
     if (terminal->key_beg != NULL)
-        tw_taddseq(terminal, terminal->key_beg, TW_KEY_BEG);
+        twt_addseq(terminal, terminal->key_beg, TWT_KEY_BEG);
     if (terminal->key_cancel != NULL)
-        tw_taddseq(terminal, terminal->key_cancel, TW_KEY_CANCEL);
+        twt_addseq(terminal, terminal->key_cancel, TWT_KEY_CANCEL);
     if (terminal->key_close != NULL)
-        tw_taddseq(terminal, terminal->key_close, TW_KEY_CLOSE);
+        twt_addseq(terminal, terminal->key_close, TWT_KEY_CLOSE);
     if (terminal->key_command != NULL)
-        tw_taddseq(terminal, terminal->key_command, TW_KEY_COMMAND);
+        twt_addseq(terminal, terminal->key_command, TWT_KEY_COMMAND);
     if (terminal->key_create != NULL)
-        tw_taddseq(terminal, terminal->key_create, TW_KEY_CREATE);
+        twt_addseq(terminal, terminal->key_create, TWT_KEY_CREATE);
     if (terminal->key_exit != NULL)
-        tw_taddseq(terminal, terminal->key_exit, TW_KEY_EXIT);
+        twt_addseq(terminal, terminal->key_exit, TWT_KEY_EXIT);
     if (terminal->key_message != NULL)
-        tw_taddseq(terminal, terminal->key_message, TW_KEY_MESSAGE);
+        twt_addseq(terminal, terminal->key_message, TWT_KEY_MESSAGE);
     if (terminal->key_move != NULL)
-        tw_taddseq(terminal, terminal->key_move, TW_KEY_MOVE);
+        twt_addseq(terminal, terminal->key_move, TWT_KEY_MOVE);
     if (terminal->key_next != NULL)
-        tw_taddseq(terminal, terminal->key_next, TW_KEY_NEXT);
+        twt_addseq(terminal, terminal->key_next, TWT_KEY_NEXT);
     if (terminal->key_open != NULL)
-        tw_taddseq(terminal, terminal->key_open, TW_KEY_OPEN);
+        twt_addseq(terminal, terminal->key_open, TWT_KEY_OPEN);
     if (terminal->key_options != NULL)
-        tw_taddseq(terminal, terminal->key_options, TW_KEY_OPTIONS);
+        twt_addseq(terminal, terminal->key_options, TWT_KEY_OPTIONS);
     if (terminal->key_previous != NULL)
-        tw_taddseq(terminal, terminal->key_previous, TW_KEY_PREVIOUS);
+        twt_addseq(terminal, terminal->key_previous, TWT_KEY_PREVIOUS);
     if (terminal->key_print != NULL)
-        tw_taddseq(terminal, terminal->key_print, TW_KEY_PRINT);
+        twt_addseq(terminal, terminal->key_print, TWT_KEY_PRINT);
     if (terminal->key_redo != NULL)
-        tw_taddseq(terminal, terminal->key_redo, TW_KEY_REDO);
+        twt_addseq(terminal, terminal->key_redo, TWT_KEY_REDO);
     if (terminal->key_reference != NULL)
-        tw_taddseq(terminal, terminal->key_reference, TW_KEY_REFERENCE);
+        twt_addseq(terminal, terminal->key_reference, TWT_KEY_REFERENCE);
     if (terminal->key_restart != NULL)
-        tw_taddseq(terminal, terminal->key_restart, TW_KEY_RESTART);
+        twt_addseq(terminal, terminal->key_restart, TWT_KEY_RESTART);
     if (terminal->key_resume != NULL)
-        tw_taddseq(terminal, terminal->key_resume, TW_KEY_RESUME);
+        twt_addseq(terminal, terminal->key_resume, TWT_KEY_RESUME);
     if (terminal->key_suspend != NULL)
-        tw_taddseq(terminal, terminal->key_suspend, TW_KEY_SUSPEND);
+        twt_addseq(terminal, terminal->key_suspend, TWT_KEY_SUSPEND);
     if (terminal->key_sbeg != NULL)
-        tw_taddseq(terminal, terminal->key_sbeg, TW_KEY_SBEG);
+        twt_addseq(terminal, terminal->key_sbeg, TWT_KEY_SBEG);
     if (terminal->key_scancel != NULL)
-        tw_taddseq(terminal, terminal->key_scancel, TW_KEY_SCANCEL);
+        twt_addseq(terminal, terminal->key_scancel, TWT_KEY_SCANCEL);
     if (terminal->key_scommand != NULL)
-        tw_taddseq(terminal, terminal->key_scommand, TW_KEY_SCOMMAND);
+        twt_addseq(terminal, terminal->key_scommand, TWT_KEY_SCOMMAND);
     if (terminal->key_scopy != NULL)
-        tw_taddseq(terminal, terminal->key_scopy, TW_KEY_SCOPY);
+        twt_addseq(terminal, terminal->key_scopy, TWT_KEY_SCOPY);
     if (terminal->key_screate != NULL)
-        tw_taddseq(terminal, terminal->key_screate, TW_KEY_SCREATE);
+        twt_addseq(terminal, terminal->key_screate, TWT_KEY_SCREATE);
     if (terminal->key_sdc != NULL)
-        tw_taddseq(terminal, terminal->key_sdc, TW_KEY_SDC);
+        twt_addseq(terminal, terminal->key_sdc, TWT_KEY_SDC);
     if (terminal->key_sdl != NULL)
-        tw_taddseq(terminal, terminal->key_sdl, TW_KEY_SDL);
+        twt_addseq(terminal, terminal->key_sdl, TWT_KEY_SDL);
     if (terminal->key_select != NULL)
-        tw_taddseq(terminal, terminal->key_select, TW_KEY_SELECT);
+        twt_addseq(terminal, terminal->key_select, TWT_KEY_SELECT);
     if (terminal->key_send != NULL)
-        tw_taddseq(terminal, terminal->key_send, TW_KEY_SEND);
+        twt_addseq(terminal, terminal->key_send, TWT_KEY_SEND);
     if (terminal->key_seol != NULL)
-        tw_taddseq(terminal, terminal->key_seol, TW_KEY_SEOL);
+        twt_addseq(terminal, terminal->key_seol, TWT_KEY_SEOL);
     if (terminal->key_sexit != NULL)
-        tw_taddseq(terminal, terminal->key_sexit, TW_KEY_SEXIT);
+        twt_addseq(terminal, terminal->key_sexit, TWT_KEY_SEXIT);
     if (terminal->key_sfind != NULL)
-        tw_taddseq(terminal, terminal->key_sfind, TW_KEY_SFIND);
+        twt_addseq(terminal, terminal->key_sfind, TWT_KEY_SFIND);
     if (terminal->key_shelp != NULL)
-        tw_taddseq(terminal, terminal->key_shelp, TW_KEY_SHELP);
+        twt_addseq(terminal, terminal->key_shelp, TWT_KEY_SHELP);
     if (terminal->key_shome != NULL)
-        tw_taddseq(terminal, terminal->key_shome, TW_KEY_SHOME);
+        twt_addseq(terminal, terminal->key_shome, TWT_KEY_SHOME);
     if (terminal->key_sic != NULL)
-        tw_taddseq(terminal, terminal->key_sic, TW_KEY_SIC);
+        twt_addseq(terminal, terminal->key_sic, TWT_KEY_SIC);
     if (terminal->key_sleft != NULL)
-        tw_taddseq(terminal, terminal->key_sleft, TW_KEY_SLEFT);
+        twt_addseq(terminal, terminal->key_sleft, TWT_KEY_SLEFT);
     if (terminal->key_smessage != NULL)
-        tw_taddseq(terminal, terminal->key_smessage, TW_KEY_SMESSAGE);
+        twt_addseq(terminal, terminal->key_smessage, TWT_KEY_SMESSAGE);
     if (terminal->key_smove != NULL)
-        tw_taddseq(terminal, terminal->key_smove, TW_KEY_SMOVE);
+        twt_addseq(terminal, terminal->key_smove, TWT_KEY_SMOVE);
     if (terminal->key_snext != NULL)
-        tw_taddseq(terminal, terminal->key_snext, TW_KEY_SNEXT);
+        twt_addseq(terminal, terminal->key_snext, TWT_KEY_SNEXT);
     if (terminal->key_soptions != NULL)
-        tw_taddseq(terminal, terminal->key_soptions, TW_KEY_SOPTIONS);
+        twt_addseq(terminal, terminal->key_soptions, TWT_KEY_SOPTIONS);
     if (terminal->key_sprevious != NULL)
-        tw_taddseq(terminal, terminal->key_sprevious, TW_KEY_SPREVIOUS);
+        twt_addseq(terminal, terminal->key_sprevious, TWT_KEY_SPREVIOUS);
     if (terminal->key_sprint != NULL)
-        tw_taddseq(terminal, terminal->key_sprint, TW_KEY_SPRINT);
+        twt_addseq(terminal, terminal->key_sprint, TWT_KEY_SPRINT);
     if (terminal->key_sredo != NULL)
-        tw_taddseq(terminal, terminal->key_sredo, TW_KEY_SREDO);
+        twt_addseq(terminal, terminal->key_sredo, TWT_KEY_SREDO);
     if (terminal->key_sreplace != NULL)
-        tw_taddseq(terminal, terminal->key_sreplace, TW_KEY_SREPLACE);
+        twt_addseq(terminal, terminal->key_sreplace, TWT_KEY_SREPLACE);
     if (terminal->key_sright != NULL)
-        tw_taddseq(terminal, terminal->key_sright, TW_KEY_SRIGHT);
+        twt_addseq(terminal, terminal->key_sright, TWT_KEY_SRIGHT);
     if (terminal->key_srsume != NULL)
-        tw_taddseq(terminal, terminal->key_srsume, TW_KEY_SRSUME);
+        twt_addseq(terminal, terminal->key_srsume, TWT_KEY_SRSUME);
     if (terminal->key_ssave != NULL)
-        tw_taddseq(terminal, terminal->key_ssave, TW_KEY_SSAVE);
+        twt_addseq(terminal, terminal->key_ssave, TWT_KEY_SSAVE);
     if (terminal->key_ssuspend != NULL)
-        tw_taddseq(terminal, terminal->key_ssuspend, TW_KEY_SSUSPEND);
+        twt_addseq(terminal, terminal->key_ssuspend, TWT_KEY_SSUSPEND);
     if (terminal->key_sundo != NULL)
-        tw_taddseq(terminal, terminal->key_sundo, TW_KEY_SUNDO);
+        twt_addseq(terminal, terminal->key_sundo, TWT_KEY_SUNDO);
 #endif
 
     /*
@@ -330,7 +330,7 @@ void tw_tinit_keymap(tw_term_t * terminal)
  *  enabling common vtxxx/xterm* key sequences if they're not in
  *  the chosen entry.  E.g., if the terminfo entry says F1 is \033OP
  *  and the user's terminal emulator actually sends \033[11~, the
- *  twintk application will work since both are mapped to TW_KEY_F1
+ *  twintk application will work since both are mapped to TWT_KEY_F1
  *  after running vtxxx_keys().
  ***************************************************************************/
 
@@ -344,107 +344,107 @@ void vtxxx_keys(tw_term_t * term)
      * The DEL key should be defined as an escape sequence. 
      */
     if ((term->key_dc == NULL) || (strcmp(term->key_dc, "\177") != 0))
-        tw_taddseq(term, "\177", TW_KEY_BACKSPACE);
+        twt_addseq(term, "\177", TWT_KEY_BACKSPACE);
 
     /*
      * Alternative arrow key sequences 
      */
     if ((term->key_up == NULL) || strcmp(term->key_up, "\033[A"))
-        tw_taddseq(term, "\033[A", TW_KEY_UP);
+        twt_addseq(term, "\033[A", TWT_KEY_UP);
     if ((term->key_down == NULL) || strcmp(term->key_down, "\033[B"))
-        tw_taddseq(term, "\033[B", TW_KEY_DOWN);
+        twt_addseq(term, "\033[B", TWT_KEY_DOWN);
     if ((term->key_right == NULL) || strcmp(term->key_right, "\033[C"))
-        tw_taddseq(term, "\033[C", TW_KEY_RIGHT);
+        twt_addseq(term, "\033[C", TWT_KEY_RIGHT);
     if ((term->key_left == NULL) || strcmp(term->key_left, "\033[D"))
-        tw_taddseq(term, "\033[D", TW_KEY_LEFT);
+        twt_addseq(term, "\033[D", TWT_KEY_LEFT);
 
     if ((term->key_up == NULL) || strcmp(term->key_up, "\033OA"))
-        tw_taddseq(term, "\033OA", TW_KEY_UP);
+        twt_addseq(term, "\033OA", TWT_KEY_UP);
     if ((term->key_down == NULL) || strcmp(term->key_down, "\033OB"))
-        tw_taddseq(term, "\033OB", TW_KEY_DOWN);
+        twt_addseq(term, "\033OB", TWT_KEY_DOWN);
     if ((term->key_right == NULL) || strcmp(term->key_right, "\033OC"))
-        tw_taddseq(term, "\033OC", TW_KEY_RIGHT);
+        twt_addseq(term, "\033OC", TWT_KEY_RIGHT);
     if ((term->key_left == NULL) || strcmp(term->key_left, "\033OD"))
-        tw_taddseq(term, "\033OD", TW_KEY_LEFT);
+        twt_addseq(term, "\033OD", TWT_KEY_LEFT);
 
     if ((term->key_ppage == NULL) || strcmp(term->key_ppage, "\033[I"))
-        tw_taddseq(term, "\033[I", TW_KEY_PPAGE);
+        twt_addseq(term, "\033[I", TWT_KEY_PPAGE);
     if ((term->key_npage == NULL) || strcmp(term->key_npage, "\033[G"))
-        tw_taddseq(term, "\033[G", TW_KEY_NPAGE);
+        twt_addseq(term, "\033[G", TWT_KEY_NPAGE);
     if ((term->key_ppage == NULL) || strcmp(term->key_ppage, "\033[5~"))
-        tw_taddseq(term, "\033[5~", TW_KEY_PPAGE);
+        twt_addseq(term, "\033[5~", TWT_KEY_PPAGE);
     if ((term->key_npage == NULL) || strcmp(term->key_npage, "\033[6~"))
-        tw_taddseq(term, "\033[6~", TW_KEY_NPAGE);
+        twt_addseq(term, "\033[6~", TWT_KEY_NPAGE);
 
     if ((term->key_end == NULL) || strcmp(term->key_end, "\033[F"))
-        tw_taddseq(term, "\033[F", TW_KEY_END);
+        twt_addseq(term, "\033[F", TWT_KEY_END);
     if ((term->key_home == NULL) || strcmp(term->key_home, "\033[H"))
-        tw_taddseq(term, "\033[H", TW_KEY_HOME);
+        twt_addseq(term, "\033[H", TWT_KEY_HOME);
     if ((term->key_end == NULL) || strcmp(term->key_end, "\033[K"))
-        tw_taddseq(term, "\033[K", TW_KEY_END);
+        twt_addseq(term, "\033[K", TWT_KEY_END);
     if ((term->key_home == NULL) || strcmp(term->key_home, "\033[1~"))
-        tw_taddseq(term, "\033[1~", TW_KEY_HOME);
+        twt_addseq(term, "\033[1~", TWT_KEY_HOME);
     if ((term->key_end == NULL) || strcmp(term->key_end, "\033[4~"))
-        tw_taddseq(term, "\033[4~", TW_KEY_END);
+        twt_addseq(term, "\033[4~", TWT_KEY_END);
     if ((term->key_dc == NULL) || strcmp(term->key_dc, "\033[3~"))
-        tw_taddseq(term, "\033[3~", TW_KEY_DC);
+        twt_addseq(term, "\033[3~", TWT_KEY_DC);
 
     if ((term->key_f1 == NULL) || strcmp(term->key_f1, "\033OP"))
-        tw_taddseq(term, "\033OP", TW_KEY_F1);
+        twt_addseq(term, "\033OP", TWT_KEY_F1);
     if ((term->key_f2 == NULL) || strcmp(term->key_f2, "\033OQ"))
-        tw_taddseq(term, "\033OQ", TW_KEY_F2);
+        twt_addseq(term, "\033OQ", TWT_KEY_F2);
     if ((term->key_f3 == NULL) || strcmp(term->key_f3, "\033OR"))
-        tw_taddseq(term, "\033OR", TW_KEY_F3);
+        twt_addseq(term, "\033OR", TWT_KEY_F3);
     if ((term->key_f4 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OS", TW_KEY_F4);
+        twt_addseq(term, "\033OS", TWT_KEY_F4);
     if ((term->key_f5 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OT", TW_KEY_F5);
+        twt_addseq(term, "\033OT", TWT_KEY_F5);
     if ((term->key_f6 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OU", TW_KEY_F6);
+        twt_addseq(term, "\033OU", TWT_KEY_F6);
     if ((term->key_f7 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OV", TW_KEY_F7);
+        twt_addseq(term, "\033OV", TWT_KEY_F7);
     if ((term->key_f8 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OW", TW_KEY_F8);
+        twt_addseq(term, "\033OW", TWT_KEY_F8);
     if ((term->key_f9 == NULL) || strcmp(term->key_f4, "\033OS"))
-        tw_taddseq(term, "\033OX", TW_KEY_F9);
+        twt_addseq(term, "\033OX", TWT_KEY_F9);
 
     /*
      * FreeBSD xterm fix 
      */
     if ((term->key_home == NULL) || strcmp(term->key_home, "\033OH"))
-        tw_taddseq(term, "\033OH", TW_KEY_HOME);
+        twt_addseq(term, "\033OH", TWT_KEY_HOME);
     if ((term->key_end == NULL) || strcmp(term->key_end, "\033OF"))
-        tw_taddseq(term, "\033OF", TW_KEY_END);       /* ctwm */
+        twt_addseq(term, "\033OF", TWT_KEY_END);       /* ctwm */
 
     /*
      * Coherent and MIPS xterm 
      */
     if ((term->key_end == NULL) || strcmp(term->key_end, "\033[\310"))
-        tw_taddseq(term, "\033[\310", TW_KEY_END);
+        twt_addseq(term, "\033[\310", TWT_KEY_END);
     if ((term->key_ic == NULL) || strcmp(term->key_ic, "\033[2~"))
-        tw_taddseq(term, "\033[2~", TW_KEY_IC);
+        twt_addseq(term, "\033[2~", TWT_KEY_IC);
     if ((term->key_f1 == NULL) || strcmp(term->key_f1, "\033[11~"))
-        tw_taddseq(term, "\033[11~", TW_KEY_F1);
+        twt_addseq(term, "\033[11~", TWT_KEY_F1);
     if ((term->key_f2 == NULL) || strcmp(term->key_f2, "\033[12~"))
-        tw_taddseq(term, "\033[12~", TW_KEY_F2);
+        twt_addseq(term, "\033[12~", TWT_KEY_F2);
     if ((term->key_f3 == NULL) || strcmp(term->key_f3, "\033[13~"))
-        tw_taddseq(term, "\033[13~", TW_KEY_F3);
+        twt_addseq(term, "\033[13~", TWT_KEY_F3);
     if ((term->key_f4 == NULL) || strcmp(term->key_f4, "\033[14~"))
-        tw_taddseq(term, "\033[14~", TW_KEY_F4);
+        twt_addseq(term, "\033[14~", TWT_KEY_F4);
     if ((term->key_f5 == NULL) || strcmp(term->key_f5, "\033[15~"))
-        tw_taddseq(term, "\033[15~", TW_KEY_F5);
+        twt_addseq(term, "\033[15~", TWT_KEY_F5);
     if ((term->key_f6 == NULL) || strcmp(term->key_f6, "\033[17~"))
-        tw_taddseq(term, "\033[17~", TW_KEY_F6);
+        twt_addseq(term, "\033[17~", TWT_KEY_F6);
     if ((term->key_f7 == NULL) || strcmp(term->key_f7, "\033[18~"))
-        tw_taddseq(term, "\033[18~", TW_KEY_F7);
+        twt_addseq(term, "\033[18~", TWT_KEY_F7);
     if ((term->key_f8 == NULL) || strcmp(term->key_f8, "\033[19~"))
-        tw_taddseq(term, "\033[19~", TW_KEY_F8);
+        twt_addseq(term, "\033[19~", TWT_KEY_F8);
     if ((term->key_f9 == NULL) || strcmp(term->key_f9, "\033[20~"))
-        tw_taddseq(term, "\033[20~", TW_KEY_F9);
+        twt_addseq(term, "\033[20~", TWT_KEY_F9);
     if ((term->key_f10 == NULL) || strcmp(term->key_f10, "\033[21~"))
-        tw_taddseq(term, "\033[21~", TW_KEY_F10);
+        twt_addseq(term, "\033[21~", TWT_KEY_F10);
     if ((term->key_f11 == NULL) || strcmp(term->key_f11, "\033[23~"))
-        tw_taddseq(term, "\033[23~", TW_KEY_F11);
+        twt_addseq(term, "\033[23~", TWT_KEY_F11);
     if ((term->key_f12 == NULL) || strcmp(term->key_f12, "\033[24~"))
-        tw_taddseq(term, "\033[24~", TW_KEY_F12);
+        twt_addseq(term, "\033[24~", TWT_KEY_F12);
 }

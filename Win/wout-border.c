@@ -1,41 +1,41 @@
 #include "twintk.h"
 
-void tw_wouter_border(tw_win_t * win)
+void tww_outer_border(tw_win_t * win)
 {
     int c, c2, l, ul = 201, up = 205, ur = 187, ri = 186, ll = 200, lo =
         205, lr = 188, le = 186;
     int original_mode;
     tw_image_t *image = &(win->image);
 
-    TW_WSYNC_COLORS(win);
-    tw_wsync_modes(win);
-    original_mode = TW_TCUR_MODES(win->terminal);
+    TWW_SYNC_COLORS(win);
+    tww_sync_modes(win);
+    original_mode = TWT_CUR_MODES(win->terminal);
 
     /*
      * Set border characters 
      */
-    if (!TW_WNO_ACS(win))
+    if (!TWW_NO_ACS(win))
     {
-        ul = TW_ACS_ULCORNER(win->terminal);
-        up = TW_ACS_HLINE(win->terminal);
-        ur = TW_ACS_URCORNER(win->terminal);
-        ri = TW_ACS_VLINE(win->terminal);
-        lr = TW_ACS_LRCORNER(win->terminal);
-        lo = TW_ACS_HLINE(win->terminal);
-        ll = TW_ACS_LLCORNER(win->terminal);
-        le = TW_ACS_VLINE(win->terminal);
-        if (TW_THAS_ACS(win->terminal))
-            tw_tset_modes(win->terminal, TW_MODE_ACS | original_mode);
+        ul = TWT_ACS_ULCORNER(win->terminal);
+        up = TWT_ACS_HLINE(win->terminal);
+        ur = TWT_ACS_URCORNER(win->terminal);
+        ri = TWT_ACS_VLINE(win->terminal);
+        lr = TWT_ACS_LRCORNER(win->terminal);
+        lo = TWT_ACS_HLINE(win->terminal);
+        ll = TWT_ACS_LLCORNER(win->terminal);
+        le = TWT_ACS_VLINE(win->terminal);
+        if (TWT_HAS_ACS(win->terminal))
+            twt_set_modes(win->terminal, TWC_MODE_ACS | original_mode);
     } else
     {
-        ul = TW_BORDER_UPPER_LEFT(&image->border);
-        up = TW_BORDER_UPPER(&image->border);
-        ur = TW_BORDER_UPPER_RIGHT(&image->border);
-        ri = TW_BORDER_RIGHT(&image->border);
-        lr = TW_BORDER_LOWER_RIGHT(&image->border);
-        lo = TW_BORDER_LOWER(&image->border);
-        ll = TW_BORDER_LOWER_LEFT(&image->border);
-        le = TW_BORDER_LEFT(&image->border);
+        ul = TWC_BORDER_UPPER_LEFT(&image->border);
+        up = TWC_BORDER_UPPER(&image->border);
+        ur = TWC_BORDER_UPPER_RIGHT(&image->border);
+        ri = TWC_BORDER_RIGHT(&image->border);
+        lr = TWC_BORDER_LOWER_RIGHT(&image->border);
+        lo = TWC_BORDER_LOWER(&image->border);
+        ll = TWC_BORDER_LOWER_LEFT(&image->border);
+        le = TWC_BORDER_LEFT(&image->border);
     }
 
     /*
@@ -45,31 +45,31 @@ void tw_wouter_border(tw_win_t * win)
     {
         if (win->screen_col > 0)
         {
-            tw_tmove_to(win->terminal, win->screen_line - 1, win->screen_col - 1);
-            tw_tputc(win->terminal, ul);
+            twt_move_to(win->terminal, win->screen_line - 1, win->screen_col - 1);
+            twt_putc(win->terminal, ul);
         } else
-            tw_tmove_to(win->terminal, win->screen_line - 1, 0);
+            twt_move_to(win->terminal, win->screen_line - 1, 0);
         for (c = 0; c < win->view_cols; ++c)
-            tw_tputc(win->terminal, up);
-        if (win->screen_col + TW_WCOLS(win) < TW_TCOLS(win->terminal))
-            tw_tputc(win->terminal, ur);
+            twt_putc(win->terminal, up);
+        if (win->screen_col + TWW_COLS(win) < TWT_COLS(win->terminal))
+            twt_putc(win->terminal, ur);
     }
 
     /*
      * Left border 
      */
     c = win->screen_col - 1;
-    c2 = win->screen_col + TW_WCOLS(win);
+    c2 = win->screen_col + TWW_COLS(win);
     if (c >= 0)
     {
-        for (l = 0; l < TW_WLINES(win); ++l)
+        for (l = 0; l < TWW_LINES(win); ++l)
         {
-            tw_tmove_to(win->terminal, win->screen_line + l, c);
-            tw_tputc(win->terminal, le);
-            if (c2 < TW_TCOLS(win->terminal))
+            twt_move_to(win->terminal, win->screen_line + l, c);
+            twt_putc(win->terminal, le);
+            if (c2 < TWT_COLS(win->terminal))
             {
-                tw_tmove_to(win->terminal, win->screen_line + l, c2);
-                tw_tputc(win->terminal, ri);
+                twt_move_to(win->terminal, win->screen_line + l, c2);
+                twt_putc(win->terminal, ri);
             }
         }
     }
@@ -77,9 +77,9 @@ void tw_wouter_border(tw_win_t * win)
     /*
      * Right border 
      */
-    if (c < TW_TCOLS(win->terminal))
+    if (c < TWT_COLS(win->terminal))
     {
-        for (l = 0; l < TW_WLINES(win); ++l)
+        for (l = 0; l < TWW_LINES(win); ++l)
         {
         }
     }
@@ -87,20 +87,20 @@ void tw_wouter_border(tw_win_t * win)
     /*
      * Bottom border 
      */
-    if (win->screen_line + TW_WLINES(win) < TW_TLINES(win->terminal) - 1)
+    if (win->screen_line + TWW_LINES(win) < TWT_LINES(win->terminal) - 1)
     {
         if (win->screen_col > 0)
         {
-            tw_tmove_to(win->terminal, win->screen_line + TW_WLINES(win),
+            twt_move_to(win->terminal, win->screen_line + TWW_LINES(win),
                 win->screen_col - 1);
-            tw_tputc(win->terminal, ll);
+            twt_putc(win->terminal, ll);
         } else
-            tw_tmove_to(win->terminal, win->screen_line + TW_WLINES(win), 0);
+            twt_move_to(win->terminal, win->screen_line + TWW_LINES(win), 0);
         for (c = 0; c < win->view_cols; ++c)
-            tw_tputc(win->terminal, lo);
-        if (win->screen_col + TW_WCOLS(win) < TW_TCOLS(win->terminal))
-            tw_tputc(win->terminal, lr);
+            twt_putc(win->terminal, lo);
+        if (win->screen_col + TWW_COLS(win) < TWT_COLS(win->terminal))
+            twt_putc(win->terminal, lr);
     }
 
-    tw_tset_modes(win->terminal, original_mode);
+    twt_set_modes(win->terminal, original_mode);
 }

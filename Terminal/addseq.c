@@ -12,20 +12,20 @@
 #include <xtend/string.h>       // xt_strviscpy()
 #include "twintk-term.h"
 
-int tw_st_add_seq(tw_sequ_t seq_table[], char new_str[], int value, int max_seq)
+int tw_st_add_seq(twt_sequ_t seq_table[], char new_str[], int value, int max_seq)
 {
     int s, c, diff = 1;
     static int count = 0;
     unsigned char temp[128];
 
     if (new_str == NULL)
-        return (TW_NULL_SEQ_STR);
+        return (TWT_NULL_SEQ_STR);
 
     /*
      * Room left in array? 
      */
     if (count == max_seq)
-        return (TW_SEQ_TABLE_FULL);
+        return (TWT_SEQ_TABLE_FULL);
 
     /*
      * Mark current end of array for the loop that follows 
@@ -65,5 +65,5 @@ int tw_st_add_seq(tw_sequ_t seq_table[], char new_str[], int value, int max_seq)
      * fprintf(stderr,"tw_st_add_seq(): Warning: Sequence %s, key %d collided with existing key %d.\n",
      * new_str, value, seq_table[s].value);
      */
-    return (TW_SEQ_COLLISION);     /* Diff == 0 (collision) */
+    return (TWT_SEQ_COLLISION);     /* Diff == 0 (collision) */
 }

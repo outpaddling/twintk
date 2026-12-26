@@ -1,11 +1,11 @@
 #include "twintk.h"
 
-void tw_whome_win(tw_win_t * win)
+void tww_home_win(tw_win_t * win)
 {
     if ((win->screen_line == 0) && (win->screen_col == 0))
     {
-	tw_thome(win->terminal);
-	TW_IHOME(&win->image);
+	twt_home(win->terminal);
+	TWI_HOME(&win->image);
     } else
-	tw_wmove_to(win, 0, 0);
+	tww_move_to(win, 0, 0);
 }

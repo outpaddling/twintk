@@ -1,19 +1,19 @@
 #include "twintk.h"
 
-int tw_wdump_win(tw_win_t * win, char *filename)
+int tww_dump_win(tw_win_t * win, char *filename)
 {
     FILE *fp;
     int line, col;
 
     fp = fopen(filename, "w");
     if (fp == NULL)
-	return TW_FAILURE;
-    for (line = 0; line < TW_WLINES(win); ++line)
+	return TWC_FAILURE;
+    for (line = 0; line < TWW_LINES(win); ++line)
     {
-	for (col = 0; col < TW_WCOLS(win); ++col)
-	    putc(TW_WCHAR(win, line, col), fp);
+	for (col = 0; col < TWW_COLS(win); ++col)
+	    putc(TWW_CHAR(win, line, col), fp);
 	putc('\n', fp);
     }
     fclose(fp);
-    return TW_SUCCESS;
+    return TWC_SUCCESS;
 }

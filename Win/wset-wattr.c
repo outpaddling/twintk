@@ -5,7 +5,7 @@
  */
 
 void
-tw_wset_attr(tw_win_t * win, int normal_mode, int normal_fg, int normal_bg,
+tww_set_attr(tw_win_t * win, int normal_mode, int normal_fg, int normal_bg,
     int highlight_mode, int highlight_fg, int highlight_bg)
 {
     win->normal.mode = normal_mode;

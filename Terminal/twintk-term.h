@@ -29,20 +29,20 @@ extern "C" {
 #include "twintk-image.h"    /* Includes term.h and termios.h */
 #include "twintk-mouse.h"
 
-enum { TW_C_IFLAG, TW_C_OFLAG, TW_C_CFLAG, TW_C_LFLAG, TW_C_LINE };
+enum { TWT_C_IFLAG, TWT_C_OFLAG, TWT_C_CFLAG, TWT_C_LFLAG, TWT_C_LINE };
 
 /*****************/
 /* General stuff */
 
-#define TW_TERMINFO_DIR    "share/twintk/terminfo"
+#define TWT_TERMINFO_DIR    "share/twintk/terminfo"
 
-#define TW_STACK_SIZE       40
+#define TWT_STACK_SIZE       40
 
-#define TW_NPUSH(x)    if (stack_index < TW_STACK_SIZE)\
+#define TWT_NPUSH(x)    if (stack_index < TWT_STACK_SIZE)\
 			stack[stack_index++].num = (x);
 
-#define TW_NPOP()  ((stack_index > 0) ? stack[--stack_index].num : 0)
-#define TW_SPOP()  ((stack_index > 0) ? stack[--stack_index].str : (char *) 0)
+#define TWT_NPOP()  ((stack_index > 0) ? stack[--stack_index].num : 0)
+#define TWT_SPOP()  ((stack_index > 0) ? stack[--stack_index].str : (char *) 0)
 
 typedef union
 {
@@ -51,22 +51,22 @@ typedef union
 }       tw_stack_frame_t;
 
 /* Control chars that are modified on output in OPOST mode */
-#define TW_EOT '\004'
-#define TW_TAB '\t'
-#define TW_NL  '\n'
-#define TW_DLE '\020'
-#define TW_ESC '\033'
+#define TWT_EOT '\004'
+#define TWT_TAB '\t'
+#define TWT_NL  '\n'
+#define TWT_DLE '\020'
+#define TWT_ESC '\033'
 
 /******************/
 /* Terminfo stuff */
 
-#define TW_ENV             NULL
+#define TWT_ENV             NULL
 
-#define TW_TBUFF_SIZE      4096
-#define TW_MAX_TERM_NAME   40
+#define TWT_BUFF_SIZE      4096
+#define TWT_TERM_NAME_MAX   40
 
-#define TW_TERM_MAGIC      0432
-#define TW_NAME_SIZE       128
+#define TWT_TERM_MAGIC      0432
+#define TWT_NAME_SIZE       128
 
 /* Terminfo binary header */
 struct tinfo_header
@@ -79,114 +79,111 @@ struct tinfo_header
     short   str_size;           /* Size of string table                 */
 };
 
-#define TW_SWAP(x)     ( (x<<8) | ((unsigned short)x >> 8 ))
-#define TW_ODD(x)      ( (x) % 2 )
-
 /***************************************/
 /* Portable alternate character macros */
 
-#define TW_ACS_MISSING         0x100   /* Bit 8 is flag for missing ACS codes */
+#define TWT_ACS_MISSING         0x100   /* Bit 8 is flag for missing ACS codes */
 
-#define TW_ACS_ULCORNER(term) ((term)->acs_map['l'])  /* upper left corner */
-#define TW_ACS_LLCORNER(term) ((term)->acs_map['m'])  /* lower left corner */
-#define TW_ACS_URCORNER(term) ((term)->acs_map['k'])  /* upper right corner */
-#define TW_ACS_LRCORNER(term) ((term)->acs_map['j'])  /* lower right corner */
-#define TW_ACS_RTEE(term)     ((term)->acs_map['u'])  /* right tee */
-#define TW_ACS_LTEE(term)     ((term)->acs_map['t'])  /* left tee */
-#define TW_ACS_BTEE(term)     ((term)->acs_map['v'])  /* bottom tee */
-#define TW_ACS_TTEE(term)     ((term)->acs_map['w'])  /* top tee */
-#define TW_ACS_HLINE(term)    ((term)->acs_map['q'])  /* horizontal line */
-#define TW_ACS_VLINE(term)    ((term)->acs_map['x'])  /* vertical line */
-#define TW_ACS_PLUS(term)     ((term)->acs_map['n'])  /* plus */
-#define TW_ACS_S1(term)       ((term)->acs_map['o'])  /* scan line 1 */
-#define TW_ACS_S9(term)       ((term)->acs_map['s'])  /* scan line 9 */
-#define TW_ACS_DIAMOND(term)  ((term)->acs_map['`'])  /* diamond */
-#define TW_ACS_CKBOARD(term)  ((term)->acs_map['a'])  /* checker board (stipple) */
-#define TW_ACS_DEGREE(term)   ((term)->acs_map['f'])  /* degree symbol */
-#define TW_ACS_PLMINUS(term)  ((term)->acs_map['g'])  /* plus/minus */
-#define TW_ACS_BULLET(term)   ((term)->acs_map['~'])  /* bullet */
-#define TW_ACS_LARROW(term)   ((term)->acs_map[','])  /* arrow pointing left */
-#define TW_ACS_RARROW(term)   ((term)->acs_map['+'])  /* arrow pointing right */
-#define TW_ACS_DARROW(term)   ((term)->acs_map['.'])  /* arrow pointing down */
-#define TW_ACS_UARROW(term)   ((term)->acs_map['-'])  /* arrow pointing up */
-#define TW_ACS_BOARD(term)    ((term)->acs_map['h'])  /* board of squares */
-#define TW_ACS_LANTERN(term)  ((term)->acs_map['i'])  /* lantern symbol */
-#define TW_ACS_BLOCK(term)    ((term)->acs_map['0'])  /* solid square block */
+#define TWT_ACS_ULCORNER(term) ((term)->acs_map['l'])  /* upper left corner */
+#define TWT_ACS_LLCORNER(term) ((term)->acs_map['m'])  /* lower left corner */
+#define TWT_ACS_URCORNER(term) ((term)->acs_map['k'])  /* upper right corner */
+#define TWT_ACS_LRCORNER(term) ((term)->acs_map['j'])  /* lower right corner */
+#define TWT_ACS_RTEE(term)     ((term)->acs_map['u'])  /* right tee */
+#define TWT_ACS_LTEE(term)     ((term)->acs_map['t'])  /* left tee */
+#define TWT_ACS_BTEE(term)     ((term)->acs_map['v'])  /* bottom tee */
+#define TWT_ACS_TTEE(term)     ((term)->acs_map['w'])  /* top tee */
+#define TWT_ACS_HLINE(term)    ((term)->acs_map['q'])  /* horizontal line */
+#define TWT_ACS_VLINE(term)    ((term)->acs_map['x'])  /* vertical line */
+#define TWT_ACS_PLUS(term)     ((term)->acs_map['n'])  /* plus */
+#define TWT_ACS_S1(term)       ((term)->acs_map['o'])  /* scan line 1 */
+#define TWT_ACS_S9(term)       ((term)->acs_map['s'])  /* scan line 9 */
+#define TWT_ACS_DIAMOND(term)  ((term)->acs_map['`'])  /* diamond */
+#define TWT_ACS_CKBOARD(term)  ((term)->acs_map['a'])  /* checker board (stipple) */
+#define TWT_ACS_DEGREE(term)   ((term)->acs_map['f'])  /* degree symbol */
+#define TWT_ACS_PLMINUS(term)  ((term)->acs_map['g'])  /* plus/minus */
+#define TWT_ACS_BULLET(term)   ((term)->acs_map['~'])  /* bullet */
+#define TWT_ACS_LARROW(term)   ((term)->acs_map[','])  /* arrow pointing left */
+#define TWT_ACS_RARROW(term)   ((term)->acs_map['+'])  /* arrow pointing right */
+#define TWT_ACS_DARROW(term)   ((term)->acs_map['.'])  /* arrow pointing down */
+#define TWT_ACS_UARROW(term)   ((term)->acs_map['-'])  /* arrow pointing up */
+#define TWT_ACS_BOARD(term)    ((term)->acs_map['h'])  /* board of squares */
+#define TWT_ACS_LANTERN(term)  ((term)->acs_map['i'])  /* lantern symbol */
+#define TWT_ACS_BLOCK(term)    ((term)->acs_map['0'])  /* solid square block */
 
 
 /******************************/
 /* Sequences for keys, screen */
 
-#define TW_SEQ_LEN         64      /* Sequence strings are strduped(), so this
+#define TWT_SEQ_LEN         64      /* Sequence strings are strduped(), so this
 				   can be way bigger than necessary */
-#define TW_INITIAL_KEYS    256     /* Start count for term->max_keys */
-#define TW_MORE_KEYS       32      /* Increment for expanding term->max_keys */
-#define TW_UNDEFINED_KEY   -2
-#define TW_SEQ_TOO_LONG    -3
+#define TWT_INITIAL_KEYS    256     /* Start count for term->max_keys */
+#define TWT_MORE_KEYS       32      /* Increment for expanding term->max_keys */
+#define TWT_UNDEFINED_KEY   -2
+#define TWT_SEQ_TOO_LONG    -3
 
 /* tw_st_add_seq() errors */
-#define TW_SEQ_TABLE_FULL  -1
-#define TW_NULL_SEQ_STR    -2
-#define TW_SEQ_COLLISION   -3
+#define TWT_SEQ_TABLE_FULL  -1
+#define TWT_NULL_SEQ_STR    -2
+#define TWT_SEQ_COLLISION   -3
 
 /* DEC vt200/xterm mouse stuff */
-#define TW_X10_MOUSE           9
-#define TW_NORMAL_MOUSE        1000
-#define TW_HIGHLIGHT_MOUSE     1001
-#define TW_CELL_MOTION_MOUSE   1002
-#define TW_ALL_MOTION_MOUSE    1003
+#define TWT_X10_MOUSE           9
+#define TWT_NORMAL_MOUSE        1000
+#define TWT_HIGHLIGHT_MOUSE     1001
+#define TWT_CELL_MOTION_MOUSE   1002
+#define TWT_ALL_MOTION_MOUSE    1003
 
-/* tw_init_term flags */
-#define MOUSE_ON    0x0001
+/* twt_init_term flags */
+#define TWT_MOUSE_ON    0x0001
 
-#define TW_TERMINFO_MOUSE_ON(t,m) /* DECSET with parm */\
+#define TWT_TERMINFO_MOUSE_ON(t,m) /* DECSET with parm */\
     {\
 	if ( (t)->get_mouse != NULL )\
 	{\
-	    tw_traw_print(t,tw_tparm((t)->get_mouse,m);\
+	    twt_raw_print(t,twt_parm((t)->get_mouse,m);\
 	}\
     }
 
-#define TW_TERMINFO_MOUSE_OFF(t)\
+#define TWT_TERMINFO_MOUSE_OFF(t)\
     if ( (t)->get_mouse != NULL )\
-	tw_traw_print(t,"\033[?1000l")  /* DECRST with parm 1000  */
+	twt_raw_print(t,"\033[?1000l")  /* DECRST with parm 1000  */
 
-#define TW_GET_TERMINFO_MOUSE_POS(t,row,col)\
-	    col = tw_tgetc(t) - 33,\
-	    row = tw_tgetc(t) - 33
+#define TWT_GET_TERMINFO_MOUSE_POS(t,row,col)\
+	    col = twt_getc(t) - 33,\
+	    row = twt_getc(t) - 33
 
 /* Sequence table entries */
 typedef struct
 {   
     int     value;
     char    *string;
-}   tw_sequ_t;
+}   twt_sequ_t;
 
 /* Event values */
-#define TW_KEY_PRESS       0X0001
-#define TW_KEY_RELEASE     0X0002
+#define TWT_KEY_PRESS       0X0001
+#define TWT_KEY_RELEASE     0X0002
 
-#define TW_BUTTON1_PRESS   0X0004
-#define TW_BUTTON2_PRESS   0X0008
-#define TW_BUTTON3_PRESS   0X0010
-#define TW_BUTTON_PRESS    (TW_BUTTON1_PRESS|TW_BUTTON2_PRESS|TW_BUTTON3_PRESS)
+#define TWT_BUTTON1_PRESS   0X0004
+#define TWT_BUTTON2_PRESS   0X0008
+#define TWT_BUTTON3_PRESS   0X0010
+#define TWT_BUTTON_PRESS    (TWT_BUTTON1_PRESS|TWT_BUTTON2_PRESS|TWT_BUTTON3_PRESS)
 
-/* Button release x should be (button press x) << 3 for tw_tgetevent */
-#define TW_BUTTON1_RELEASE 0X0020
-#define TW_BUTTON2_RELEASE 0X0040
-#define TW_BUTTON3_RELEASE 0X0080
-#define TW_BUTTON_RELEASE  (TW_BUTTON1_RELEASE|TW_BUTTON2_RELEASE|TW_BUTTON3_RELEASE)
+/* Button release x should be (button press x) << 3 for twt_getevent */
+#define TWT_BUTTON1_RELEASE 0X0020
+#define TWT_BUTTON2_RELEASE 0X0040
+#define TWT_BUTTON3_RELEASE 0X0080
+#define TWT_BUTTON_RELEASE  (TWT_BUTTON1_RELEASE|TWT_BUTTON2_RELEASE|TWT_BUTTON3_RELEASE)
 
-#define TW_MOTION          0X0100
-#define TW_BUTTON1_MOTION  (TW_BUTTON1_PRESS|TW_MOTION)
-#define TW_BUTTON2_MOTION  (TW_BUTTON2_PRESS|TW_MOTION)
-#define TW_BUTTON3_MOTION  (TW_BUTTON3_PRESS|TW_MOTION)
-#define TW_BUTTON_MOTION   (TW_BUTTON_PRESS|TW_MOTION)
+#define TWT_MOTION          0X0100
+#define TWT_BUTTON1_MOTION  (TWT_BUTTON1_PRESS|TWT_MOTION)
+#define TWT_BUTTON2_MOTION  (TWT_BUTTON2_PRESS|TWT_MOTION)
+#define TWT_BUTTON3_MOTION  (TWT_BUTTON3_PRESS|TWT_MOTION)
+#define TWT_BUTTON_MOTION   (TWT_BUTTON_PRESS|TWT_MOTION)
 
 /* button_status values */
-#define TW_BUTTON_DOWN     0
-#define TW_BUTTON_UP       1
-#define TW_BUTTON_UNKNOWN  -1
+#define TWT_BUTTON_DOWN     0
+#define TWT_BUTTON_UP       1
+#define TWT_BUTTON_UNKNOWN  -1
 
 typedef int tw_event_category_t;
 
@@ -197,187 +194,187 @@ typedef struct
     short       value;
     char        mouse_line;
     char        mouse_col;
-    char        seq[TW_SEQ_LEN+1];
-}   tw_event_t;
+    char        seq[TWT_SEQ_LEN+1];
+}   twt_event_t;
 
-#define TW_EVENT_INIT  {0,-1,0,0,0,""}
+#define TWT_EVENT_INIT  {0,-1,0,0,0,""}
 
 typedef enum
 {
-    TW_KEY_BACKSPACE = 256,
-    TW_KEY_CATAB = 257,
-    TW_KEY_CLEAR = 258,
-    TW_KEY_CTAB = 259,
-    TW_KEY_DC = 260,
-    TW_KEY_DL = 261,
-    TW_KEY_DOWN = 262,
-    TW_KEY_EIC = 263,
-    TW_KEY_EOL = 264,
-    TW_KEY_EOS = 265,
-    TW_KEY_F0 = 266,
-    TW_KEY_F1 = 267,
-    TW_KEY_F10 = 268,
-    TW_KEY_F2 = 269,
-    TW_KEY_F3 = 270,
-    TW_KEY_F4 = 271,
-    TW_KEY_F5 = 272,
-    TW_KEY_F6 = 273,
-    TW_KEY_F7 = 274,
-    TW_KEY_F8 = 275,
-    TW_KEY_F9 = 276,
-    TW_KEY_HOME = 277,
-    TW_KEY_IC = 278,
-    TW_KEY_IL = 279,
-    TW_KEY_LEFT = 280,
-    TW_KEY_LL = 281,
-    TW_KEY_NPAGE = 282,
-    TW_KEY_PPAGE = 283,
-    TW_KEY_RIGHT = 284,
-    TW_KEY_SF = 285,
-    TW_KEY_SR = 286,
-    TW_KEY_STAB = 287,
-    TW_KEY_UP = 288,
-    TW_PKEY_KEY = 289,
-    TW_PKEY_LOCAL = 290,
-    TW_PKEY_XMIT = 291,
-    TW_KEY_A1 = 292,
-    TW_KEY_A3 = 293,
-    TW_KEY_B2 = 294,
-    TW_KEY_C1 = 295,
-    TW_KEY_C3 = 296,
-    TW_KEY_BTAB = 297,
-    TW_KEY_BEG = 298,
-    TW_KEY_CANCEL = 299,
-    TW_KEY_CLOSE = 300,
-    TW_KEY_COMMAND = 301,
-    TW_KEY_COPY = 302,
-    TW_KEY_CREATE = 303,
-    TW_KEY_END = 304,
-    TW_KEY_ENTER = 305,
-    TW_KEY_EXIT = 306,
-    TW_KEY_FIND = 307,
-    TW_KEY_HELP = 308,
-    TW_KEY_MARK = 309,
-    TW_KEY_MESSAGE = 310,
-    TW_KEY_MOVE = 311,
-    TW_KEY_NEXT = 312,
-    TW_KEY_OPEN = 313,
-    TW_KEY_OPTIONS = 314,
-    TW_KEY_PREVIOUS = 315,
-    TW_KEY_PRINT = 316,
-    TW_KEY_REDO = 317,
-    TW_KEY_REFERENCE = 318,
-    TW_KEY_REFRESH = 319,
-    TW_KEY_REPLACE = 320,
-    TW_KEY_RESTART = 321,
-    TW_KEY_RESUME = 322,
-    TW_KEY_SAVE = 323,
-    TW_KEY_SUSPEND = 324,
-    TW_KEY_UNDO = 325,
-    TW_KEY_SBEG = 326,
-    TW_KEY_SCANCEL = 327,
-    TW_KEY_SCOMMAND = 328,
-    TW_KEY_SCOPY = 329,
-    TW_KEY_SCREATE = 330,
-    TW_KEY_SDC = 331,
-    TW_KEY_SDL = 332,
-    TW_KEY_SELECT = 333,
-    TW_KEY_SEND = 334,
-    TW_KEY_SEOL = 335,
-    TW_KEY_SEXIT = 336,
-    TW_KEY_SFIND = 337,
-    TW_KEY_SHELP = 338,
-    TW_KEY_SHOME = 339,
-    TW_KEY_SIC = 340,
-    TW_KEY_SLEFT = 341,
-    TW_KEY_SMESSAGE = 342,
-    TW_KEY_SMOVE = 343,
-    TW_KEY_SNEXT = 344,
-    TW_KEY_SOPTIONS = 345,
-    TW_KEY_SPREVIOUS = 346,
-    TW_KEY_SPRINT = 347,
-    TW_KEY_SREDO = 348,
-    TW_KEY_SREPLACE = 349,
-    TW_KEY_SRIGHT = 350,
-    TW_KEY_SRSUME = 351,
-    TW_KEY_SSAVE = 352,
-    TW_KEY_SSUSPEND = 353,
-    TW_KEY_SUNDO = 354,
-    TW_KEY_F11 = 355,
-    TW_KEY_F12 = 356,
-    TW_KEY_F13 = 357,
-    TW_KEY_F14 = 358,
-    TW_KEY_F15 = 359,
-    TW_KEY_F16 = 360,
-    TW_KEY_F17 = 361,
-    TW_KEY_F18 = 362,
-    TW_KEY_F19 = 363,
-    TW_KEY_F20 = 364,
-    TW_KEY_F21 = 365,
-    TW_KEY_F22 = 366,
-    TW_KEY_F23 = 367,
-    TW_KEY_F24 = 368,
-    TW_KEY_F25 = 369,
-    TW_KEY_F26 = 370,
-    TW_KEY_F27 = 371,
-    TW_KEY_F28 = 372,
-    TW_KEY_F29 = 373,
-    TW_KEY_F30 = 374,
-    TW_KEY_F31 = 375,
-    TW_KEY_F32 = 376,
-    TW_KEY_F33 = 377,
-    TW_KEY_F34 = 378,
-    TW_KEY_F35 = 379,
-    TW_KEY_F36 = 380,
-    TW_KEY_F37 = 381,
-    TW_KEY_F38 = 382,
-    TW_KEY_F39 = 383,
-    TW_KEY_F40 = 384,
-    TW_KEY_F41 = 385,
-    TW_KEY_F42 = 386,
-    TW_KEY_F43 = 387,
-    TW_KEY_F44 = 388,
-    TW_KEY_F45 = 389,
-    TW_KEY_F46 = 390,
-    TW_KEY_F47 = 391,
-    TW_KEY_F48 = 392,
-    TW_KEY_F49 = 393,
-    TW_KEY_F50 = 394,
-    TW_KEY_F51 = 395,
-    TW_KEY_F52 = 396,
-    TW_KEY_F53 = 397,
-    TW_KEY_F54 = 398,
-    TW_KEY_F55 = 399,
-    TW_KEY_F56 = 400,
-    TW_KEY_F57 = 401,
-    TW_KEY_F58 = 402,
-    TW_KEY_F59 = 403,
-    TW_KEY_F60 = 404,
-    TW_KEY_F61 = 405,
-    TW_KEY_F62 = 406,
-    TW_KEY_F63 = 407,
-    TW_KEY_MOUSE = 408    /* Currently an official terminfo cap */
-}   tw_keyseq_t;
+    TWT_KEY_BACKSPACE = 256,
+    TWT_KEY_CATAB = 257,
+    TWT_KEY_CLEAR = 258,
+    TWT_KEY_CTAB = 259,
+    TWT_KEY_DC = 260,
+    TWT_KEY_DL = 261,
+    TWT_KEY_DOWN = 262,
+    TWT_KEY_EIC = 263,
+    TWT_KEY_EOL = 264,
+    TWT_KEY_EOS = 265,
+    TWT_KEY_F0 = 266,
+    TWT_KEY_F1 = 267,
+    TWT_KEY_F10 = 268,
+    TWT_KEY_F2 = 269,
+    TWT_KEY_F3 = 270,
+    TWT_KEY_F4 = 271,
+    TWT_KEY_F5 = 272,
+    TWT_KEY_F6 = 273,
+    TWT_KEY_F7 = 274,
+    TWT_KEY_F8 = 275,
+    TWT_KEY_F9 = 276,
+    TWT_KEY_HOME = 277,
+    TWT_KEY_IC = 278,
+    TWT_KEY_IL = 279,
+    TWT_KEY_LEFT = 280,
+    TWT_KEY_LL = 281,
+    TWT_KEY_NPAGE = 282,
+    TWT_KEY_PPAGE = 283,
+    TWT_KEY_RIGHT = 284,
+    TWT_KEY_SF = 285,
+    TWT_KEY_SR = 286,
+    TWT_KEY_STAB = 287,
+    TWT_KEY_UP = 288,
+    TWT_PKEY_KEY = 289,
+    TWT_PKEY_LOCAL = 290,
+    TWT_PKEY_XMIT = 291,
+    TWT_KEY_A1 = 292,
+    TWT_KEY_A3 = 293,
+    TWT_KEY_B2 = 294,
+    TWT_KEY_C1 = 295,
+    TWT_KEY_C3 = 296,
+    TWT_KEY_BTAB = 297,
+    TWT_KEY_BEG = 298,
+    TWT_KEY_CANCEL = 299,
+    TWT_KEY_CLOSE = 300,
+    TWT_KEY_COMMAND = 301,
+    TWT_KEY_COPY = 302,
+    TWT_KEY_CREATE = 303,
+    TWT_KEY_END = 304,
+    TWT_KEY_ENTER = 305,
+    TWT_KEY_EXIT = 306,
+    TWT_KEY_FIND = 307,
+    TWT_KEY_HELP = 308,
+    TWT_KEY_MARK = 309,
+    TWT_KEY_MESSAGE = 310,
+    TWT_KEY_MOVE = 311,
+    TWT_KEY_NEXT = 312,
+    TWT_KEY_OPEN = 313,
+    TWT_KEY_OPTIONS = 314,
+    TWT_KEY_PREVIOUS = 315,
+    TWT_KEY_PRINT = 316,
+    TWT_KEY_REDO = 317,
+    TWT_KEY_REFERENCE = 318,
+    TWT_KEY_REFRESH = 319,
+    TWT_KEY_REPLACE = 320,
+    TWT_KEY_RESTART = 321,
+    TWT_KEY_RESUME = 322,
+    TWT_KEY_SAVE = 323,
+    TWT_KEY_SUSPEND = 324,
+    TWT_KEY_UNDO = 325,
+    TWT_KEY_SBEG = 326,
+    TWT_KEY_SCANCEL = 327,
+    TWT_KEY_SCOMMAND = 328,
+    TWT_KEY_SCOPY = 329,
+    TWT_KEY_SCREATE = 330,
+    TWT_KEY_SDC = 331,
+    TWT_KEY_SDL = 332,
+    TWT_KEY_SELECT = 333,
+    TWT_KEY_SEND = 334,
+    TWT_KEY_SEOL = 335,
+    TWT_KEY_SEXIT = 336,
+    TWT_KEY_SFIND = 337,
+    TWT_KEY_SHELP = 338,
+    TWT_KEY_SHOME = 339,
+    TWT_KEY_SIC = 340,
+    TWT_KEY_SLEFT = 341,
+    TWT_KEY_SMESSAGE = 342,
+    TWT_KEY_SMOVE = 343,
+    TWT_KEY_SNEXT = 344,
+    TWT_KEY_SOPTIONS = 345,
+    TWT_KEY_SPREVIOUS = 346,
+    TWT_KEY_SPRINT = 347,
+    TWT_KEY_SREDO = 348,
+    TWT_KEY_SREPLACE = 349,
+    TWT_KEY_SRIGHT = 350,
+    TWT_KEY_SRSUME = 351,
+    TWT_KEY_SSAVE = 352,
+    TWT_KEY_SSUSPEND = 353,
+    TWT_KEY_SUNDO = 354,
+    TWT_KEY_F11 = 355,
+    TWT_KEY_F12 = 356,
+    TWT_KEY_F13 = 357,
+    TWT_KEY_F14 = 358,
+    TWT_KEY_F15 = 359,
+    TWT_KEY_F16 = 360,
+    TWT_KEY_F17 = 361,
+    TWT_KEY_F18 = 362,
+    TWT_KEY_F19 = 363,
+    TWT_KEY_F20 = 364,
+    TWT_KEY_F21 = 365,
+    TWT_KEY_F22 = 366,
+    TWT_KEY_F23 = 367,
+    TWT_KEY_F24 = 368,
+    TWT_KEY_F25 = 369,
+    TWT_KEY_F26 = 370,
+    TWT_KEY_F27 = 371,
+    TWT_KEY_F28 = 372,
+    TWT_KEY_F29 = 373,
+    TWT_KEY_F30 = 374,
+    TWT_KEY_F31 = 375,
+    TWT_KEY_F32 = 376,
+    TWT_KEY_F33 = 377,
+    TWT_KEY_F34 = 378,
+    TWT_KEY_F35 = 379,
+    TWT_KEY_F36 = 380,
+    TWT_KEY_F37 = 381,
+    TWT_KEY_F38 = 382,
+    TWT_KEY_F39 = 383,
+    TWT_KEY_F40 = 384,
+    TWT_KEY_F41 = 385,
+    TWT_KEY_F42 = 386,
+    TWT_KEY_F43 = 387,
+    TWT_KEY_F44 = 388,
+    TWT_KEY_F45 = 389,
+    TWT_KEY_F46 = 390,
+    TWT_KEY_F47 = 391,
+    TWT_KEY_F48 = 392,
+    TWT_KEY_F49 = 393,
+    TWT_KEY_F50 = 394,
+    TWT_KEY_F51 = 395,
+    TWT_KEY_F52 = 396,
+    TWT_KEY_F53 = 397,
+    TWT_KEY_F54 = 398,
+    TWT_KEY_F55 = 399,
+    TWT_KEY_F56 = 400,
+    TWT_KEY_F57 = 401,
+    TWT_KEY_F58 = 402,
+    TWT_KEY_F59 = 403,
+    TWT_KEY_F60 = 404,
+    TWT_KEY_F61 = 405,
+    TWT_KEY_F62 = 406,
+    TWT_KEY_F63 = 407,
+    TWT_KEY_MOUSE = 408    /* Currently an official terminfo cap */
+}   twt_keyseq_t;
 
 /* List of windows linked to this terminal */
 /* Used for redraw following xterm resize signal, etc. */
 
 typedef struct tw_win   tw_win_t;
-typedef struct winlist  tw_winlist_t;
+typedef struct winlist  twt_winlist_t;
 struct winlist
 {
     tw_win_t       *win;
     int         parent_line;
     int         parent_col;
-    tw_winlist_t   *next;
+    twt_winlist_t   *next;
 };
 
-#define TW_MAX_EVENT_STACK 20
+#define TWT_MAX_EVENT_STACK 20
 
 /* Don't change these without updating the tw_term_t structure! */
-#define TW_MAX_BOOLEANS    37
-#define TW_MAX_NUMBERS     33
-#define TW_MAX_STRINGS     392
+#define TWT_MAX_BOOLEANS    37
+#define TWT_MAX_NUMBERS     33
+#define TWT_MAX_STRINGS     392
 
 /**************************************/
 /* Terminal structure for t functions */
@@ -385,8 +382,8 @@ struct winlist
 typedef struct
 {
     /* Basic terminal characteristics */
-    char    term_type[TW_MAX_TERM_NAME+1]; /* vt100, ansi, vp3ap, etc. */
-    char    buff[TW_TBUFF_SIZE];
+    char    term_type[TWT_TERM_NAME_MAX+1]; /* vt100, ansi, vp3ap, etc. */
+    char    buff[TWT_BUFF_SIZE];
     char    mouse_pipe[L_tmpnam+1];
     FILE    *fpin,*fpout,*fperr;
     mouse_t mouse;
@@ -401,12 +398,12 @@ typedef struct
     int     use_delays;
     int     use_alt_charset;
     int     event_mask;
-    int     event_stack[TW_MAX_EVENT_STACK];
+    int     event_stack[TWT_MAX_EVENT_STACK];
     int     event_top;
-    tw_sequ_t  *keymap;
+    twt_sequ_t  *keymap;
     int     max_keys;
     unsigned short       acs_map[256];
-    tw_winlist_t   *winlist_head, *winlist_tail;
+    twt_winlist_t   *winlist_head, *winlist_tail;
 
     /* Terminal settings */
     struct termios  tty_mode,startup_tty_mode;
@@ -902,100 +899,100 @@ typedef struct
  * Terminfo macros 
  ********************************/
  
-#define TW_TTY_IFLAG_ON(t,m)       ((t)->tty_mode.c_iflag & (m))
-#define TW_TTY_OFLAG_ON(t,m)       ((t)->tty_mode.c_oflag & (m))
-#define TW_TTY_LFLAG_ON(t,m)       ((t)->tty_mode.c_lflag & (m))
-#define TW_TSTARTUP_TTY_IFLAG(t)   ((t)->startup_tty_mode.c_iflag)
-#define TW_TSTARTUP_TTY_OFLAG(t)   ((t)->startup_tty_mode.c_oflag)
-#define TW_TSTARTUP_TTY_LFLAG(t)   ((t)->startup_tty_mode.c_lflag)
+#define TWT_TTY_IFLAG_ON(t,m)       ((t)->tty_mode.c_iflag & (m))
+#define TWT_TTY_OFLAG_ON(t,m)       ((t)->tty_mode.c_oflag & (m))
+#define TWT_TTY_LFLAG_ON(t,m)       ((t)->tty_mode.c_lflag & (m))
+#define TWT_STARTUP_TTY_IFLAG(t)   ((t)->startup_tty_mode.c_iflag)
+#define TWT_STARTUP_TTY_OFLAG(t)   ((t)->startup_tty_mode.c_oflag)
+#define TWT_STARTUP_TTY_LFLAG(t)   ((t)->startup_tty_mode.c_lflag)
 
-#define TW_TCAN_CLEAR_TO_EOL(t)    ((t)->clr_eol != NULL)
-#define TW_TINSERT_MODE_ON(t)      TW_IINSERT_MODE_ON(&(t)->image)
+#define TWT_CAN_CLEAR_TO_EOL(t)    ((t)->clr_eol != NULL)
+#define TWT_INSERT_MODE_ON(t)      TWI_INSERT_MODE_ON(&(t)->image)
 
-#define TW_TLINES(t)               ((t)->lines)
-#define TW_TCOLS(t)                ((t)->columns)
-#define TW_TCUR_LINE(t)            TW_ICUR_LINE(&(t)->image)
-#define TW_TCUR_COL(t)             TW_ICUR_COL(&(t)->image)
-#define TW_TFIND_CURSOR(t,l,c)     TW_IFIND_CURSOR(&(t)->image,l,c)
+#define TWT_LINES(t)               ((t)->lines)
+#define TWT_COLS(t)                ((t)->columns)
+#define TWT_CUR_LINE(t)            TWI_CUR_LINE(&(t)->image)
+#define TWT_CUR_COL(t)             TWI_CUR_COL(&(t)->image)
+#define TWT_FIND_CURSOR(t,l,c)     TWI_FIND_CURSOR(&(t)->image,l,c)
 
-#define TW_TADDC(t,line,col,c)     TW_IADDC(&(t)->image,line,col,c)
-#define TW_TCHAR(t,line,col)       TW_ICHAR(&(t)->image,line,col)
-#define TW_TATTR(t,line,col)       TW_IATTR(&(t)->image,line,col)
-#define TW_TMODES(t,line,col)      TW_IMODES(&(t)->image,line,col)
-#define TW_TFOREGROUND(t,line,col) TW_IFOREGROUND(&(t)->image,line,col)
-#define TW_TBACKGROUND(t,line,col) TW_IBACKGROUND(&(t)->image,line,col)
+#define TWT_ADDC(t,line,col,c)     TWI_ADDC(&(t)->image,line,col,c)
+#define TWT_CHAR(t,line,col)       TWI_CHAR(&(t)->image,line,col)
+#define TWT_ATTR(t,line,col)       TWI_ATTR(&(t)->image,line,col)
+#define TWT_MODES(t,line,col)      TWI_MODES(&(t)->image,line,col)
+#define TWT_FOREGROUND(t,line,col) TWI_FOREGROUND(&(t)->image,line,col)
+#define TWT_BACKGROUND(t,line,col) TWI_BACKGROUND(&(t)->image,line,col)
 
-#define TW_TCUR_FOREGROUND(t)      TW_ICUR_FOREGROUND(&(t)->image)
-#define TW_TCUR_BACKGROUND(t)      TW_ICUR_BACKGROUND(&(t)->image)
-#define TW_TCUR_MODES(t)           TW_ICUR_MODES(&(t)->image)
-#define TW_TCUR_ATTR(t)            TW_ICUR_ATTR(&(t)->image)
+#define TWT_CUR_FOREGROUND(t)      TWI_CUR_FOREGROUND(&(t)->image)
+#define TWT_CUR_BACKGROUND(t)      TWI_CUR_BACKGROUND(&(t)->image)
+#define TWT_CUR_MODES(t)           TWI_CUR_MODES(&(t)->image)
+#define TWT_CUR_ATTR(t)            TWI_CUR_ATTR(&(t)->image)
 
-#define TW_TSCROLL_TOP(t)          TW_ISCROLL_TOP(&(t)->image)
-#define TW_TSCROLL_BOTTOM(t)       TW_ISCROLL_BOTTOM(&(t)->image)
-#define TW_TAUTO_SCROLL(t)         TW_IAUTO_SCROLL(&(t)->image)
-#define TW_TSET_AUTO_SCROLL(t)     TW_ISET_AUTO_SCROLL(&(t)->image)
-#define TW_TUNSET_AUTO_SCROLL(t)   TW_IUNSET_AUTO_SCROLL(&(t)->image)
+#define TWT_SCROLL_TOP(t)          TWI_SCROLL_TOP(&(t)->image)
+#define TWT_SCROLL_BOTTOM(t)       TWI_SCROLL_BOTTOM(&(t)->image)
+#define TWT_AUTO_SCROLL(t)         TWI_AUTO_SCROLL(&(t)->image)
+#define TWT_SET_AUTO_SCROLL(t)     TWI_SET_AUTO_SCROLL(&(t)->image)
+#define TWT_UNSET_AUTO_SCROLL(t)   TWI_UNSET_AUTO_SCROLL(&(t)->image)
 
-/* Replace tw_tset_modes with individual macros */
-#define TW_TCURSOR_INVISIBLE(t)\
+/* Replace twt_set_modes with individual macros */
+#define TWT_CURSOR_INVISIBLE(t)\
 	if ( (t)->cursor_invisible != NULL )\
-	    tw_traw_print((t),(t)->cursor_invisible);\
+	    twt_raw_print((t),(t)->cursor_invisible);\
 	else\
-	    tw_tmove_to((t), TW_TLINES((t))-1,TW_TCOLS((t))-1);
+	    twt_move_to((t), TWT_LINES((t))-1,TWT_COLS((t))-1);
 
-#define TW_TCURSOR_NORMAL(t)\
+#define TWT_CURSOR_NORMAL(t)\
 	  if ( (t)->cursor_normal != NULL )\
-		tw_traw_print((t),(t)->cursor_normal)
+		twt_raw_print((t),(t)->cursor_normal)
 
-#define TW_TCURSOR_VERY_VISIBLE(t)\
+#define TWT_CURSOR_VERY_VISIBLE(t)\
 	  if ( (t)->cursor_visible != NULL )\
-		tw_traw_print((t),(t)->cursor_visible)
+		twt_raw_print((t),(t)->cursor_visible)
 
-#define TW_TREDRAW_SCREEN(t)       tw_tredraw_region(t,0,0,TW_TLINES(t)-1,TW_TCOLS(t)-1)
-#define TW_TFLUSH_OUT(t)           fflush((t)->fpout)
+#define TWT_REDRAW_SCREEN(t)       twt_redraw_region(t,0,0,TWT_LINES(t)-1,TWT_COLS(t)-1)
+#define TWT_FLUSH_OUT(t)           fflush((t)->fpout)
 
 /* Capability tests */
-#define TW_TCAN_CHANGE_COLORS(t)   (t)->can_change
-#define TW_THAS_ACS(t)             ((t)->acs_chars != NULL)
-#define TW_THAS_DIM_MODE(t)        ((t)->enter_dim_mode != NULL)
-#define TW_THAS_BOLD_MODE(t)       ((t)->enter_bold_mode != NULL)
-#define TW_THAS_UNDERLINE_MODE(t)  ((t)->enter_underline_mode != NULL)
-#define TW_THAS_REVERSE_MODE(t)    ((t)->enter_reverse_mode != NULL)
-#define TW_THAS_STANDOUT_MODE(t)   ((t)->enter_standout_mode != NULL)
-#define TW_THAS_BRIGHT_MODE(t)     TW_THAS_BOLD_MODE(t)
-#define TW_THAS_HALFBRIGHT_MODE(t) TW_THAS_DIM_MODE(t)
+#define TWT_CAN_CHANGE_COLORS(t)   (t)->can_change
+#define TWT_HAS_ACS(t)             ((t)->acs_chars != NULL)
+#define TWT_HAS_DIM_MODE(t)        ((t)->enter_dim_mode != NULL)
+#define TWT_HAS_BOLD_MODE(t)       ((t)->enter_bold_mode != NULL)
+#define TWT_HAS_UNDERLINE_MODE(t)  ((t)->enter_underline_mode != NULL)
+#define TWT_HAS_REVERSE_MODE(t)    ((t)->enter_reverse_mode != NULL)
+#define TWT_HAS_STANDOUT_MODE(t)   ((t)->enter_standout_mode != NULL)
+#define TWT_HAS_BRIGHT_MODE(t)     TWT_HAS_BOLD_MODE(t)
+#define TWT_HAS_HALFBRIGHT_MODE(t) TWT_HAS_DIM_MODE(t)
 
-#define TW_TMAX_COLORS(t)          (t)->max_colors
-#define TW_TCOLOR_TERM(t)          ((t)->max_colors > 2)
-#define TW_TNO_COLOR_VIDEO(t,m)    ( ((t)->no_color_video != -1) &&\
+#define TWT_MAX_COLORS(t)          (t)->max_colors
+#define TWT_COLOR_TERM(t)          ((t)->max_colors > 2)
+#define TWT_NO_COLOR_VIDEO(t,m)    ( ((t)->no_color_video != -1) &&\
 				  ((t)->no_color_video & (m)) )
-#define TW_TNCV(t,m)               ((t)->no_color_video & (m))
+#define TWT_NCV(t,m)               ((t)->no_color_video & (m))
 
-#define TW_USE_DELAYS(t)           ((t)->use_delays = 1)
-#define TW_DONT_USE_DELAYS(t)      ((t)->use_delays = 0)
+#define TWT_USE_DELAYS(t)           ((t)->use_delays = 1)
+#define TWT_DONT_USE_DELAYS(t)      ((t)->use_delays = 0)
 
-#define TW_THAS_TERMINFO_MOUSE(t)  (((t)->get_mouse != NULL) || ((t)->key_mouse != NULL))
-#define TW_THAS_MOUSE(t)           (((t)->buttons > 0) || TW_THAS_TERMINFO_MOUSE(t))
-#define TW_TMOUSE_LINE(t)          ((t)->scaled_mouse_line / (t)->mouse_y_scale)
-#define TW_TMOUSE_COL(t)           ((t)->scaled_mouse_col / (t)->mouse_x_scale)
-#define TW_TMOUSE_POINTER_INVISIBLE(t)\
-				((t)->mouse_pointer_visible = TW_FALSE)
-#define TW_TMOUSE_POINTER_VISIBLE(t)\
-				((t)->mouse_pointer_visible = TW_TRUE)
-#define TW_TRESET_MOUSE(t)         (t)->button_down =\
+#define TWT_HAS_TERMINFO_MOUSE(t)  (((t)->get_mouse != NULL) || ((t)->key_mouse != NULL))
+#define TWT_HAS_MOUSE(t)           (((t)->buttons > 0) || TWT_HAS_TERMINFO_MOUSE(t))
+#define TWT_MOUSE_LINE(t)          ((t)->scaled_mouse_line / (t)->mouse_y_scale)
+#define TWT_MOUSE_COL(t)           ((t)->scaled_mouse_col / (t)->mouse_x_scale)
+#define TWT_MOUSE_POINTER_INVISIBLE(t)\
+				((t)->mouse_pointer_visible = TWC_FALSE)
+#define TWT_MOUSE_POINTER_VISIBLE(t)\
+				((t)->mouse_pointer_visible = TWC_TRUE)
+#define TWT_RESET_MOUSE(t)         (t)->button_down =\
 				(t)->scaled_mouse_line =\
 				(t)->scaled_mouse_col = 0;\
-				TW_TMOUSE_POINTER_VISIBLE(t)
-#define TW_TRESET_TERM(t)          if ((t)->reset_1string != NULL)\
-				    tw_traw_print((t),(t)->reset_1string)
-#define TW_TENABLE_ACS(t)          if ((t)->ena_acs != NULL)\
-				    tw_traw_print((t),(t)->ena_acs)
+				TWT_MOUSE_POINTER_VISIBLE(t)
+#define TWT_RESET_TERM(t)          if ((t)->reset_1string != NULL)\
+				    twt_raw_print((t),(t)->reset_1string)
+#define TWT_ENABLE_ACS(t)          if ((t)->ena_acs != NULL)\
+				    twt_raw_print((t),(t)->ena_acs)
 
 /* Terminal event handling */
-#define TW_TEVENT_MASK(t)          ((t)->event_mask)
-#define TW_TSELECT_INPUT(t,m)      ((t)->event_mask = (m))
-#define TW_TSEND_EVENT(t,m)        ((t)->event_mask |= (m))
-#define TW_TIGNORE_EVENT(t,m)      ((t)->event_mask &= ~(m))
+#define TWT_EVENT_MASK(t)          ((t)->event_mask)
+#define TWT_SELECT_INPUT(t,m)      ((t)->event_mask = (m))
+#define TWT_SEND_EVENT(t,m)        ((t)->event_mask |= (m))
+#define TWT_IGNORE_EVENT(t,m)      ((t)->event_mask &= ~(m))
 
 #include "twintk-terminal-protos.h"
 

@@ -30,54 +30,54 @@
 #include <stdlib.h>
 #include "twintk-term.h"
 
-int tw_tmove_to(tw_term_t * terminal, int line, int col)
+int twt_move_to(tw_term_t * terminal, int line, int col)
 {
     int stat, old_modes;
 
     /*
-     * if ( (TW_TCUR_LINE(terminal) == line) && (TW_TCUR_COL(terminal) == col) )
-     * return TW_SUCCESS;
+     * if ( (TWT_CUR_LINE(terminal) == line) && (TWT_CUR_COL(terminal) == col) )
+     * return TWC_SUCCESS;
      */
 
     if (terminal->cursor_address != NULL)
     {
-	if ((stat = tw_imove_to(&terminal->image, line, col)) == TW_SUCCESS)
+	if ((stat = twi_move_to(&terminal->image, line, col)) == TWC_SUCCESS)
 	{
 	    if (!terminal->move_standout_mode)
 	    {
-		old_modes = TW_TCUR_MODES(terminal);
-		tw_tset_modes(terminal, TW_MODE_NORMAL);
-		tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line,
+		old_modes = TWT_CUR_MODES(terminal);
+		twt_set_modes(terminal, TWC_MODE_NORMAL);
+		twt_raw_print(terminal, twt_parm(terminal->cursor_address, line,
 		        col));
-		tw_tset_modes(terminal, old_modes);
+		twt_set_modes(terminal, old_modes);
 	    }
 	    /*
 	     * else if ( strcmp(terminal->term_type,"xterm-color") == 0 )
 	     * {
 	     * int     fg,bg;
 	     * 
-	     * fg = TW_TCUR_FOREGROUND(terminal);
-	     * bg = TW_TCUR_BACKGROUND(terminal);
-	     * tw_tset_foreground(terminal,TW_TFOREGROUND(terminal,
-	     * TW_TCUR_LINE(terminal),TW_TCUR_COL(terminal)));
-	     * tw_tset_background(terminal,TW_TBACKGROUND(terminal,
-	     * TW_TCUR_LINE(terminal),TW_TCUR_COL(terminal)));
-	     * tw_traw_print(terminal,tw_tparm(terminal->cursor_address,line,col));
-	     * TW_TFLUSH_OUT(terminal);
-	     * tw_tset_foreground(terminal,fg);
-	     * tw_tset_background(terminal,bg);
+	     * fg = TWT_CUR_FOREGROUND(terminal);
+	     * bg = TWT_CUR_BACKGROUND(terminal);
+	     * twt_set_foreground(terminal,TWT_FOREGROUND(terminal,
+	     * TWT_CUR_LINE(terminal),TWT_CUR_COL(terminal)));
+	     * twt_set_background(terminal,TWT_BACKGROUND(terminal,
+	     * TWT_CUR_LINE(terminal),TWT_CUR_COL(terminal)));
+	     * twt_raw_print(terminal,twt_parm(terminal->cursor_address,line,col));
+	     * TWT_FLUSH_OUT(terminal);
+	     * twt_set_foreground(terminal,fg);
+	     * twt_set_background(terminal,bg);
 	     * }
 	     */
 	    else
-		tw_traw_print(terminal, tw_tparm(terminal->cursor_address, line,
+		twt_raw_print(terminal, twt_parm(terminal->cursor_address, line,
 	                col));
 
 	} else
-	    fprintf(stderr, "tw_tmove_to(): Cannot update image.");
+	    fprintf(stderr, "twt_move_to(): Cannot update image.");
     } else
     {
-	fprintf(stderr, "tw_tmove_to(): Terminal cannot address cursor.\n");
-	exit(TW_FAILURE);
+	fprintf(stderr, "twt_move_to(): Terminal cannot address cursor.\n");
+	exit(TWC_FAILURE);
     }
     return stat;
 }

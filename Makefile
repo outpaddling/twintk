@@ -29,6 +29,7 @@ OBJ     =   Image/del-image.o Image/iaddc.o Image/ichange-sreg.o \
 	    Terminal/tscroll-for.o Terminal/tscroll-rev.o Terminal/tset-bg.o \
 	    Terminal/tset-dim.o Terminal/tset-fg.o Terminal/tset-modes.o \
 	    Terminal/tset-start.o Terminal/tset-tty.o Terminal/tunset-tty.o \
+	    Terminal/response-win.o Terminal/redraw-all.o \
 	    Win/del-win.o \
 	    Win/sub-win.o Win/waddstr.o Win/wblank.o \
 	    Win/wbut-resp.o Win/wclear-eol.o Win/wclear-eow.o Win/wclear.o \
@@ -41,8 +42,8 @@ OBJ     =   Image/del-image.o Image/iaddc.o Image/ichange-sreg.o \
 	    Win/wmove-down.o Win/wmove-left.o Win/wmove-right.o Win/wmove-to.o \
 	    Win/wmove-up.o Win/wmsg-win.o Win/wout-border.o Win/wprint-cen.o \
 	    Win/wprintat.o Win/wprintf.o Win/wputc.o Win/wputs.o \
-	    Win/wredraw-all.o Win/wredraw-line.o Win/wredraw.o \
-	    Win/wresp-win.o Win/wrestore-lin.o Win/wrestore.o \
+	    Win/wredraw-line.o Win/wredraw.o \
+	    Win/wrestore-lin.o Win/wrestore.o \
 	    Win/wscroll-bar.o Win/wscroll-for.o Win/wscroll-rev.o \
 	    Win/wset-bg.o Win/wset-fg.o Win/wset-wattr.o Win/wshadow.o \
 	    Win/wsync-modes.o Win/wunlist-win.o \

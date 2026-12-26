@@ -33,14 +33,14 @@ int     main()
 {
     tw_term_t  *terminal;
     
-    terminal = tw_init_term(stdin,stdout,stderr,NULL);
+    terminal = twt_init_term(stdin,stdout,stderr,NULL);
     
-    tw_tclear_screen(terminal);
-    tw_tmove_to(terminal,12,35);
-    tw_tset_modes(terminal,TW_MODE_BLINK);
-    tw_tputs(terminal,"Hello, world!");
-    tw_tset_modes(terminal,TW_MODE_NORMAL);
-    tw_tgetc(terminal);
+    twt_clear_screen(terminal);
+    twt_move_to(terminal,12,35);
+    twt_set_modes(terminal,TWC_MODE_BLINK);
+    twt_puts(terminal,"Hello, world!");
+    twt_set_modes(terminal,TWC_MODE_NORMAL);
+    twt_getc(terminal);
     return(0);
 }
 

@@ -3,18 +3,18 @@
 #include "twintk.h"
 
 void
-tw_pinit_enum(tw_panel_t * panel, int line, int col, int len, char *list[],
+twp_init_enum(tw_panel_t * panel, int line, int col, int len, char *list[],
     char *prompt, char *help, char *string_ptr)
 {
-    tw_pfield_t *field;
+    twp_field_t *field;
 
-    tw_pexpand_panel_if_needed(panel);
-    field = TW_PNEXT_FIELD(panel);
+    twp_expand_panel_if_needed(panel);
+    field = TWP_NEXT_FIELD(panel);
 
     field->line = line;
     field->col = col;
     field->string_len = field->field_len = len;
-    field->data_type = TW_PENUM;
+    field->data_type = TWP_ENUM;
     field->prompt = prompt;
     field->enum_list = list;
     field->help = help;

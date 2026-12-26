@@ -1,21 +1,21 @@
 #include <stdio.h>
 #include "twintk.h"
 
-int tw_wmove_to(tw_win_t * win, int line, int col)
+int tww_move_to(tw_win_t * win, int line, int col)
 {
     int stat;
 
     /*
      * Move virtual cursor 
      */
-    if ((stat = tw_imove_to(&win->image, line, col)) == TW_SUCCESS)
+    if ((stat = twi_move_to(&win->image, line, col)) == TWC_SUCCESS)
     {
 	/*
 	 * Move physical cursor 
 	 */
-	tw_tmove_to(win->terminal, TW_WSCREEN_CUR_LINE(win),
-	    TW_WSCREEN_CUR_COL(win));
+	twt_move_to(win->terminal, TWW_SCREEN_CUR_LINE(win),
+	    TWW_SCREEN_CUR_COL(win));
     } else
-	fprintf(win->terminal->fperr, "tw_wmove_to(): tw_imove_to failed.");
+	fprintf(win->terminal->fperr, "tww_move_to(): twi_move_to failed.");
     return (stat);
 }

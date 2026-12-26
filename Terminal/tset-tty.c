@@ -36,29 +36,29 @@
  * Set one or more tty modes using a termios call.
  */
 
-int tw_tset_tty(tw_term_t * terminal, int flag, int mode)
+int twt_set_tty(tw_term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {
-    case TW_C_IFLAG:
+    case TWT_C_IFLAG:
 	terminal->tty_mode.c_iflag |= mode;
 	break;
-    case TW_C_OFLAG:
+    case TWT_C_OFLAG:
 	terminal->tty_mode.c_oflag |= mode;
 	break;
-    case TW_C_CFLAG:
+    case TWT_C_CFLAG:
 	terminal->tty_mode.c_cflag |= mode;
 	break;
-    case TW_C_LFLAG:
+    case TWT_C_LFLAG:
 	terminal->tty_mode.c_lflag |= mode;
 	break;
 #ifdef COHERENT                 /* And possibly others - needs checking */
-    case TW_C_LINE:
+    case TWT_C_LINE:
 	terminal->tty_mode.c_line |= mode;
 	break;
 #endif
     default:
-	fprintf(terminal->fperr, "tw_tset_tty(): Invalid flag.\n");
+	fprintf(terminal->fperr, "twt_set_tty(): Invalid flag.\n");
 	exit(1);
     }
     return tcsetattr(fileno(terminal->fpin), TCSANOW, &terminal->tty_mode);

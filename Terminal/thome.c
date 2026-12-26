@@ -1,11 +1,11 @@
 #include "twintk-term.h"
 
-void tw_thome(tw_term_t * terminal)
+void twt_home(tw_term_t * terminal)
 {
     if (terminal->cursor_home != NULL)
     {
-        tw_traw_print(terminal, terminal->cursor_home);
-        TW_IHOME(&terminal->image);
+        twt_raw_print(terminal, terminal->cursor_home);
+        TWI_HOME(&terminal->image);
     } else
-        tw_tmove_to(terminal, 0, 0);
+        twt_move_to(terminal, 0, 0);
 }

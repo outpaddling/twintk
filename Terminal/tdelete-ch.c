@@ -2,31 +2,31 @@
 #include <string.h>
 #include "twintk-term.h"
 
-void tw_tdelete_ch(tw_term_t * terminal)
+void twt_delete_ch(tw_term_t * terminal)
 {
     /*
      * Update screen image 
      */
-    tw_idelete_ch(&terminal->image);
+    twi_delete_ch(&terminal->image);
 
     if ((terminal->delete_character != NULL) && (terminal->back_color_erase))
     {
         /*
          * Update screen 
          */
-        tw_traw_print(terminal, terminal->delete_character);
+        twt_raw_print(terminal, terminal->delete_character);
     } else                      /* Brute force */
     {
         int line, col, ch;
 
-        line = TW_TCUR_LINE(terminal);
-        col = TW_TCOLS(terminal) - 1;
-        ch = TW_ICHAR(&terminal->image, line, col);
+        line = TWT_CUR_LINE(terminal);
+        col = TWT_COLS(terminal) - 1;
+        ch = TWI_CHAR(&terminal->image, line, col);
         --col;
-        while ((TW_ICHAR(&terminal->image, line, col) == ch)
-            && (col > TW_TCUR_COL(terminal)))
+        while ((TWI_CHAR(&terminal->image, line, col) == ch)
+            && (col > TWT_CUR_COL(terminal)))
             --col;
-        tw_tredraw_region(terminal, TW_TCUR_LINE(terminal), TW_TCUR_COL(terminal),
-            TW_TCUR_LINE(terminal), col + 1);
+        twt_redraw_region(terminal, TWT_CUR_LINE(terminal), TWT_CUR_COL(terminal),
+            TWT_CUR_LINE(terminal), col + 1);
     }
 }

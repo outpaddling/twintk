@@ -1,13 +1,13 @@
 #include "twintk.h"
 
-int tw_wmouse_in_win(tw_win_t * win, tw_win_t * event_win, tw_event_t * event)
+int tww_mouse_in_win(tw_win_t * win, tw_win_t * event_win, twt_event_t * event)
 {
-    int term_line = event->mouse_line + TW_WSCREEN_LINE(event_win),
-        term_col = event->mouse_col + TW_WSCREEN_COL(event_win), in_win;
+    int term_line = event->mouse_line + TWW_SCREEN_LINE(event_win),
+        term_col = event->mouse_col + TWW_SCREEN_COL(event_win), in_win;
 
-    in_win = (term_line >= TW_WSCREEN_LINE(win)) &&
-        (term_line < TW_WSCREEN_LINE(win) + TW_WLINES(win)) &&
-        (term_col >= TW_WSCREEN_COL(win)) &&
-        (term_col < TW_WSCREEN_COL(win) + TW_WCOLS(win));
+    in_win = (term_line >= TWW_SCREEN_LINE(win)) &&
+        (term_line < TWW_SCREEN_LINE(win) + TWW_LINES(win)) &&
+        (term_col >= TWW_SCREEN_COL(win)) &&
+        (term_col < TWW_SCREEN_COL(win) + TWW_COLS(win));
     return in_win;
 }

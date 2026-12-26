@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-int tw_tset_modes(tw_term_t * terminal, int mode)
+int twt_set_modes(tw_term_t * terminal, int mode)
 {
     int count = 0, fg, bg, save_mode = mode, color;
 
@@ -38,16 +38,16 @@ int tw_tset_modes(tw_term_t * terminal, int mode)
      */
     if ((terminal->magic_cookie_glitch > 0))
     {
-	TW_ISET_MODES(&terminal->image, save_mode);
+	TWI_SET_MODES(&terminal->image, save_mode);
 	return 0;
     }
 
     /*
      * Some terminals can't change modes in color 
      */
-    fg = TW_TCUR_FOREGROUND(terminal);
-    bg = TW_TCUR_BACKGROUND(terminal);
-    color = TW_TCOLOR_TERM(terminal) && ((fg != TW_WHITE) || (bg != TW_BLACK));
+    fg = TWT_CUR_FOREGROUND(terminal);
+    bg = TWT_CUR_BACKGROUND(terminal);
+    color = TWT_COLOR_TERM(terminal) && ((fg != TWC_WHITE) || (bg != TWC_BLACK));
 
     /*
      * Should be able to eliminate this 
@@ -55,26 +55,26 @@ int tw_tset_modes(tw_term_t * terminal, int mode)
     /*
      * Needed for BSD console 
      */
-    if (TW_TCOLOR_TERM(terminal))
+    if (TWT_COLOR_TERM(terminal))
     {
-	tw_tset_foreground(terminal, TW_WHITE);
-	tw_tset_background(terminal, TW_BLACK);
+	twt_set_foreground(terminal, TWC_WHITE);
+	twt_set_background(terminal, TWC_BLACK);
     }
 
-    if (mode & TW_MODE_HIGHLIGHT)
+    if (mode & TWC_MODE_HIGHLIGHT)
     {
 	if (terminal->enter_standout_mode != NULL)
-	    mode |= TW_MODE_STANDOUT;
+	    mode |= TWC_MODE_STANDOUT;
 	else if (terminal->enter_reverse_mode != NULL)
-	    mode |= TW_MODE_REVERSE;
+	    mode |= TWC_MODE_REVERSE;
 	else if (terminal->enter_underline_mode != NULL)
-	    mode |= TW_MODE_UNDERLINE;
+	    mode |= TWC_MODE_UNDERLINE;
 	else if (terminal->enter_blink_mode != NULL)
-	    mode |= TW_MODE_BLINK;
+	    mode |= TWC_MODE_BLINK;
 	else if (terminal->enter_bold_mode != NULL)
-	    mode |= TW_MODE_BOLD;
+	    mode |= TWC_MODE_BOLD;
 	else if (terminal->enter_dim_mode != NULL)
-	    mode |= TW_MODE_DIM;
+	    mode |= TWC_MODE_DIM;
     }
 
     /*
@@ -83,33 +83,33 @@ int tw_tset_modes(tw_term_t * terminal, int mode)
     if (terminal->exit_attribute_mode != NULL)
     {
 	++count;
-	tw_traw_print(terminal, terminal->exit_attribute_mode);
+	twt_raw_print(terminal, terminal->exit_attribute_mode);
     } else                      /* Works around missing exit_attr code in some cases */
     {
 	/*
 	 * adm5 uses same sequence to enter and exit standout 
 	 */
 	if ((terminal->exit_standout_mode != NULL) &&
-	    (TW_TCUR_MODES(terminal) != TW_MODE_NORMAL))
+	    (TWT_CUR_MODES(terminal) != TWC_MODE_NORMAL))
 	{
-	    tw_traw_print(terminal, terminal->exit_standout_mode);
+	    twt_raw_print(terminal, terminal->exit_standout_mode);
 	}
 	if ((terminal->exit_underline_mode != NULL) &&
-	    (TW_TCUR_MODES(terminal) & TW_MODE_UNDERLINE))
+	    (TWT_CUR_MODES(terminal) & TWC_MODE_UNDERLINE))
 	{
-	    tw_traw_print(terminal, terminal->exit_underline_mode);
+	    twt_raw_print(terminal, terminal->exit_underline_mode);
 	}
     }
     if (terminal->exit_alt_charset_mode != NULL)
-	tw_traw_print(terminal, terminal->exit_alt_charset_mode);
+	twt_raw_print(terminal, terminal->exit_alt_charset_mode);
 
     /*
-     * SCO OS5 - ACS mode must come before TW_MODE_REVERSE 
+     * SCO OS5 - ACS mode must come before TWC_MODE_REVERSE 
      */
-    if ((mode & TW_MODE_ACS) && (terminal->enter_alt_charset_mode != NULL))
+    if ((mode & TWC_MODE_ACS) && (terminal->enter_alt_charset_mode != NULL))
     {
 	++count;
-	tw_traw_print(terminal, terminal->enter_alt_charset_mode);
+	twt_raw_print(terminal, terminal->enter_alt_charset_mode);
     }
 
     /*
@@ -117,57 +117,57 @@ int tw_tset_modes(tw_term_t * terminal, int mode)
      * with a white on black scheme, since we want black on white
      * as a default 
      */
-    if (TW_TCOLOR_TERM(terminal))
+    if (TWT_COLOR_TERM(terminal))
     {
-	tw_tset_foreground(terminal, fg);
-	tw_tset_background(terminal, bg);
+	twt_set_foreground(terminal, fg);
+	twt_set_background(terminal, bg);
     }
 
-    if ((mode & TW_MODE_REVERSE) && (terminal->enter_reverse_mode != NULL) &&
-        !(color && TW_TNCV(terminal, TW_NCV_REVERSE)))
-    {
-	++count;
-	tw_traw_print(terminal, terminal->enter_reverse_mode);
-    }
-
-    if ((mode & TW_MODE_BLINK) && (terminal->enter_blink_mode != NULL) &&
-        !(color && TW_TNCV(terminal, TW_NCV_BLINK)))
+    if ((mode & TWC_MODE_REVERSE) && (terminal->enter_reverse_mode != NULL) &&
+        !(color && TWT_NCV(terminal, TWC_NCV_REVERSE)))
     {
 	++count;
-	tw_traw_print(terminal, terminal->enter_blink_mode);
+	twt_raw_print(terminal, terminal->enter_reverse_mode);
     }
 
-    if ((mode & TW_MODE_BOLD) && (terminal->enter_bold_mode != NULL)
-        && !(color && TW_TNCV(terminal, TW_NCV_BOLD)))
+    if ((mode & TWC_MODE_BLINK) && (terminal->enter_blink_mode != NULL) &&
+        !(color && TWT_NCV(terminal, TWC_NCV_BLINK)))
+    {
+	++count;
+	twt_raw_print(terminal, terminal->enter_blink_mode);
+    }
+
+    if ((mode & TWC_MODE_BOLD) && (terminal->enter_bold_mode != NULL)
+        && !(color && TWT_NCV(terminal, TWC_NCV_BOLD)))
     {
 	++count;
 	/*
 	 * if ( memcmp(terminal->term_type,"xterm",5) != 0 )
 	 */
-	tw_traw_print(terminal, terminal->enter_bold_mode);
+	twt_raw_print(terminal, terminal->enter_bold_mode);
     }
 
-    if ((mode & TW_MODE_DIM) && (terminal->enter_dim_mode != NULL) &&
-        !(color && TW_TNCV(terminal, TW_NCV_DIM)))
+    if ((mode & TWC_MODE_DIM) && (terminal->enter_dim_mode != NULL) &&
+        !(color && TWT_NCV(terminal, TWC_NCV_DIM)))
     {
 	++count;
-	tw_traw_print(terminal, terminal->enter_dim_mode);
+	twt_raw_print(terminal, terminal->enter_dim_mode);
     }
 
-    if ((mode & TW_MODE_UNDERLINE) && (terminal->enter_underline_mode != NULL) &&
-        !(color && TW_TNCV(terminal, TW_NCV_UNDERLINE)))
+    if ((mode & TWC_MODE_UNDERLINE) && (terminal->enter_underline_mode != NULL) &&
+        !(color && TWT_NCV(terminal, TWC_NCV_UNDERLINE)))
     {
 	++count;
-	tw_traw_print(terminal, terminal->enter_underline_mode);
+	twt_raw_print(terminal, terminal->enter_underline_mode);
     }
 
-    if ((mode & TW_MODE_STANDOUT) && (terminal->enter_standout_mode != NULL) &&
-        !(color && TW_TNCV(terminal, TW_NCV_STANDOUT)))
+    if ((mode & TWC_MODE_STANDOUT) && (terminal->enter_standout_mode != NULL) &&
+        !(color && TWT_NCV(terminal, TWC_NCV_STANDOUT)))
     {
 	++count;
-	tw_traw_print(terminal, terminal->enter_standout_mode);
+	twt_raw_print(terminal, terminal->enter_standout_mode);
     }
 
-    TW_ISET_MODES(&terminal->image, save_mode);
+    TWI_SET_MODES(&terminal->image, save_mode);
     return (count);
 }

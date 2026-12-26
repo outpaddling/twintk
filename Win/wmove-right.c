@@ -1,11 +1,11 @@
 #include "twintk.h"
 
-int tw_wmove_right(tw_win_t * win)
+int tww_move_right(tw_win_t * win)
 {
     int stat;
 
-    stat = tw_imove_right(&win->image);
-    if (stat == TW_SUCCESS)
-	tw_tmove_right(win->terminal);
+    stat = twi_move_right(&win->image);
+    if (stat == TWC_SUCCESS)
+	twt_move_right(win->terminal);
     return (stat);
 }

@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void tw_clear_image(tw_image_t * image)
+void twi_clear_image(tw_image_t * image)
 {
     int l, c;
 
@@ -9,5 +9,5 @@ void tw_clear_image(tw_image_t * image)
      */
     for (l = 0; l < image->lines; ++l)
 	for (c = 0; c < image->cols; ++c)
-	    TW_IADDC(image, l, c, ' ');
+	    TWI_ADDC(image, l, c, ' ');
 }

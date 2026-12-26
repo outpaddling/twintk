@@ -19,21 +19,21 @@ const short Split = 1;
 
 #define MUST_SWAP   *( ((char *)(&Split)) + 1)
 
-int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
+int twt_load_terminfo(char *term_name, tw_term_t * terminal)
 {
     int fd = -1, bytes_read, num_strings, i;
     struct tinfo_header header;
-    char ch, filename[PATH_MAX + 1], term_names[TW_NAME_SIZE], *dir, *path,
+    char ch, filename[PATH_MAX + 1], term_names[TWT_NAME_SIZE], *dir, *path,
         temp_path[PATH_MAX + 1] = "", message[PATH_MAX + 50];
     extern int errno;
 
     /*
      * Temp space to inhale terminfo data into 
      */
-    short offset[TW_MAX_STRINGS];  /* String offsets in str_table */
-    short numbers[TW_MAX_NUMBERS]; /* Numeric caps */
-    char booleans[TW_MAX_BOOLEANS];        /* Boolean caps */
-    char *strings[TW_MAX_STRINGS]; /* Pointers to string caps */
+    short offset[TWT_MAX_STRINGS];  /* String offsets in str_table */
+    short numbers[TWT_MAX_NUMBERS]; /* Numeric caps */
+    char booleans[TWT_MAX_BOOLEANS];        /* Boolean caps */
+    char *strings[TWT_MAX_STRINGS]; /* Pointers to string caps */
 
     /*
      * Permanent contiguous space malloc()'d for strings end to end 
@@ -69,7 +69,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
 
     if ((dir == NULL) || (fd == -1))
     {
-        dir = TW_TERMINFO_DIR;
+        dir = TWT_TERMINFO_DIR;
         /*
          * Work around case-insensitive filesystems by putting capitalized
          * terminal names in their own subdir
@@ -82,7 +82,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
                 *term_name, term_name);
         if ((fd = open(filename, O_RDONLY, 0)) == -1)
         {
-            snprintf(message, PATH_MAX + 50, "tw_tload_terminfo(): Could not open %s",
+            snprintf(message, PATH_MAX + 50, "twt_load_terminfo(): Could not open %s",
                 filename);
             perror(message);
             if (errno == ENOENT)
@@ -106,23 +106,23 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     read(fd, &header, sizeof(header));
     if (MUST_SWAP)
     {
-        header.magic = TW_SWAP(header.magic);
-        header.name_size = TW_SWAP(header.name_size);
-        header.bool_count = TW_SWAP(header.bool_count);
-        header.num_count = TW_SWAP(header.num_count);
-        header.str_count = TW_SWAP(header.str_count);
-        header.str_size = TW_SWAP(header.str_size);
+        header.magic = TWC_SWAP(header.magic);
+        header.name_size = TWC_SWAP(header.name_size);
+        header.bool_count = TWC_SWAP(header.bool_count);
+        header.num_count = TWC_SWAP(header.num_count);
+        header.str_count = TWC_SWAP(header.str_count);
+        header.str_size = TWC_SWAP(header.str_size);
     }
-    str_table = TW_MALLOC(header.str_size, char);
+    str_table = TWC_MALLOC(header.str_size, char);
 
     /*
      * Verify file is a terminfo binary 
      */
-    if (header.magic != TW_TERM_MAGIC)
+    if (header.magic != TWT_TERM_MAGIC)
     {
         close(fd);
         fprintf(stderr,
-            "tw_tload_terminfo(): Bad magic number (%o) in terminfo entry %s.\n",
+            "twt_load_terminfo(): Bad magic number (%o) in terminfo entry %s.\n",
             header.magic, filename);
         return (-1);
     }
@@ -130,7 +130,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read terminal names 
      */
-    read(fd, term_names, TW_MIN(127, header.name_size));
+    read(fd, term_names, TWC_MIN(127, header.name_size));
     term_names[127] = '\0';
     if (header.name_size > 127)
         lseek(fd, (long)(header.name_size - 127), SEEK_CUR);
@@ -142,14 +142,14 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read booleans 
      */
-    read(fd, booleans, TW_MIN(TW_MAX_BOOLEANS, header.bool_count));
-    if (header.bool_count > TW_MAX_BOOLEANS)
-        lseek(fd, (long)(header.bool_count - TW_MAX_BOOLEANS), SEEK_CUR);
+    read(fd, booleans, TWC_MIN(TWT_MAX_BOOLEANS, header.bool_count));
+    if (header.bool_count > TWT_MAX_BOOLEANS)
+        lseek(fd, (long)(header.bool_count - TWT_MAX_BOOLEANS), SEEK_CUR);
     else
-        for (i = header.bool_count; i < TW_MAX_BOOLEANS; i++)
+        for (i = header.bool_count; i < TWT_MAX_BOOLEANS; i++)
             booleans[i] = 0;
 
-    if (TW_ODD(header.name_size + header.bool_count))
+    if (TWC_ODD(header.name_size + header.bool_count))
         read(fd, &ch, 1);
 
 #ifdef  DEBUG
@@ -162,17 +162,17 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read numbers 
      */
-    read(fd, numbers, TW_MIN(TW_MAX_NUMBERS, header.num_count) * 2);
+    read(fd, numbers, TWC_MIN(TWT_MAX_NUMBERS, header.num_count) * 2);
     if (MUST_SWAP)
     {
-        for (i = 0; i < TW_MIN(header.num_count, TW_MAX_NUMBERS); i++)
-            numbers[i] = TW_SWAP(numbers[i]);
+        for (i = 0; i < TWC_MIN(header.num_count, TWT_MAX_NUMBERS); i++)
+            numbers[i] = TWC_SWAP(numbers[i]);
     }
 
-    if (header.num_count > TW_MAX_NUMBERS)
-        lseek(fd, (long)(2 * (header.num_count - TW_MAX_NUMBERS)), SEEK_CUR);
+    if (header.num_count > TWT_MAX_NUMBERS)
+        lseek(fd, (long)(2 * (header.num_count - TWT_MAX_NUMBERS)), SEEK_CUR);
     else
-        for (i = header.num_count; i < TW_MAX_NUMBERS; i++)
+        for (i = header.num_count; i < TWT_MAX_NUMBERS; i++)
             numbers[i] = -1;
 
 #ifdef DEBUG
@@ -184,14 +184,14 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Read string offsets 
      */
-    num_strings = TW_MIN(TW_MAX_STRINGS, header.str_count);
+    num_strings = TWC_MIN(TWT_MAX_STRINGS, header.str_count);
 #ifdef DEBUG
     fprintf(stderr, "Reading %d strings...\n", header.str_count);
 #endif
     bytes_read = read(fd, offset, sizeof(*offset) * num_strings);
     if (bytes_read <= 0)
     {
-        fprintf(stderr, "tw_tload_terminfo(): Could not read strings.\n");
+        fprintf(stderr, "twt_load_terminfo(): Could not read strings.\n");
         close(fd);
         return (-1);
     }
@@ -200,7 +200,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     {
         for (i = 0; i < bytes_read / 2; i++)
         {
-            offset[i] = TW_SWAP(offset[i]);
+            offset[i] = TWC_SWAP(offset[i]);
             strings[i] = (offset[i] == -1) ? NULL : str_table + offset[i];
         }
     } else
@@ -209,10 +209,10 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
             strings[i] = (offset[i] == -1) ? NULL : str_table + offset[i];
     }
 
-    if (header.str_count > TW_MAX_STRINGS)
-        lseek(fd, (long)(2 * (header.str_count - TW_MAX_STRINGS)), SEEK_CUR);
+    if (header.str_count > TWT_MAX_STRINGS)
+        lseek(fd, (long)(2 * (header.str_count - TWT_MAX_STRINGS)), SEEK_CUR);
     else
-        for (i = header.str_count; i < TW_MAX_STRINGS; i++)
+        for (i = header.str_count; i < TWT_MAX_STRINGS; i++)
             strings[i] = NULL;
 
 #ifdef DEBUG
@@ -225,7 +225,7 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     close(fd);
     if (bytes_read != header.str_size)
     {
-        fprintf(stderr, "tw_tload_terminfo(): Error reading string table.\n");
+        fprintf(stderr, "twt_load_terminfo(): Error reading string table.\n");
         return (-1);
     }
 
@@ -245,6 +245,6 @@ int tw_tload_terminfo(char *term_name, tw_term_t * terminal)
     /*
      * Assign values to named fields in tw_term_t structure 
      */
-    tw_tinit_names(terminal, booleans, numbers, strings);
+    twt_init_names(terminal, booleans, numbers, strings);
     return (0);
 }

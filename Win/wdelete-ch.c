@@ -1,24 +1,24 @@
 #include <string.h>
 #include "twintk.h"
 
-void tw_wdel_ch(tw_win_t * win)
+void tww_del_ch(tw_win_t * win)
 {
     /*
      * Update screen image 
      */
-    tw_idelete_ch(&win->image);
+    twi_delete_ch(&win->image);
 
     /*
      * Update physical screen 
      */
-    TW_WSYNC_COLORS(win);
-    tw_wsync_modes(win);
+    TWW_SYNC_COLORS(win);
+    tww_sync_modes(win);
 
-    if (TW_WFULL_WIDTH_VIEW(win))
+    if (TWW_FULL_WIDTH_VIEW(win))
     {
-	TW_WSYNC_CURSOR(win);
-	tw_tdelete_ch(win->terminal);
+	TWW_SYNC_CURSOR(win);
+	twt_delete_ch(win->terminal);
     } else
-	tw_wredraw_line(win, TW_WCUR_LINE(win), TW_WCUR_COL(win),
-            TW_WCOLS(win) - 1);
+	tww_redraw_line(win, TWW_CUR_LINE(win), TWW_CUR_COL(win),
+            TWW_COLS(win) - 1);
 }

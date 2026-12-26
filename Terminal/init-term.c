@@ -9,7 +9,7 @@
 #include <xtend/string.h>       // xt_strblank()
 #include "twintk-term.h"
 
-tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
+tw_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     unsigned flags)
 {
     tw_term_t *terminal;
@@ -27,9 +27,9 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Allocate terminal structure 
      */
-    if ((terminal = TW_MALLOC(1, tw_term_t)) == NULL)
+    if ((terminal = TWC_MALLOC(1, tw_term_t)) == NULL)
     {
-        fprintf(stderr, "tw_init_term(): Cannot allocate structure.\n");
+        fprintf(stderr, "twt_init_term(): Cannot allocate structure.\n");
         exit(EX_UNAVAILABLE);
     }
 
@@ -49,16 +49,16 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
             termtype = getenv("TERM");
         if ((termtype == NULL) || xt_strblank(termtype))
         {
-            fprintf(stderr, "tw_init_term(): getenv(\"TERM\") failed.\n");
+            fprintf(stderr, "twt_init_term(): getenv(\"TERM\") failed.\n");
             return (NULL);
         }
     }
-    strlcpy(terminal->term_type, termtype, TW_MAX_TERM_NAME);
+    strlcpy(terminal->term_type, termtype, TWT_TERM_NAME_MAX);
 
     /*
      * Load terminfo data 
      */
-    error = tw_tload_terminfo(termtype, terminal);
+    error = twt_load_terminfo(termtype, terminal);
     switch (error)
     {
     case -1:
@@ -67,7 +67,7 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
         break;
     default:
         fprintf(stderr,
-            "read_terminfo(): Weird return value from tw_tload_terminfo().\n");
+            "read_terminfo(): Weird return value from twt_load_terminfo().\n");
         exit(1);
     }
 
@@ -79,7 +79,7 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Initialize alternate character set map 
      */
-    tw_tinit_acsmap(terminal);
+    twt_init_acsmap(terminal);
 
     /*
      * Initialize window list for wredraw_all 
@@ -95,9 +95,9 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
      * Initialize terminal 
      */
     terminal->use_delays = 1;   /* Use delays after each magic sequence */
-    terminal->event_mask = TW_KEY_PRESS | TW_BUTTON1_PRESS | TW_BUTTON3_PRESS | TW_MOTION;
+    terminal->event_mask = TWT_KEY_PRESS | TWT_BUTTON1_PRESS | TWT_BUTTON3_PRESS | TWT_MOTION;
     terminal->event_top = 0;
-    terminal->button_status = TW_BUTTON_UP;
+    terminal->button_status = TWT_BUTTON_UP;
     terminal->windowid = -1;
 
     /*
@@ -106,7 +106,7 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     tcgetattr(fileno(fpout), &terminal->tty_mode);
     terminal->startup_tty_mode = terminal->tty_mode;
     terminal->mode_stack = NULL;
-    tw_tpush_tty(terminal);
+    twt_push_tty(terminal);
 
     /*
      * Initialize file streams 
@@ -117,7 +117,7 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     INIT_MOUSE(terminal->mouse);
     terminal->mouse_pid = -1;
     *terminal->mouse_pipe = '\0';
-    terminal->mouse_pointer_visible = TW_TRUE;
+    terminal->mouse_pointer_visible = TWC_TRUE;
 
     /*
      * Init mouse position 
@@ -130,48 +130,48 @@ tw_term_t *tw_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     /*
      * Init keymap 
      */
-    terminal->max_keys = TW_INITIAL_KEYS;
-    terminal->keymap = TW_MALLOC(terminal->max_keys, tw_sequ_t);
+    terminal->max_keys = TWT_INITIAL_KEYS;
+    terminal->keymap = TWC_MALLOC(terminal->max_keys, twt_sequ_t);
 
     /*
      * Init input mask 
      */
-    TW_TSELECT_INPUT(terminal, TW_KEY_PRESS | TW_BUTTON_PRESS | TW_BUTTON_RELEASE);
+    TWT_SELECT_INPUT(terminal, TWT_KEY_PRESS | TWT_BUTTON_PRESS | TWT_BUTTON_RELEASE);
 
-    if ((buff = TW_MALLOC(TW_TBUFF_SIZE, char)) == NULL)
+    if ((buff = TWC_MALLOC(TWT_BUFF_SIZE, char)) == NULL)
     {
-        fprintf(fperr, "tw_init_term(): Cannot malloc output buffer.\n");
+        fprintf(fperr, "twt_init_term(): Cannot malloc output buffer.\n");
         exit(1);
     }
     fflush(terminal->fpout);
-    setvbuf(terminal->fpout, buff, _IOFBF, TW_TBUFF_SIZE);
-    if (flags & MOUSE_ON)
-        tw_tadd_key_mouse(terminal);
-    tw_tinit_keymap(terminal);
+    setvbuf(terminal->fpout, buff, _IOFBF, TWT_BUFF_SIZE);
+    if (flags & TWT_MOUSE_ON)
+        twt_add_key_mouse(terminal);
+    twt_init_keymap(terminal);
 
     /*
-     * Force tw_tset_foreground() and tw_tset_background() to send 
+     * Force twt_set_foreground() and twt_set_background() to send 
      * B&W color magic sequences in case terminal has been left in
      * some other colors 
      */
-    if (TW_TCOLOR_TERM(terminal))
+    if (TWT_COLOR_TERM(terminal))
     {
-        TW_ISET_FOREGROUND(&terminal->image, -1);
-        TW_ISET_BACKGROUND(&terminal->image, -1);
+        TWI_SET_FOREGROUND(&terminal->image, -1);
+        TWI_SET_BACKGROUND(&terminal->image, -1);
     }
 
     /*
      * Set terminal to white on black 
      */
-    tw_tset_foreground(terminal, TW_WHITE);
-    tw_tset_background(terminal, TW_BLACK);
+    twt_set_foreground(terminal, TWC_WHITE);
+    twt_set_background(terminal, TWC_BLACK);
 
-    TW_TENABLE_ACS(terminal);
+    TWT_ENABLE_ACS(terminal);
     return (terminal);
 }
 
 
-void tw_tinit_acsmap(tw_term_t * terminal)
+void twt_init_acsmap(tw_term_t * terminal)
 {
     unsigned char *p;
 
@@ -184,36 +184,36 @@ void tw_tinit_acsmap(tw_term_t * terminal)
      * Init to defaults in case ACS char not present 
      */
     for (c = 0; c < 256; ++c)
-        terminal->acs_map[c] = TW_ACS_MISSING;
+        terminal->acs_map[c] = TWT_ACS_MISSING;
 
     /*
      * Some default look-alikes for common ACS chars 
      */
-    TW_ACS_ULCORNER(terminal) |= '*';
-    TW_ACS_LLCORNER(terminal) |= '*';
-    TW_ACS_URCORNER(terminal) |= '*';
-    TW_ACS_LRCORNER(terminal) |= '*';
-    TW_ACS_RTEE(terminal) |= '|';
-    TW_ACS_LTEE(terminal) |= '|';
-    TW_ACS_BTEE(terminal) |= '-';
-    TW_ACS_TTEE(terminal) |= '-';
-    TW_ACS_HLINE(terminal) |= '-';
-    TW_ACS_VLINE(terminal) |= '|';
-    TW_ACS_PLUS(terminal) |= '+';
-    TW_ACS_S1(terminal) |= '-';
-    TW_ACS_S9(terminal) |= '_';
-    TW_ACS_DIAMOND(terminal) |= '*';
-    TW_ACS_CKBOARD(terminal) |= '#';
-    TW_ACS_DEGREE(terminal) |= '`';
-    TW_ACS_PLMINUS(terminal) |= '~';
-    TW_ACS_BULLET(terminal) |= 'o';
-    TW_ACS_LARROW(terminal) |= '<';
-    TW_ACS_RARROW(terminal) |= '>';
-    TW_ACS_UARROW(terminal) |= '^';
-    TW_ACS_DARROW(terminal) |= 'v';
-    TW_ACS_BOARD(terminal) |= '#';
-    TW_ACS_LANTERN(terminal) |= '&';
-    TW_ACS_BLOCK(terminal) |= ' ';
+    TWT_ACS_ULCORNER(terminal) |= '*';
+    TWT_ACS_LLCORNER(terminal) |= '*';
+    TWT_ACS_URCORNER(terminal) |= '*';
+    TWT_ACS_LRCORNER(terminal) |= '*';
+    TWT_ACS_RTEE(terminal) |= '|';
+    TWT_ACS_LTEE(terminal) |= '|';
+    TWT_ACS_BTEE(terminal) |= '-';
+    TWT_ACS_TTEE(terminal) |= '-';
+    TWT_ACS_HLINE(terminal) |= '-';
+    TWT_ACS_VLINE(terminal) |= '|';
+    TWT_ACS_PLUS(terminal) |= '+';
+    TWT_ACS_S1(terminal) |= '-';
+    TWT_ACS_S9(terminal) |= '_';
+    TWT_ACS_DIAMOND(terminal) |= '*';
+    TWT_ACS_CKBOARD(terminal) |= '#';
+    TWT_ACS_DEGREE(terminal) |= '`';
+    TWT_ACS_PLMINUS(terminal) |= '~';
+    TWT_ACS_BULLET(terminal) |= 'o';
+    TWT_ACS_LARROW(terminal) |= '<';
+    TWT_ACS_RARROW(terminal) |= '>';
+    TWT_ACS_UARROW(terminal) |= '^';
+    TWT_ACS_DARROW(terminal) |= 'v';
+    TWT_ACS_BOARD(terminal) |= '#';
+    TWT_ACS_LANTERN(terminal) |= '&';
+    TWT_ACS_BLOCK(terminal) |= ' ';
 
     if (terminal->acs_chars != NULL)
     {
@@ -258,15 +258,15 @@ void resize_terminal(tw_term_t * terminal)
     {
         if (ioctl(1, TIOCGWINSZ, &wsize) != -1)
         {
-            still_no_size = TW_FALSE;
+            still_no_size = TWC_FALSE;
             if (wsize.ws_row)
                 terminal->lines = wsize.ws_row;
             if (wsize.ws_col)
                 terminal->columns = wsize.ws_col;
         } else
-            still_no_size = TW_TRUE;
+            still_no_size = TWC_TRUE;
     } else
-        still_no_size = TW_FALSE;
+        still_no_size = TWC_FALSE;
 
     /*
      * Check TERMCAP variable for xterm size.  This is the least reliable
@@ -286,6 +286,6 @@ void resize_terminal(tw_term_t * terminal)
     /*
      * Set up screen image buffer 
      */
-    tw_new_image(&terminal->image, terminal->lines, terminal->columns, TW_IMAGE_PLAIN);
-    TW_ISET_AUTO_SCROLL(&terminal->image);
+    twi_new_image(&terminal->image, terminal->lines, terminal->columns, TWI_PLAIN);
+    TWI_SET_AUTO_SCROLL(&terminal->image);
 }

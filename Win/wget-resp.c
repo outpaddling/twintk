@@ -5,7 +5,7 @@
  * Get a single key stroke response and validate
  ************************************************/
 
-int tw_wget_response(tw_win_t * win, char valid[])
+int tww_get_response(tw_win_t * win, char valid[])
 {
     int ch;
 
@@ -14,7 +14,7 @@ int tw_wget_response(tw_win_t * win, char valid[])
      */
     do
     {
-	ch = tw_wgetc(win);
+	ch = tww_getc(win);
     } while (strchr(valid, ch) == NULL);
     return (ch);
 }

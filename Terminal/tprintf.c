@@ -33,9 +33,9 @@
 #include "twintk-term.h"
 
 #ifdef __STDC__
-int tw_tprintf(tw_term_t * terminal, char *format, ...)
+int twt_printf(tw_term_t * terminal, char *format, ...)
 #else
-int tw_tprintf(terminal, format)
+int twt_printf(terminal, format)
 	tw_term_t *terminal;
 	char *format;
 #endif
@@ -47,6 +47,6 @@ int tw_tprintf(terminal, format)
 
     va_start(arg, format);
     stat = vsnprintf(temp, 1024, format, arg);
-    tw_tputs(terminal, temp);
+    twt_puts(terminal, temp);
     return (stat);
 }

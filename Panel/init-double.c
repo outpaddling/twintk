@@ -3,17 +3,17 @@
 //#include <xtend.h>
 #include "twintk.h"
 
-void tw_pinit_double(tw_panel_t * panel, int line, int col, double min,
+void twp_init_double(tw_panel_t * panel, int line, int col, double min,
     double max, char *prompt, char *help, double *double_ptr)
 {
-    tw_pfield_t *field;
+    twp_field_t *field;
 
-    tw_pexpand_panel_if_needed(panel);
-    field = TW_PNEXT_FIELD(panel);
+    twp_expand_panel_if_needed(panel);
+    field = TWP_NEXT_FIELD(panel);
 
     field->line = line;
     field->col = col;
-    field->data_type = TW_PDOUBLE;
+    field->data_type = TWP_DOUBLE;
     field->double_min = min;
     field->double_max = max;
     field->prompt = prompt;

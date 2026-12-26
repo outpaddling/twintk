@@ -1,27 +1,10 @@
 Goals:
-    o   Prefix all symbols with 'tw_' or 'TW_'.
-    o   Prefix followed by 'I|i', 'T|t', 'W|w', or 'P|p' to indicate image,
-	terminal, win, or panel functions, unless the name contains 'image',
-	'term', 'win', or 'panel'.
-	Ex: tw_wgetc(), tw_new_win(), TW_WCOLS()
-    
-General changes:
-    Most symbols were simply prefixed with tw_ or TW_ if they were not before.
+    o   Prefix all symbols with 'twc_', 'twi_', "twt_', 'tww_', 'twp_',
+	or upper-case equivalents for common, image, terminal, win, or panel
+	functions.
+	Ex: tww_getc(), tww_new_win(), TWW_COLS(), TWC_MODE_UNDERLINE, etc.
 
-twintk-image.h:
-    Examples:
-	UPPER_LEFT() -> TW_BORDER_UPPER_LEFT()
-	PLAIN -> TW_IMAGE_PLAIN, etc.
-	NORMAL_MODE -> TW_MODE_NORMAL, etc.
-    Likewise for all other macros in those groups
-
-Add 't' after 'tw_' for terminal functions:
-    init_keymap -> tw_tinit_keymap
-    init_names -> tw_tinit_names
-    init_acsmap -> tw_tinit_acsmap
-    load_termcap -> tw_tload_termcap
-    load_tinfo -> tw_tload_terminfo
-    raw_print -> tw_traw_print
+FIXME: Multistep changes below, clean these up
 
 Other:
     event_type -> tw_event_category_t
@@ -66,3 +49,27 @@ tw_set_win_attr -> tw_wset_attr
 tw_wclear_to_eol -> tw_wclear_eol
 list_files -> tw_plist_files
 goto_field -> tw_pgoto_field
+MOUSE_ON -> TW_TMOUSE_ON
+tww_redraw -> twt_redraw_all_wins
+twt_redraw_all_wins -> tww_redraw
+tww_redraw_all -> twt_redraw_all_wins
+tww_response_win -> twt_response_win
+tww_show_list -> twt_print_win_list
+tw_check_position -> tww_check_position
+tw_button_action_key -> tww_button_action_key
+tw_digit -> tww_digit
+tww_str_t -> tw_str_t
+TWW_VERBATIM -> TW_VERBATIM
+TWW_CAPS -> TW_CAPS
+TWW_UPPER_CASE -> TW_UPPER_CASE
+TWW_LOWER_CASE -> TW_LOWER_CASE
+TWW_SECURE -> TW_SECURE
+TW_CAPS -> TW_CAPITALIZE
+tw_str_t -> twc_str_t
+tw_border_t -> twc_border_t
+tw_sequ_t -> twt_sequ_t
+tw_event_t -> twt_event_t
+tw_keyseq_t -> twt_keyseq_t
+tw_winlist_t -> twt_winlist_t
+TWT_PSPEC_LEN -> TWP_SPEC_LEN
+TWT_PST_LEN -> TWP_ST_LEN

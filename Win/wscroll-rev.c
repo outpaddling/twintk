@@ -1,30 +1,30 @@
 #include "twintk.h"
 
-void tw_wscroll_reverse(tw_win_t * win)
+void tww_scroll_reverse(tw_win_t * win)
 {
-    tw_iscroll_reverse(&win->image, TW_WSCROLL_TOP(win), TW_WSCROLL_BOTTOM(win));
-    tw_wscroll_reverse_physical(win);
+    twi_scroll_reverse(&win->image, TWW_SCROLL_TOP(win), TWW_SCROLL_BOTTOM(win));
+    tww_scroll_reverse_physical(win);
 }
 
 
-void tw_wscroll_reverse_physical(tw_win_t * win)
+void tww_scroll_reverse_physical(tw_win_t * win)
 {
     int top, bottom, reset;
 
-    if (TW_WFULL_WIDTH_VIEW(win))
+    if (TWW_FULL_WIDTH_VIEW(win))
     {
-	TW_WSYNC_COLORS(win);
-	tw_wsync_modes(win);
-	top = TW_TSCROLL_TOP(win->terminal);
-	bottom = TW_TSCROLL_BOTTOM(win->terminal);
+	TWW_SYNC_COLORS(win);
+	tww_sync_modes(win);
+	top = TWT_SCROLL_TOP(win->terminal);
+	bottom = TWT_SCROLL_BOTTOM(win->terminal);
 	reset = ((top != win->screen_line) ||
-	    (bottom != win->screen_line + TW_WLINES(win) - 1));
+	    (bottom != win->screen_line + TWW_LINES(win) - 1));
 	if (reset)
-	    tw_tchange_scroll_region(win->terminal, win->screen_line,
-	        win->screen_line + TW_WLINES(win) - 1);
-	tw_tscroll_reverse(win->terminal);
+	    twt_change_scroll_region(win->terminal, win->screen_line,
+	        win->screen_line + TWW_LINES(win) - 1);
+	twt_scroll_reverse(win->terminal);
 	if (reset)
-	    tw_tchange_scroll_region(win->terminal, top, bottom);
+	    twt_change_scroll_region(win->terminal, top, bottom);
     } else
-	TW_WRESTORE_WIN(win);
+	TWW_RESTORE_WIN(win);
 }

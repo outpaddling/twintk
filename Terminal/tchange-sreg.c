@@ -6,7 +6,7 @@
  * Change the scrolling region on terminal screen
  *************************************************/
 
-int tw_tchange_scroll_region(tw_term_t * terminal, int top, int bottom)
+int twt_change_scroll_region(tw_term_t * terminal, int top, int bottom)
 {
     char *sc;
 
@@ -20,12 +20,12 @@ int tw_tchange_scroll_region(tw_term_t * terminal, int top, int bottom)
         /*
          * Change terminal 
          */
-        tw_traw_print(terminal, tw_tparm(sc, top, bottom));
+        twt_raw_print(terminal, twt_parm(sc, top, bottom));
     }
 
     /*
      * Change image 
      */
-    tw_ichange_scroll_region(&terminal->image, top, bottom);
-    return (TW_SUCCESS);
+    twi_change_scroll_region(&terminal->image, top, bottom);
+    return (TWC_SUCCESS);
 }

@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void tw_init_image(tw_image_t * image, int lines, int cols, int traits)
+void twi_init_image(tw_image_t * image, int lines, int cols, int traits)
 {
     /*
      * Initialize screen control variables 
@@ -20,14 +20,14 @@ void tw_init_image(tw_image_t * image, int lines, int cols, int traits)
     /*
      * If it thinks the current color = requested, it won't 
      */
-    image->cur_attr.foreground = TW_WHITE;
-    image->cur_attr.background = TW_BLACK;
-    image->cur_attr.mode = TW_MODE_NORMAL;
+    image->cur_attr.foreground = TWC_WHITE;
+    image->cur_attr.background = TWC_BLACK;
+    image->cur_attr.mode = TWC_MODE_NORMAL;
 
     /*
      * Set traits 
      */
-    image->wrap_on = !(traits & TW_IMAGE_NO_WRAP);
-    image->insert_mode = traits & TW_IMAGE_INSERT_MODE;
-    image->auto_scroll = !(traits & TW_IMAGE_NO_AUTO_SCROLL);
+    image->wrap_on = !(traits & TWI_NO_WRAP);
+    image->insert_mode = traits & TWI_INSERT_MODE;
+    image->auto_scroll = !(traits & TWI_NO_AUTO_SCROLL);
 }

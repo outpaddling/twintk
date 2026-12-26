@@ -13,7 +13,7 @@
 #include "twintk-term.h"
 
 int
-tw_st_get_seq(tw_sequ_t table[], int first, FILE * stream, char key_seq[],
+tw_st_get_seq(twt_sequ_t table[], int first, FILE * stream, char key_seq[],
     size_t max_len)
 {
     int s, len = 1, start = 0, diff = 0, chars = 1;
@@ -57,7 +57,7 @@ tw_st_get_seq(tw_sequ_t table[], int first, FILE * stream, char key_seq[],
         } else                  /* If no match, quit now */
         {
             key_seq[len] = '\0';
-            return (TW_UNDEFINED_KEY);
+            return (TWT_UNDEFINED_KEY);
         }
     }
 
@@ -66,7 +66,7 @@ tw_st_get_seq(tw_sequ_t table[], int first, FILE * stream, char key_seq[],
      */
     key_seq[len] = '\0';
     if (len == max_len)
-        return TW_SEQ_TOO_LONG;
+        return TWT_SEQ_TOO_LONG;
     else
-        return TW_UNDEFINED_KEY;
+        return TWT_UNDEFINED_KEY;
 }

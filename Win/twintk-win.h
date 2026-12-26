@@ -34,183 +34,180 @@ struct tw_win
     tw_image_t image;
 };
 
-typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
-	       TW_WSECURE
-	     } tw_wstr_t;
-
-/* tw_wget_item() stuff */
-#define TW_WHLINE           "\001"
-#define TW_WOUTSIDE_WIN     -1
-#define TW_WHIT_HLINE       -2
-#define TW_WMENU_TEXT_LEN   30
+/* tww_get_item() stuff */
+#define TWW_HLINE           "\001"
+#define TWW_OUTSIDE_WIN     -1
+#define TWW_HIT_HLINE       -2
+#define TWW_MENU_TEXT_LEN   30
 
 /* Screen input stuff */
 // #define TWC_BUFF_LEN    256
 // #define TWC_BELL            '\007'
-#define TW_WINVALID_DIGIT   -1
-#define TW_WCLICK_MENU -2
+#define TWW_INVALID_DIGIT   -1
+#define TWW_CLICK_MENU -2
 
 /*
- *  Pass this to screen_line and/or screen_col args of tw_wnew_win() to
+ *  Pass this to screen_line and/or screen_col args of tww_new_win() to
  *  automatically center the new window.
  */
-#define TW_WCENTER_WIN    32767
+#define TWW_CENTER_WIN    32767
 
+// FIXME: Move these to another header?
 /* screen_input() related definitions */
-#define TW_WINPUT_DONE     '\004'
-#define TW_WINPUT_CANCEL   '\003'
+#define TWW_INPUT_DONE     '\004'
+#define TWW_INPUT_CANCEL   '\003'
 
-#define TW_WEND_INPUT(c,e) ( (c==TW_KEY_ENTER) || (c=='\r') || (c=='\n') || \
-			(c==16) || (c==TW_WINPUT_DONE) || \
-			(c==TW_WINPUT_CANCEL) || (c == '\033') || \
-			(c==TW_KEY_DOWN) || (c == TW_KEY_UP) || (c == '\t') ||\
-			(c == TW_KEY_MOUSE) )
+#define TWW_END_INPUT(c,e) ( (c==TWT_KEY_ENTER) || (c=='\r') || (c=='\n') || \
+			(c==16) || (c==TWW_INPUT_DONE) || \
+			(c==TWW_INPUT_CANCEL) || (c == '\033') || \
+			(c==TWT_KEY_DOWN) || (c == TWT_KEY_UP) || (c == '\t') ||\
+			(c == TWT_KEY_MOUSE) )
 
 /* Column where centered string should begin */
-#define TW_WCENTER_STRING_COL(w,s)  ((unsigned)(TW_WCOLS(w) - strlen(s)) >> 1)
+#define TWW_CENTER_STRING_COL(win,s)  ((unsigned)(TWW_COLS(win) - strlen(s)) >> 1)
 
 // extern int TWC_WIN_DEBUG;
 
-#define TW_WCOLS(win)              TW_ICOLS(&(win)->image)
-#define TW_WLINES(win)             TW_ILINES(&(win)->image)
-#define TW_WCUR_COL(win)           TW_ICUR_COL(&(win)->image)
-#define TW_WCUR_LINE(win)          TW_ICUR_LINE(&(win)->image)
-#define TW_WCUR_VIEW_COL(win)      ( TW_ICUR_COL(&(win)->image) \
+#define TWW_COLS(win)              TWI_COLS(&(win)->image)
+#define TWW_LINES(win)             TWI_LINES(&(win)->image)
+#define TWW_CUR_COL(win)           TWI_CUR_COL(&(win)->image)
+#define TWW_CUR_LINE(win)          TWI_CUR_LINE(&(win)->image)
+#define TWW_CUR_VIEW_COL(win)      ( TWI_CUR_COL(&(win)->image) \
 				    - (win)->first_vis_col )
-#define TW_WCUR_VIEW_LINE(win)     ( TW_ICUR_LINE(&(win)->image) \
+#define TWW_CUR_VIEW_LINE(win)     ( TWI_CUR_LINE(&(win)->image) \
 				    - (win)->first_vis_line )
-#define TW_WSCREEN_LINE(win)       (win)->screen_line
-#define TW_WSCREEN_COL(win)        (win)->screen_col
-#define TW_WSCREEN_CUR_LINE(win)   (TW_ICUR_LINE(&(win)->image) + (win)->screen_line )
-#define TW_WSCREEN_CUR_COL(win)    (TW_ICUR_COL(&(win)->image) + (win)->screen_col )
-#define TW_WVIEW_LINES(win)        (win)->view_lines
-#define TW_WVIEW_COLS(win)         (win)->view_cols
-#define TW_WFIND_CURSOR(win,l,c)   TW_IFIND_CURSOR(&(win)->image,l,c)
+#define TWW_SCREEN_LINE(win)       (win)->screen_line
+#define TWW_SCREEN_COL(win)        (win)->screen_col
+#define TWW_SCREEN_CUR_LINE(win)   (TWI_CUR_LINE(&(win)->image) + (win)->screen_line )
+#define TWW_SCREEN_CUR_COL(win)    (TWI_CUR_COL(&(win)->image) + (win)->screen_col )
+#define TWW_VIEW_LINES(win)        (win)->view_lines
+#define TWW_VIEW_COLS(win)         (win)->view_cols
+#define TWW_FIND_CURSOR(win,l,c)   TWI_FIND_CURSOR(&(win)->image,l,c)
 
-#define TW_WSET_MODES(win,mode)    TW_ISET_MODES(&(win)->image,mode)
-#define TW_WCUR_MODES(win)         TW_ICUR_MODES(&(win)->image)
-#define TW_WCUR_FOREGROUND(win)    TW_ICUR_FOREGROUND(&(win)->image)
-#define TW_WCUR_BACKGROUND(win)    TW_ICUR_BACKGROUND(&(win)->image)
-#define TW_WCUR_ATTR(win)          TW_ICUR_ATTR(&(win)->image)
+#define TWW_SET_MODES(win,mode)    TWI_SET_MODES(&(win)->image,mode)
+#define TWW_CUR_MODES(win)         TWI_CUR_MODES(&(win)->image)
+#define TWW_CUR_FOREGROUND(win)    TWI_CUR_FOREGROUND(&(win)->image)
+#define TWW_CUR_BACKGROUND(win)    TWI_CUR_BACKGROUND(&(win)->image)
+#define TWW_CUR_ATTR(win)          TWI_CUR_ATTR(&(win)->image)
 
-#define TW_WCHAR(win,l,c)          TW_ICHAR(&(win)->image,l,c)
-#define TW_WATTR(win,l,c)          TW_IATTR(&(win)->image,l,c)
-#define TW_WMODES(win,l,c)         TW_IMODES(&(win)->image,l,c)
-#define TW_WFOREGROUND(win,l,c)    TW_IFOREGROUND(&(win)->image,l,c)
-#define TW_WBACKGROUND(win,l,c)    TW_IBACKGROUND(&(win)->image,l,c)
+#define TWW_CHAR(win,l,c)          TWI_CHAR(&(win)->image,l,c)
+#define TWW_ATTR(win,l,c)          TWI_ATTR(&(win)->image,l,c)
+#define TWW_MODES(win,l,c)         TWI_MODES(&(win)->image,l,c)
+#define TWW_FOREGROUND(win,l,c)    TWI_FOREGROUND(&(win)->image,l,c)
+#define TWW_BACKGROUND(win,l,c)    TWI_BACKGROUND(&(win)->image,l,c)
 
-#define TW_WINSERT_MODE_ON(win)    TW_IINSERT_MODE_ON(&(win)->image)
-// #define TW_WTTY_MODE_ON(win)       TW_ITTY_MODE_ON(&(win)->image)
+#define TWW_INSERT_MODE_ON(win)    TWI_INSERT_MODE_ON(&(win)->image)
+// #define TWW_TTY_MODE_ON(win)       TWI_TTY_MODE_ON(&(win)->image)
 
-#define TW_WSCROLL_TOP(win)        TW_ISCROLL_TOP(&(win)->image)
-#define TW_WSCROLL_BOTTOM(win)     TW_ISCROLL_BOTTOM(&(win)->image)
-#define TW_WSET_AUTO_SCROLL(win)   TW_ISET_AUTO_SCROLL(&(win)->image)
-#define TW_WUNSET_AUTO_SCROLL(win) TW_IUNSET_AUTO_SCROLL(&(win)->image)
-#define TW_WAUTO_SCROLL(win)       TW_IAUTO_SCROLL(&(win)->image)
+#define TWW_SCROLL_TOP(win)        TWI_SCROLL_TOP(&(win)->image)
+#define TWW_SCROLL_BOTTOM(win)     TWI_SCROLL_BOTTOM(&(win)->image)
+#define TWW_SET_AUTO_SCROLL(win)   TWI_SET_AUTO_SCROLL(&(win)->image)
+#define TWW_UNSET_AUTO_SCROLL(win) TWI_UNSET_AUTO_SCROLL(&(win)->image)
+#define TWW_AUTO_SCROLL(win)       TWI_AUTO_SCROLL(&(win)->image)
 
-#define TW_WREDRAW_WIN(win)        if ( TW_WHAS_SHADOW((win)) || TW_WHAS_OUTBORDER((win)) )\
-				    tw_wredraw((win)->parent_win,0,0,TW_WLINES((win)->parent_win)-1,TW_WCOLS((win)->parent_win)-1);\
+#define TWW_REDRAW_WIN(win)        if ( TWW_HAS_SHADOW((win)) || TWW_HAS_OUTBORDER((win)) )\
+				    tww_redraw((win)->parent_win,0,0,TWW_LINES((win)->parent_win)-1,TWW_COLS((win)->parent_win)-1);\
 				else\
-				    tw_wredraw((win),0,0,TW_WLINES((win))-1,TW_WCOLS((win))-1)
+				    tww_redraw((win),0,0,TWW_LINES((win))-1,TWW_COLS((win))-1)
 
-#define TW_WRESTORE_WIN(win)       if ( TW_WHAS_SHADOW((win)) || TW_WHAS_OUTBORDER((win)) )\
-				    tw_wrestore((win)->parent_win,0,0,TW_WLINES((win)->parent_win)-1,TW_WCOLS((win)->parent_win)-1);\
+#define TWW_RESTORE_WIN(win)       if ( TWW_HAS_SHADOW((win)) || TWW_HAS_OUTBORDER((win)) )\
+				    tww_restore((win)->parent_win,0,0,TWW_LINES((win)->parent_win)-1,TWW_COLS((win)->parent_win)-1);\
 				else\
-				    tw_wrestore((win),0,0,TW_WLINES((win))-1,TW_WCOLS((win))-1)
+				    tww_restore((win),0,0,TWW_LINES((win))-1,TWW_COLS((win))-1)
 
-#define TW_WFLUSH_OUT(win)         TW_TFLUSH_OUT((win)->terminal)
+#define TWW_FLUSH_OUT(win)         TWT_FLUSH_OUT((win)->terminal)
 
 /* Scroll bar stuff */
-#define TW_WHBAR_POS(win,num,den)   (1 + (TW_WCOLS(win)-2) * (num) / (den))
-#define TW_WVBAR_POS(win,num,den)   (1 + (TW_WLINES(win)-2) * (num) / (den))
+#define TWW_HBAR_POS(win,num,den)   (1 + (TWW_COLS(win)-2) * (num) / (den))
+#define TWW_VBAR_POS(win,num,den)   (1 + (TWW_LINES(win)-2) * (num) / (den))
 
 
 /* Window (and image) traits */
-#define TW_WSET_TRAIT(win,t)       ((win)->traits |= (t))
-#define TW_WUNSET_TRAIT(win,t)     ((win)->traits &= ~(t))
+#define TWW_SET_TRAIT(win,t)       ((win)->traits |= (t))
+#define TWW_UNSET_TRAIT(win,t)     ((win)->traits &= ~(t))
 
-#define TW_WHAS_SHADOW(win)        ((win)->traits & TW_IMAGE_SHADOW)
-#define TW_WHAS_OUTBORDER(win)     ((win)->traits & TW_IMAGE_OUT_BORDER)
-#define TW_WNO_COLOR(win)          ((win)->traits & TW_IMAGE_NO_COLOR)
-#define TW_WNO_ACS(win)            ((win)->traits & TW_IMAGE_NO_ACS)
+#define TWW_HAS_SHADOW(win)        ((win)->traits & TWI_SHADOW)
+#define TWW_HAS_OUTBORDER(win)     ((win)->traits & TWI_OUT_BORDER)
+#define TWW_NO_COLOR(win)          ((win)->traits & TWI_NO_COLOR)
+#define TWW_NO_ACS(win)            ((win)->traits & TWI_NO_ACS)
 
-#define TW_WIS_SUBWIN(win)         ((win)->parent_win != NULL)
+#define TWW_IS_SUBWIN(win)         ((win)->parent_win != NULL)
 
-#define TW_SET_HIGHLIGHT(win)\
-	if ( !TW_WNO_COLOR(win) && TW_TCOLOR_TERM((win)->terminal) )\
+#define TWW_SET_HIGHLIGHT(win)\
+	if ( !TWW_NO_COLOR(win) && TWT_COLOR_TERM((win)->terminal) )\
 	{\
-	    tw_wset_foreground(win,(win)->highlight.foreground);\
-	    tw_wset_background(win,(win)->highlight.background);\
+	    tww_set_foreground(win,(win)->highlight.foreground);\
+	    tww_set_background(win,(win)->highlight.background);\
 	}\
 	else\
-	    TW_WSET_MODES(win,(win)->highlight.mode)
+	    TWW_SET_MODES(win,(win)->highlight.mode)
 
-#define TW_WSET_NORMAL(win)\
-	if ( !TW_WNO_COLOR(win) && TW_TCOLOR_TERM((win)->terminal) )\
+#define TWW_SET_NORMAL(win)\
+	if ( !TWW_NO_COLOR(win) && TWT_COLOR_TERM((win)->terminal) )\
 	{\
-	    tw_wset_foreground((win),(win)->normal.foreground);\
-	    tw_wset_background((win),(win)->normal.background);\
+	    tww_set_foreground((win),(win)->normal.foreground);\
+	    tww_set_background((win),(win)->normal.background);\
 	}\
 	else\
-	    TW_WSET_MODES((win),(win)->normal.mode)
+	    TWW_SET_MODES((win),(win)->normal.mode)
 
-#define TW_WNORMAL_MODE(win) ((win)->normal.mode)
-#define TW_WHIGHLIGHT_MODE(win) ((win)->highlight.mode)
-#define TW_WNORMAL_FG(win) ((win)->normal.foreground)
-#define TW_WNORMAL_BG(win) ((win)->normal.background)
-#define TW_WHIGHLIGHT_FG(win) ((win)->highlight.foreground)
-#define TW_WHIGHLIGHT_BG(win) ((win)->highlight.background)
+#define TWW_NORMAL_MODE(win) ((win)->normal.mode)
+#define TWW_HIGHLIGHT_MODE(win) ((win)->highlight.mode)
+#define TWW_NORMAL_FG(win) ((win)->normal.foreground)
+#define TWW_NORMAL_BG(win) ((win)->normal.background)
+#define TWW_HIGHLIGHT_FG(win) ((win)->highlight.foreground)
+#define TWW_HIGHLIGHT_BG(win) ((win)->highlight.background)
 
-#define TW_WFULL_WIDTH_VIEW(win) \
-	((win)->view_cols == TW_TCOLS((win)->terminal))
+#define TWW_FULL_WIDTH_VIEW(win) \
+	((win)->view_cols == TWT_COLS((win)->terminal))
 
-#define TW_WFULL_SCREEN_VIEW(win) \
-	( ((win)->view_cols == TW_TCOLS((win)->terminal)) && \
-	  ((win)->view_lines == TW_TLINES((win)->terminal)) )
+#define TWW_FULL_SCREEN_VIEW(win) \
+	( ((win)->view_cols == TWT_COLS((win)->terminal)) && \
+	  ((win)->view_lines == TWT_LINES((win)->terminal)) )
 
-#define TW_WBOTTOM_OF_SCREEN(win) \
-	( (win)->screen_line + TW_WLINES(win) == TW_TLINES((win)->terminal) )
+#define TWW_BOTTOM_OF_SCREEN(win) \
+	( (win)->screen_line + TWW_LINES(win) == TWT_LINES((win)->terminal) )
 
-#define TW_WCURSOR_IN_VIEW(win) \
-	( ( TW_WCUR_LINE(win) <= (win)->first_vis_line + (win)->view_lines ) && \
-	  ( TW_WCUR_COL(win) <= (win)->first_vis_col + (win)->view_cols ) )
+#define TWW_CURSOR_IN_VIEW(win) \
+	( ( TWW_CUR_LINE(win) <= (win)->first_vis_line + (win)->view_lines ) && \
+	  ( TWW_CUR_COL(win) <= (win)->first_vis_col + (win)->view_cols ) )
 
-#define TW_WSYNC_CURSOR(win) \
-	if ( (TW_WSCREEN_CUR_LINE((win)) != TW_TCUR_LINE((win)->terminal)) || \
-	     (TW_WSCREEN_CUR_COL((win)) != TW_TCUR_COL((win)->terminal)) ) \
-	    tw_tmove_to((win)->terminal,TW_WSCREEN_CUR_LINE((win)),\
-		    TW_WSCREEN_CUR_COL((win)))
+#define TWW_SYNC_CURSOR(win) \
+	if ( (TWW_SCREEN_CUR_LINE((win)) != TWT_CUR_LINE((win)->terminal)) || \
+	     (TWW_SCREEN_CUR_COL((win)) != TWT_CUR_COL((win)->terminal)) ) \
+	    twt_move_to((win)->terminal,TWW_SCREEN_CUR_LINE((win)),\
+		    TWW_SCREEN_CUR_COL((win)))
 
-#define TW_WSYNC_COLORS(win)\
-    if (TW_WCUR_FOREGROUND((win)) != TW_TCUR_FOREGROUND((win)->terminal))\
-	tw_tset_foreground(((win))->terminal,TW_WCUR_FOREGROUND((win)));\
-    if (TW_WCUR_BACKGROUND((win)) != TW_TCUR_BACKGROUND((win)->terminal))\
-	tw_tset_background((win)->terminal,TW_WCUR_BACKGROUND((win)))
+#define TWW_SYNC_COLORS(win)\
+    if (TWW_CUR_FOREGROUND((win)) != TWT_CUR_FOREGROUND((win)->terminal))\
+	twt_set_foreground(((win))->terminal,TWW_CUR_FOREGROUND((win)));\
+    if (TWW_CUR_BACKGROUND((win)) != TWT_CUR_BACKGROUND((win)->terminal))\
+	twt_set_background((win)->terminal,TWW_CUR_BACKGROUND((win)))
 
-#define TW_WSET_BORDER(win,b)  ((win)->image.border = (b))
-#define TW_WBORDER(win)        ((win)->image.border)
+#define TWW_SET_BORDER(win,b)  ((win)->image.border = (b))
+#define TWW_BORDER(win)        ((win)->image.border)
 
-#define TW_WCLEAR_IMAGE(win)   iclr_image(&(win)->image)
+#define TWW_CLEAR_IMAGE(win)   iclr_image(&(win)->image)
 
-/* Replace tw_tset_modes with individual macros */
-#define TW_WCURSOR_INVISIBLE(w)    TW_TCURSOR_INVISIBLE((w)->terminal)
+/* Replace twt_set_modes with individual macros */
+#define TWW_CURSOR_INVISIBLE(w)    TWT_CURSOR_INVISIBLE((w)->terminal)
 
-#define TW_WCURSOR_NORMAL(w)\
+#define TWW_CURSOR_NORMAL(w)\
 	if ( (w)->terminal->cursor_normal != NULL )\
-	    tw_traw_print((w)->terminal,(w)->terminal->cursor_normal);\
+	    twt_raw_print((w)->terminal,(w)->terminal->cursor_normal);\
 	else\
-	    TW_WSYNC_CURSOR(w)
+	    TWW_SYNC_CURSOR(w)
 
 /* Quick scroll bars for windows with an inner border */
-#define TW_WNEW_RIGHT_SCROLL_BAR(win)\
-	    ((win)->rscroll_bar = tw_wsub_win(win, TW_WLINES(win) - 2, 1, 1, TW_WCOLS(win)-1, TW_IMAGE_NO_AUTO_SCROLL))
-#define TW_WNEW_BOTTOM_SCROLL_BAR(win)\
-	    ((win)->bscroll_bar = tw_wsub_win(win, 1, TW_WCOLS(win)-2, TW_WLINES(win)-1, 1, TW_IMAGE_NO_AUTO_SCROLL))
+#define TWW_NEW_RIGHT_SCROLL_BAR(win)\
+	    ((win)->rscroll_bar = tww_sub_win(win, TWW_LINES(win) - 2, 1, 1, TWW_COLS(win)-1, TWI_NO_AUTO_SCROLL))
+#define TWW_NEW_BOTTOM_SCROLL_BAR(win)\
+	    ((win)->bscroll_bar = tww_sub_win(win, 1, TWW_COLS(win)-2, TWW_LINES(win)-1, 1, TWI_NO_AUTO_SCROLL))
 
-#define TW_WNEW_LEFT_SCROLL_BAR(win)\
-	    ((win)->lscroll_bar = tw_wsub_win(win, TW_WLINES(win) - 2, 1, 1, 0, TW_IMAGE_NO_AUTO_SCROLL))
-#define TW_WNEW_TOP_SCROLL_BAR(win)\
-	    ((win)->tscroll_bar = tw_wsub_win(win, 1, TW_WCOLS(win)-2, 0, 1, TW_IMAGE_NO_AUTO_SCROLL))
+#define TWW_NEW_LEFT_SCROLL_BAR(win)\
+	    ((win)->lscroll_bar = tww_sub_win(win, TWW_LINES(win) - 2, 1, 1, 0, TWI_NO_AUTO_SCROLL))
+#define TWW_NEW_TOP_SCROLL_BAR(win)\
+	    ((win)->tscroll_bar = tww_sub_win(win, 1, TWW_COLS(win)-2, 0, 1, TWI_NO_AUTO_SCROLL))
 
 #include "twintk-win-protos.h"
 

@@ -29,32 +29,32 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void tw_tscroll_reverse(tw_term_t * terminal)
+void twt_scroll_reverse(tw_term_t * terminal)
 {
     int hard_scroll;
 
     /*
      * Scroll screen image 
      */
-    tw_iscroll_reverse(&terminal->image, TW_TSCROLL_TOP(terminal),
-        TW_TSCROLL_BOTTOM(terminal));
+    twi_scroll_reverse(&terminal->image, TWT_SCROLL_TOP(terminal),
+        TWT_SCROLL_BOTTOM(terminal));
 
     /*
      * Scroll terminal 
      */
     hard_scroll = (terminal->scroll_reverse != NULL) &&
         ((terminal->change_scroll_region != NULL) ||
-        ((TW_TSCROLL_TOP(terminal) == 0)
-            && (TW_TSCROLL_BOTTOM(terminal) == TW_TLINES(terminal) - 1)));
+        ((TWT_SCROLL_TOP(terminal) == 0)
+            && (TWT_SCROLL_BOTTOM(terminal) == TWT_LINES(terminal) - 1)));
     if (hard_scroll)
     {
 	int save_line, save_col;
 
-	TW_TFIND_CURSOR(terminal, save_line, save_col);
-	tw_tmove_to(terminal, TW_TSCROLL_TOP(terminal), 0);
-	tw_traw_print(terminal, terminal->scroll_reverse);
-	tw_tmove_to(terminal, save_line, save_col);
+	TWT_FIND_CURSOR(terminal, save_line, save_col);
+	twt_move_to(terminal, TWT_SCROLL_TOP(terminal), 0);
+	twt_raw_print(terminal, terminal->scroll_reverse);
+	twt_move_to(terminal, save_line, save_col);
     } else
-	tw_tredraw_region(terminal, TW_TSCROLL_TOP(terminal), 0,
-            TW_TSCROLL_BOTTOM(terminal), TW_TCOLS(terminal) - 1);
+	twt_redraw_region(terminal, TWT_SCROLL_TOP(terminal), 0,
+            TWT_SCROLL_BOTTOM(terminal), TWT_COLS(terminal) - 1);
 }

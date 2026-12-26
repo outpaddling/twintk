@@ -10,53 +10,53 @@
  *  to the output stream, but may or may not immediately appear on screen
  *  due to stream buffering.  Calling fflush(terminal->fpout) will cause
  *  immediate display of all characters in the stream buffer, as will
- *  calling any TWIN function that performs an fflush(), such as tw_wgetc().
+ *  calling any TWIN function that performs an fflush(), such as tww_getc().
  */
 
-void tw_wputc(tw_win_t * win, int ch)
+void tww_putc(tw_win_t * win, int ch)
 {
     static int start_line, start_col, modes;
     static int acs_missing;
 
-    acs_missing = (ch & TW_ACS_MISSING) && (TW_WCUR_MODES(win) & TW_MODE_ACS);
+    acs_missing = (ch & TWT_ACS_MISSING) && (TWW_CUR_MODES(win) & TWC_MODE_ACS);
     if (acs_missing)
     {
-	modes = TW_WCUR_MODES(win);
-	TW_WSET_MODES(win, modes & ~TW_MODE_ACS);
-	ch &= ~TW_ACS_MISSING;     /* Strip off TW_ACS_MISSING flag */
+	modes = TWW_CUR_MODES(win);
+	TWW_SET_MODES(win, modes & ~TWC_MODE_ACS);
+	ch &= ~TWT_ACS_MISSING;     /* Strip off TWT_ACS_MISSING flag */
     }
 
     /*
      * Check for insert mode 
      */
-    if (TW_WINSERT_MODE_ON(win))
+    if (TWW_INSERT_MODE_ON(win))
     {
-	tw_winsertc(win, ch);
+	tww_insertc(win, ch);
 	return;
     }
 
     /*
      * Set terminal color if necessary 
      */
-    TW_WSYNC_COLORS(win);
-    tw_wsync_modes(win);
-    TW_WSYNC_CURSOR(win);
+    TWW_SYNC_COLORS(win);
+    tww_sync_modes(win);
+    TWW_SYNC_CURSOR(win);
 
     /*
      * Get starting cursor position 
      */
-    TW_WFIND_CURSOR(win, start_line, start_col);
+    TWW_FIND_CURSOR(win, start_line, start_col);
 
     /*
      * Update image 
      */
-    tw_iputc(&win->image, ch);
+    twi_putc(&win->image, ch);
 
     /*
      * Print character on screen 
      */
-    if (TW_WCURSOR_IN_VIEW(win) && (isprint(ch) || (ch > 127)))
-	tw_tputc(win->terminal, ch);
+    if (TWW_CURSOR_IN_VIEW(win) && (isprint(ch) || (ch > 127)))
+	twt_putc(win->terminal, ch);
 
     /*
      * Scroll if necessary 
@@ -71,23 +71,23 @@ void tw_wputc(tw_win_t * win, int ch)
      * }
      */
 
-    if ((ch == '\n') || (start_col == TW_WCOLS(win) - 1))
+    if ((ch == '\n') || (start_col == TWW_COLS(win) - 1))
     {
-	if ((start_line == TW_WSCROLL_BOTTOM(win)) && TW_WAUTO_SCROLL(win))
+	if ((start_line == TWW_SCROLL_BOTTOM(win)) && TWW_AUTO_SCROLL(win))
 	{
 	    /*
-	     * tw_iputc() already scrolled image 
+	     * twi_putc() already scrolled image 
 	     */
 	    /*
 	     * Watch for bottom line of terminal - terminal will auto
 	     * scroll when at bottom right 
 	     */
-	    if ((TW_WSCREEN_LINE(win) + start_line != TW_TLINES(win->terminal) - 1)
+	    if ((TWW_SCREEN_LINE(win) + start_line != TWT_LINES(win->terminal) - 1)
 	        || (ch == '\n'))
-		tw_wscroll_forward_physical(win);
-	    tw_wmove_to(win, TW_WCUR_LINE(win), 0);
+		tww_scroll_forward_physical(win);
+	    tww_move_to(win, TWW_CUR_LINE(win), 0);
 	}
     }
     if (acs_missing)
-	TW_WSET_MODES(win, modes);
+	TWW_SET_MODES(win, modes);
 }

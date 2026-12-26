@@ -28,19 +28,19 @@
 
 #include "twintk-term.h"
 
-int tw_tpush_event_mask(tw_term_t * terminal)
+int twt_push_event_mask(tw_term_t * terminal)
 {
-    if (terminal->event_top == TW_MAX_EVENT_STACK)
-	return TW_FAILURE;
+    if (terminal->event_top == TWT_MAX_EVENT_STACK)
+	return TWC_FAILURE;
     terminal->event_stack[terminal->event_top++] = terminal->event_mask;
-    return TW_SUCCESS;
+    return TWC_SUCCESS;
 }
 
 
-int tw_tpop_event_mask(tw_term_t * terminal)
+int twt_pop_event_mask(tw_term_t * terminal)
 {
     if (terminal->event_top == 0)
-	return TW_FAILURE;
+	return TWC_FAILURE;
     terminal->event_mask = terminal->event_stack[--terminal->event_top];
-    return TW_SUCCESS;
+    return TWC_SUCCESS;
 }

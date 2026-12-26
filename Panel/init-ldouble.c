@@ -3,18 +3,18 @@
 //#include <xtend.h>
 #include "twintk.h"
 
-void tw_pinit_ldouble(tw_panel_t * panel, int line, int col,
+void twp_init_ldouble(tw_panel_t * panel, int line, int col,
     long double min, long double max, char *prompt, char *help,
     long double *ldouble_ptr)
 {
-    tw_pfield_t *field;
+    twp_field_t *field;
 
-    tw_pexpand_panel_if_needed(panel);
-    field = TW_PNEXT_FIELD(panel);
+    twp_expand_panel_if_needed(panel);
+    field = TWP_NEXT_FIELD(panel);
 
     field->line = line;
     field->col = col;
-    field->data_type = TW_PLONG_DOUBLE;
+    field->data_type = TWP_LONG_DOUBLE;
     field->ldouble_min = min;
     field->ldouble_max = max;
     field->prompt = prompt;

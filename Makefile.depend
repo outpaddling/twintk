@@ -134,6 +134,22 @@ raw-print.o: Terminal/raw-print.c Terminal/twintk-term.h \
   Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h
 	${CC} -c ${CFLAGS} Terminal/raw-print.c -o Terminal/raw-print.o
 
+redraw-all.o: Terminal/redraw-all.c Common/twintk.h Panel/twintk-panel.h \
+  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
+  Common/twintk-common.h Image/twintk-image-protos.h \
+  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
+  Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
+  Panel/twintk-panel-protos.h
+	${CC} -c ${CFLAGS} Terminal/redraw-all.c -o Terminal/redraw-all.o
+
+response-win.o: Terminal/response-win.c Common/twintk.h \
+  Panel/twintk-panel.h Win/twintk-win.h Terminal/twintk-term.h \
+  Image/twintk-image.h Common/twintk-common.h \
+  Image/twintk-image-protos.h Mouse/twintk-mouse.h \
+  Mouse/twintk-mouse-protos.h Terminal/twintk-terminal-protos.h \
+  Win/twintk-win-protos.h Panel/twintk-panel-protos.h
+	${CC} -c ${CFLAGS} Terminal/response-win.c -o Terminal/response-win.o
+
 tadd-kmous.o: Terminal/tadd-kmous.c Terminal/twintk-term.h \
   Image/twintk-image.h Common/twintk-common.h \
   Image/twintk-image-protos.h Mouse/twintk-mouse.h \
@@ -751,14 +767,6 @@ wputs.o: Win/wputs.c Common/twintk.h Panel/twintk-panel.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wputs.c -o Win/wputs.o
 
-wredraw-all.o: Win/wredraw-all.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
-  Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
-  Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
-  Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wredraw-all.c -o Win/wredraw-all.o
-
 wredraw-line.o: Win/wredraw-line.c Common/twintk.h Panel/twintk-panel.h \
   Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
   Common/twintk-common.h Image/twintk-image-protos.h \
@@ -774,14 +782,6 @@ wredraw.o: Win/wredraw.c Common/twintk.h Panel/twintk-panel.h \
   Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
   Panel/twintk-panel-protos.h
 	${CC} -c ${CFLAGS} Win/wredraw.c -o Win/wredraw.o
-
-wresp-win.o: Win/wresp-win.c Common/twintk.h Panel/twintk-panel.h \
-  Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \
-  Common/twintk-common.h Image/twintk-image-protos.h \
-  Mouse/twintk-mouse.h Mouse/twintk-mouse-protos.h \
-  Terminal/twintk-terminal-protos.h Win/twintk-win-protos.h \
-  Panel/twintk-panel-protos.h
-	${CC} -c ${CFLAGS} Win/wresp-win.c -o Win/wresp-win.o
 
 wrestore-lin.o: Win/wrestore-lin.c Common/twintk.h Panel/twintk-panel.h \
   Win/twintk-win.h Terminal/twintk-term.h Image/twintk-image.h \

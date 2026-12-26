@@ -1,12 +1,12 @@
 #include "twintk.h"
 
-void tw_wsync_modes(tw_win_t * win)
+void tww_sync_modes(tw_win_t * win)
 {
-    if (TW_WCUR_MODES(win) != TW_TCUR_MODES((win)->terminal))
+    if (TWW_CUR_MODES(win) != TWT_CUR_MODES((win)->terminal))
     {
 	/*
 	 * Some terminals can't change modes in color 
 	 */
-	tw_tset_modes((win)->terminal, TW_WCUR_MODES(win));
+	twt_set_modes((win)->terminal, TWW_CUR_MODES(win));
     }
 }
