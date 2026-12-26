@@ -2,7 +2,7 @@
 
 void twt_redraw_all_wins(twt_term_t * terminal)
 {
-    twt_winlist_t *p;
+    tww_winlist_t *p;
     int parent_line, parent_col;
 
     for (p = terminal->winlist_head; p != NULL; p = p->next)

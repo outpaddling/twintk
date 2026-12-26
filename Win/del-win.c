@@ -1,14 +1,14 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void tww_del_win(tw_win_t ** win)
+void tww_del_win(tww_win_t ** win)
 {
-    tw_win_t *w = *win, *shadow = NULL;
+    tww_win_t *w = *win, *shadow = NULL;
 
     if (w != NULL)
     {
 	/*
-	 * Remove from terminal winlist 
+	 * Remove from terminal tww_winlist 
 	 */
 	tww_unlist_win(w);
 

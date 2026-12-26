@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tww_set_foreground(tw_win_t * win, int color)
+int tww_set_foreground(tww_win_t * win, int color)
 {
     if (TWT_MAX_COLORS(win->terminal) != -1)
     {

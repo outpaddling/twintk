@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_insert_line(tw_win_t * win)
+void tww_insert_line(tww_win_t * win)
 {
     int line, col;
 

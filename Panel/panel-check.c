@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void twp_expand_panel_if_needed(tw_panel_t * panel)
+void twp_expand_panel_if_needed(twp_panel_t * panel)
 {
     if (panel->count == 0)
     {

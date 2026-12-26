@@ -3,7 +3,7 @@
 #include "twintk.h"
 
 void
-twp_init_enum(tw_panel_t * panel, int line, int col, int len, char *list[],
+twp_init_enum(twp_panel_t * panel, int line, int col, int len, char *list[],
     char *prompt, char *help, char *string_ptr)
 {
     twp_field_t *field;

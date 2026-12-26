@@ -6,7 +6,7 @@
  *  Create a new window on the specified terminal screen.
  */
 
-tw_win_t *tww_new_win(twt_term_t * terminal,    /* The terminal in which the window should be created */
+tww_win_t *tww_new_win(twt_term_t * terminal,    /* The terminal in which the window should be created */
     int lines,                  /* Height of the new window */
     int cols,                   /* Width of the new window */
     int screen_line,            /* Location of top line of window on terminal */
@@ -14,7 +14,7 @@ tw_win_t *tww_new_win(twt_term_t * terminal,    /* The terminal in which the win
     int traits                  /* Bitmask of features, such as shadow, border */
     )
 {
-    tw_win_t *win, *temp_win;
+    tww_win_t *win, *temp_win;
     int border_line, border_col;
 
     /*
@@ -62,10 +62,10 @@ tw_win_t *tww_new_win(twt_term_t * terminal,    /* The terminal in which the win
 }
 
 
-tw_win_t *tww_simple_win(twt_term_t * terminal, int lines, int cols, int screen_line,
+tww_win_t *tww_simple_win(twt_term_t * terminal, int lines, int cols, int screen_line,
     int screen_col, int traits)
 {
-    tw_win_t *win;
+    tww_win_t *win;
     int save_line = screen_line, save_col = screen_col;
 
     /*
@@ -74,7 +74,7 @@ tw_win_t *tww_simple_win(twt_term_t * terminal, int lines, int cols, int screen_
     tww_check_position(&screen_line, &screen_col, lines, cols,
         TWT_LINES(terminal), TWT_COLS(terminal));
 
-    win = (tw_win_t *) malloc(sizeof(tw_win_t));
+    win = (tww_win_t *) malloc(sizeof(tww_win_t));
     if (win == NULL)
     {
         fprintf(stderr, "tww_new_win(): out of memory.\n");
@@ -166,7 +166,7 @@ tww_check_position(int *line_ptr, int *col_ptr, int lines, int cols,
 }
 
 
-void tww_default_attr(tw_win_t * win)
+void tww_default_attr(tww_win_t * win)
 {
     win->normal.foreground = TWC_WHITE;
     win->normal.background = TWC_BLACK;
@@ -184,7 +184,7 @@ void tww_default_attr(tw_win_t * win)
 }
 
 
-void tww_init_win(tw_win_t * win, int lines, int cols)
+void tww_init_win(tww_win_t * win, int lines, int cols)
 {
     win->view_lines = lines;
     win->view_cols = cols;

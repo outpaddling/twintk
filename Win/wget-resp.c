@@ -5,7 +5,7 @@
  * Get a single key stroke response and validate
  ************************************************/
 
-int tww_get_response(tw_win_t * win, char valid[])
+int tww_get_response(tww_win_t * win, char valid[])
 {
     int ch;
 

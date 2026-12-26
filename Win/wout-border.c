@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_outer_border(tw_win_t * win)
+void tww_outer_border(tww_win_t * win)
 {
     int c, c2, l, ul = 201, up = 205, ur = 187, ri = 186, ll = 200, lo =
         205, lr = 188, le = 186;

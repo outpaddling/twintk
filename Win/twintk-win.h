@@ -8,8 +8,8 @@ extern "C" {
 #include "twintk-term.h"
 
 /* Window stuff */
-/* tw_win_t typedefed in twintk-term.h for winlist */
-struct tw_win
+/* tww_win_t typedefed in twintk-term.h for tww_winlist */
+struct tww_win
 {   /* Virtual screen image information */
     int     first_vis_line;     /* Position of view win on virtal win */
     int     first_vis_col;
@@ -20,11 +20,11 @@ struct tw_win
     int     screen_line;        /* Position of view window on screen */
     int     screen_col;
 
-    tw_win_t   *parent_win;        /* Parent window if subwin, NULL otherwise */
-    tw_win_t   *bscroll_bar;
-    tw_win_t   *rscroll_bar;
-    tw_win_t   *tscroll_bar;
-    tw_win_t   *lscroll_bar;
+    tww_win_t   *parent_win;        /* Parent window if subwin, NULL otherwise */
+    tww_win_t   *bscroll_bar;
+    tww_win_t   *rscroll_bar;
+    tww_win_t   *tscroll_bar;
+    tww_win_t   *lscroll_bar;
     twt_term_t *terminal;           /* Link to parent terminal */
     int traits;            /* Window traits */
 

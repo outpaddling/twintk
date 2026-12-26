@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk.h"
 
-int tww_move_to(tw_win_t * win, int line, int col)
+int tww_move_to(tww_win_t * win, int line, int col)
 {
     int stat;
 

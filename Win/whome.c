@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_home_win(tw_win_t * win)
+void tww_home_win(tww_win_t * win)
 {
     if ((win->screen_line == 0) && (win->screen_col == 0))
     {

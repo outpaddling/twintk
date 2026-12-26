@@ -2,7 +2,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-void tww_blank_field(tw_win_t * win, int len)
+void tww_blank_field(tww_win_t * win, int len)
 {
     int c, y, x;
 

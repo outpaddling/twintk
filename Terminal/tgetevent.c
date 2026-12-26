@@ -227,8 +227,8 @@ int twt_get_mouse_event(twt_term_t * terminal, twt_event_t * event)
         /*
          * Update mouse position 
          */
-        tw_update_pos(packet.dy, &new_line, max_line);
-        tw_update_pos(packet.dx, &new_col, max_col);
+        twt_update_pos(packet.dy, &new_line, max_line);
+        twt_update_pos(packet.dx, &new_col, max_col);
 
         /*
          * Move mouse pointer 
@@ -424,7 +424,7 @@ void twt_erase_mouse_pointer(twt_term_t * terminal, int mouse_line, int mouse_co
  * Modifications:
  ************************************************************************/
 
-void tw_update_pos(int d, int *pos, int max)
+void twt_update_pos(int d, int *pos, int max)
 {
     double new_pos;
 

@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void twp_init_menu(tw_panel_t * panel, tw_win_t * win, int string_len,
+void twp_init_menu(twp_panel_t * panel, tww_win_t * win, int string_len,
     char *list[], char *help, char *string_ptr)
 {
     twp_field_t *field;

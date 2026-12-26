@@ -1,9 +1,9 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-void tww_unlist_win(tw_win_t * win)
+void tww_unlist_win(tww_win_t * win)
 {
-    twt_winlist_t *p, *parent;
+    tww_winlist_t *p, *parent;
     twt_term_t *terminal = win->terminal;
 
     /*
@@ -50,7 +50,7 @@ void tww_unlist_win(tw_win_t * win)
 
 int _twt_print_win_list(twt_term_t * terminal)
 {
-    twt_winlist_t *p;
+    tww_winlist_t *p;
 
     twt_move_to(terminal, TWT_LINES(terminal) - 10, 0);
     twt_puts(terminal, "Windows: ");

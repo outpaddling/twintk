@@ -6,7 +6,7 @@
  * a '.' in normal text.
  **************************************************************/
 
-void tww_high_print(tw_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
+void tww_high_print(tww_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 {
     int c, ch;
     twt_term_t *terminal = win->terminal;

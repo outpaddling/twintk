@@ -1,7 +1,7 @@
 #include "twintk.h"
 
 void
-tww_restore(tw_win_t * win, int topline, int leftcol, int bottomline, int rightcol)
+tww_restore(tww_win_t * win, int topline, int leftcol, int bottomline, int rightcol)
 {
     int line, start_line, start_col, auto_scroll = TWW_AUTO_SCROLL(win);
 

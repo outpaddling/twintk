@@ -26,7 +26,7 @@ int twt_getseq(twt_term_t * terminal, char seq[], size_t max_len)
     } else                      /* Check for terminfo sequence in keymap table:
                                  * DG200 and viewpoint use \n in wierd ways */
     {
-        code = tw_st_get_seq(terminal->keymap, ch, terminal->fpin, seq, max_len);
+        code = twt_st_get_seq(terminal->keymap, ch, terminal->fpin, seq, max_len);
         if ((code != TWT_SEQ_TOO_LONG) && (code != TWT_UNDEFINED_KEY))
             ch = code;
     }

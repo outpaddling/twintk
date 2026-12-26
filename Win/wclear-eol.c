@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tww_clear_eol(tw_win_t * win)
+void tww_clear_eol(tww_win_t * win)
 {
     /*
      * Clear buffer to eol 

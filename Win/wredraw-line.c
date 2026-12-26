@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_redraw_line(tw_win_t * win, int line, int leftcol, int rightcol)
+void tww_redraw_line(tww_win_t * win, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
@@ -11,7 +11,7 @@ void tww_redraw_line(tw_win_t * win, int line, int leftcol, int rightcol)
 
 
 void
-tww_redraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol)
+tww_redraw_line_leave_cursor(tww_win_t * win, int line, int leftcol, int rightcol)
 {
     unsigned char *char_ptr, *last_char_ptr;
     int tcur_mode, tcur_fg, tcur_bg, color;

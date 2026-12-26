@@ -3,7 +3,7 @@
 //#include <xtend.h>
 #include "twintk.h"
 
-void twp_init_ldouble(tw_panel_t * panel, int line, int col,
+void twp_init_ldouble(twp_panel_t * panel, int line, int col,
     long double min, long double max, char *prompt, char *help,
     long double *ldouble_ptr)
 {

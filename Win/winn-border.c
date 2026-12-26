@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_draw_border(tw_win_t * win)
+void tww_draw_border(tww_win_t * win)
 {
     int c, top_left, top, top_right, right,
         bottom_right, bottom, bottom_left, left;

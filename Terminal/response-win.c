@@ -6,7 +6,7 @@ int
 twt_response_win(twt_term_t * term, int line, int col, char *message[],
     char *buttons[], int extra_flags, twc_border_t * border)
 {
-    tw_win_t *win;
+    tww_win_t *win;
     int ch, flags = TWI_IN_BORDER | TWI_SHADOW | TWI_NO_AUTO_SCROLL | extra_flags;
     size_t width = 4, height, l;
     char **p;

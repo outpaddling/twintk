@@ -1,13 +1,13 @@
 #include "twintk.h"
 
-void tww_scroll_reverse(tw_win_t * win)
+void tww_scroll_reverse(tww_win_t * win)
 {
     twi_scroll_reverse(&win->image, TWW_SCROLL_TOP(win), TWW_SCROLL_BOTTOM(win));
     tww_scroll_reverse_physical(win);
 }
 
 
-void tww_scroll_reverse_physical(tw_win_t * win)
+void tww_scroll_reverse_physical(tww_win_t * win)
 {
     int top, bottom, reset;
 

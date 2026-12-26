@@ -3,10 +3,10 @@
 #include "twintk.h"
 
 #if defined(__STDC__) || defined(SCO_SV)
-int tww_printf(tw_win_t * win, const char *format, ...)
+int tww_printf(tww_win_t * win, const char *format, ...)
 #else
 int tww_printf(win, format)
-	tw_win_t *win;
+	tww_win_t *win;
 	const char *format;
 #endif
 

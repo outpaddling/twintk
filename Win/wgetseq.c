@@ -1,7 +1,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-int tww_get_seq(tw_win_t * win, char *sequence, size_t max_len)
+int tww_get_seq(tww_win_t * win, char *sequence, size_t max_len)
 {
     int ch;
 

@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_draw_scroll_bar(tw_win_t * bar_win)
+void tww_draw_scroll_bar(tww_win_t * bar_win)
 {
     int line, col;
 
@@ -37,7 +37,7 @@ void tww_draw_scroll_bar(tw_win_t * bar_win)
 }
 
 
-int tww_move_scroll_bar(tw_win_t * bar_win, int numerator, int denominator)
+int tww_move_scroll_bar(tww_win_t * bar_win, int numerator, int denominator)
 {
     int pos, status;
 
@@ -76,7 +76,7 @@ int tww_move_scroll_bar(tw_win_t * bar_win, int numerator, int denominator)
 }
 
 
-void tww_draw_block(tw_win_t * win)
+void tww_draw_block(tww_win_t * win)
 {
     int block_ch = TWT_ACS_BLOCK(win->terminal), modes;
 

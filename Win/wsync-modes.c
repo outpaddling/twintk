@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_sync_modes(tw_win_t * win)
+void tww_sync_modes(tww_win_t * win)
 {
     if (TWW_CUR_MODES(win) != TWT_CUR_MODES((win)->terminal))
     {

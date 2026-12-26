@@ -3,7 +3,7 @@
 #include <unistd.h>
 #include "twintk.h"
 
-void tww_clear_win(tw_win_t * win)
+void tww_clear_win(tww_win_t * win)
 {
     int line;
 

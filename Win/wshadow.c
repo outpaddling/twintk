@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_shadow(tw_win_t * win)
+void tww_shadow(tww_win_t * win)
 {
     if (!TWW_HAS_SHADOW(win))
     {
@@ -20,9 +20,9 @@ void tww_shadow(tw_win_t * win)
 
 /* Make shadow border */
 
-void tww_checker_shadow(tw_win_t * win)
+void tww_checker_shadow(tww_win_t * win)
 {
-    tw_win_t *shadow_win = win->parent_win;
+    tww_win_t *shadow_win = win->parent_win;
     twi_image_t *image = &win->parent_win->image;
     int c, shadow = TWT_ACS_CKBOARD(win->terminal);
     int original_mode = TWI_CUR_MODES(image);
@@ -116,9 +116,9 @@ void tww_checker_shadow(tw_win_t * win)
 
 /* Make shadow border */
 
-void tww_blank_shadow(tw_win_t * win)
+void tww_blank_shadow(tww_win_t * win)
 {
-    tw_win_t *shadow_win = win->parent_win;
+    tww_win_t *shadow_win = win->parent_win;
     twi_image_t *image = &win->parent_win->image;
     int c, shadow = ' ', save_bg = TWI_CUR_BACKGROUND(image);
     int original_mode = TWI_CUR_MODES(image);
@@ -162,9 +162,9 @@ void tww_blank_shadow(tw_win_t * win)
 }
 
 
-void tww_dim_shadow(tw_win_t * win)
+void tww_dim_shadow(tww_win_t * win)
 {
-    tw_win_t *shadow_win = win->parent_win;
+    tww_win_t *shadow_win = win->parent_win;
     twi_image_t *image = &win->parent_win->image;
     twt_term_t *terminal = win->terminal;
     int c, tline, tcol;
@@ -216,7 +216,7 @@ void tww_dim_shadow(tw_win_t * win)
 }
 
 
-void tww_match_term_ch(tw_win_t * win, int line, int col)
+void tww_match_term_ch(tww_win_t * win, int line, int col)
 {
     line += TWW_SCREEN_LINE(win);
     col += TWW_SCREEN_COL(win);

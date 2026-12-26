@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tww_mouse_in_win(tw_win_t * win, tw_win_t * event_win, twt_event_t * event)
+int tww_mouse_in_win(tww_win_t * win, tww_win_t * event_win, twt_event_t * event)
 {
     int term_line = event->mouse_line + TWW_SCREEN_LINE(event_win),
         term_col = event->mouse_col + TWW_SCREEN_COL(event_win), in_win;

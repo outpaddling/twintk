@@ -1,7 +1,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-int tww_getc(tw_win_t * win)
+int tww_getc(tww_win_t * win)
 {
     int ch;
 

@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_del_line(tw_win_t * win)
+void tww_del_line(tww_win_t * win)
 {
     twi_scroll_forward(&win->image, TWW_CUR_LINE(win), TWW_LINES(win) - 1);
 

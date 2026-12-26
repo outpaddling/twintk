@@ -4,7 +4,7 @@
 
 #define MAX_BUTTONS 20
 
-void tww_draw_button(tw_win_t * win, int line, int col, char *button)
+void tww_draw_button(tww_win_t * win, int line, int col, char *button)
 {
     int save = TWW_CUR_MODES(win);
 
@@ -22,7 +22,7 @@ void tww_draw_button(tw_win_t * win, int line, int col, char *button)
 }
 
 
-int tww_button_response(tw_win_t * win, int button_line, char *buttons[])
+int tww_button_response(tww_win_t * win, int button_line, char *buttons[])
 {
     twt_event_t event;
     int ch, center, start[MAX_BUTTONS], len[MAX_BUTTONS], c, total_len,

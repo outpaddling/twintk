@@ -3,7 +3,7 @@
 #include <xtend/math.h>
 #include "twintk.h"
 
-void twp_init_int(tw_panel_t * panel, int line, int col, int min, int max,
+void twp_init_int(twp_panel_t * panel, int line, int col, int min, int max,
     char *prompt, char *help, int *int_ptr)
 {
     twp_field_t *field;
@@ -24,7 +24,7 @@ void twp_init_int(tw_panel_t * panel, int line, int col, int min, int max,
 }
 
 
-void twp_init_uint(tw_panel_t * panel, int line, int col,
+void twp_init_uint(twp_panel_t * panel, int line, int col,
     unsigned int min, unsigned int max,
     char *prompt, char *help, unsigned int *uint_ptr)
 {

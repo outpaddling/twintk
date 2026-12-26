@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void tww_clear_to_eow(tw_win_t * win)
+void tww_clear_to_eow(tww_win_t * win)
 {
     int l, start_line, start_col;
 

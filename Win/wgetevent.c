@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-int tww_get_event(tw_win_t * win, twt_event_t * event)
+int tww_get_event(tww_win_t * win, twt_event_t * event)
 {
     twt_event_t temp_event;
 

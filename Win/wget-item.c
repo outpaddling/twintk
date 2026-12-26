@@ -14,7 +14,7 @@
  */
 
 int
-tww_get_item(tw_win_t * win, char *menu_text[], twt_event_t * event, int *start_line,
+tww_get_item(tww_win_t * win, char *menu_text[], twt_event_t * event, int *start_line,
     int reverse_menu, char selected_text[])
 {
     int line = *start_line, old_line = -1, save_line, ch, cooked, done = TWC_FALSE;
@@ -165,7 +165,7 @@ tww_get_item(tw_win_t * win, char *menu_text[], twt_event_t * event, int *start_
 }
 
 
-int tww_mouse_action(tw_win_t * win, char *menu_text[], twt_event_t * event)
+int tww_mouse_action(tww_win_t * win, char *menu_text[], twt_event_t * event)
 {
     char *dot_ptr;
 

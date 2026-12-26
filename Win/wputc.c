@@ -13,7 +13,7 @@
  *  calling any TWIN function that performs an fflush(), such as tww_getc().
  */
 
-void tww_putc(tw_win_t * win, int ch)
+void tww_putc(tww_win_t * win, int ch)
 {
     static int start_line, start_col, modes;
     static int acs_missing;

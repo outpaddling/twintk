@@ -89,7 +89,7 @@ twt_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtyp
     /*
      * Resize - term_type field must be set! 
      */
-    resize_terminal(terminal);
+    twt_resize_terminal(terminal);
 
     /*
      * Initialize terminal 
@@ -234,7 +234,7 @@ void twt_init_acsmap(twt_term_t * terminal)
 }
 
 
-void resize_terminal(twt_term_t * terminal)
+void twt_resize_terminal(twt_term_t * terminal)
 {
     int still_no_size;
     struct winsize wsize;

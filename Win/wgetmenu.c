@@ -10,7 +10,7 @@
                             (TWW_LINES(w) - 2))
 
 int
-tww_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
+tww_get_menu(tww_win_t * win, char *string, char *list[], int str_max,
     twt_event_t * event)
 {
     int ch,
@@ -235,7 +235,7 @@ tww_get_menu(tw_win_t * win, char *string, char *list[], int str_max,
 }
 
 
-void tww_display_strings(tw_win_t * win, char *list[], int first_str)
+void tww_display_strings(tww_win_t * win, char *list[], int first_str)
 {
     int c, c2, total_strings, maxlen = 0, len;
     char *p;

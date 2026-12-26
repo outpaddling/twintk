@@ -3,7 +3,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-int tww_get_enum(tw_win_t * win, char *string, char *list[],
+int tww_get_enum(tww_win_t * win, char *string, char *list[],
     int str_max, twt_event_t * event)
 {
     int c = 0, ch, x, y, cooked, last_item;

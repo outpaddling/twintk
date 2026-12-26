@@ -86,3 +86,13 @@ tw_image_t -> twi_image_t
 tw_stack_frame_t -> twt_stack_item_t
 tw_event_category_t -> twt_event_category_t
 tw_term_t -> twt_term_t
+tw_win_t -> tww_win_t
+tw_win -> tww_win
+twt_winlist_t -> tww_winlist_t
+winlist -> tww_winlist
+tw_st_add_seq -> twt_st_add_seq
+tw_del_term -> twt_del_term
+tw_st_get_seq -> twt_st_get_seq
+tw_update_pos -> twt_update_pos
+tw_panel_t -> twp_panel_t
+tw_panel_t -> twp_panel_t

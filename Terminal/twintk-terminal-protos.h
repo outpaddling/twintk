@@ -1,18 +1,18 @@
 /* Terminal/addseq.c */
-int tw_st_add_seq(twt_sequ_t seq_table[], char new_str[], int value, int max_seq);
+int twt_st_add_seq(twt_sequ_t seq_table[], char new_str[], int value, int max_seq);
 /* Terminal/del-term.c */
-void tw_del_term(twt_term_t **term);
+void twt_del_term(twt_term_t **term);
 /* Terminal/getseq.c */
-int tw_st_get_seq(twt_sequ_t table[], int first, FILE *stream, char key_seq[], size_t max_len);
+int twt_st_get_seq(twt_sequ_t table[], int first, FILE *stream, char key_seq[], size_t max_len);
 /* Terminal/init-keymap.c */
 void twt_init_keymap(twt_term_t *terminal);
-void vtxxx_keys(twt_term_t *term);
+void twt_vtxxx_keys(twt_term_t *term);
 /* Terminal/init-names.c */
 void twt_init_names(twt_term_t *terminal, char booleans[], short numbers[], char *strings[]);
 /* Terminal/init-term.c */
 twt_term_t *twt_init_term(FILE *fpin, FILE *fpout, FILE *fperr, char *termtype, unsigned flags);
 void twt_init_acsmap(twt_term_t *terminal);
-void resize_terminal(twt_term_t *terminal);
+void twt_resize_terminal(twt_term_t *terminal);
 /* Terminal/load-tinfo.c */
 int twt_load_terminfo(char *term_name, twt_term_t *terminal);
 /* Terminal/raw-print.c */
@@ -53,7 +53,7 @@ int twt_get_key_event(twt_term_t *terminal, twt_event_t *event);
 int twt_get_mouse_event(twt_term_t *terminal, twt_event_t *event);
 void twt_display_mouse_pointer(twt_term_t *terminal);
 void twt_erase_mouse_pointer(twt_term_t *terminal, int mouse_line, int mouse_col);
-void tw_update_pos(int d, int *pos, int max);
+void twt_update_pos(int d, int *pos, int max);
 /* Terminal/tgetmouse.c */
 int twt_get_mouse_packet(twt_term_t *terminal, packet_t *packet);
 /* Terminal/tgets.c */

@@ -1,10 +1,10 @@
 #include <stdlib.h>
 #include "twintk.h"
 
-tw_win_t *tww_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_line,
+tww_win_t *tww_sub_win(tww_win_t * parent_win, int wlines, int wcols, int parent_line,
     int parent_col, int traits)
 {
-    tw_win_t *win;
+    tww_win_t *win;
     int save_line = parent_line, save_col = parent_col;
 
     /*
@@ -22,7 +22,7 @@ tw_win_t *tww_sub_win(tw_win_t * parent_win, int wlines, int wcols, int parent_l
 	return (NULL);
     }
 
-    win = (tw_win_t *) malloc(sizeof(tw_win_t));
+    win = (tww_win_t *) malloc(sizeof(tww_win_t));
     if (win != NULL)
     {
 	/*

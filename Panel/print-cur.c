@@ -3,7 +3,7 @@
 #include <xtend/math.h>
 #include "twintk.h"
 
-void twp_print_current(tw_win_t * win, twp_field_t * fields, int nfields)
+void twp_print_current(tww_win_t * win, twp_field_t * fields, int nfields)
 {
     int c, d, original_modes = TWW_CUR_MODES(win);
 

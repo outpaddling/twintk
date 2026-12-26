@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk.h"
 
-void tww_insertc(tw_win_t * win, int ch)
+void tww_insertc(tww_win_t * win, int ch)
 {
     /*
      * Update screen image 

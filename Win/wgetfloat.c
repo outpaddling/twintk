@@ -4,7 +4,7 @@
 #include "twintk.h"
 
 float
-tww_get_float(tw_win_t * win, double incoming, double min, double max,
+tww_get_float(tww_win_t * win, double incoming, double min, double max,
     twt_event_t * event)
 {
     return (float)tww_get_double(win, (long)incoming, (long)min, (long)max,
@@ -13,7 +13,7 @@ tww_get_float(tw_win_t * win, double incoming, double min, double max,
 
 
 double
-tww_get_double(tw_win_t * win, double incoming, double min, double max,
+tww_get_double(tww_win_t * win, double incoming, double min, double max,
     twt_event_t * event)
 {
     int len, pos = 0, p, ch, line, col, maxlen, touched = 0, cooked;
@@ -135,7 +135,7 @@ tww_get_double(tw_win_t * win, double incoming, double min, double max,
 }
 
 
-int tww_insert_float_digit(tw_win_t * win, char *temp, int ch, int *pos,
+int tww_insert_float_digit(tww_win_t * win, char *temp, int ch, int *pos,
     int maxlen, int line, int col, int *len, int touched)
 {
     int p;

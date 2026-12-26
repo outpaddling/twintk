@@ -31,7 +31,7 @@ typedef union
 typedef struct
 {
     // FIXME: Can fields of one panel actually be in different windows?
-    tw_win_t    *win;           /* For tww_get_menu() to list items in */
+    tww_win_t    *win;           /* For tww_get_menu() to list items in */
     int         line;
     int         col;
     twp_data_t   data_type;
@@ -92,7 +92,7 @@ typedef struct
     int         count;
     int         array_size;
     twp_field_t  *fields;
-}   tw_panel_t;
+}   twp_panel_t;
 
 #include "twintk-panel-protos.h"
 
@@ -100,4 +100,4 @@ typedef struct
 }
 #endif
 
-#endif  // #ifndef __H_
+#endif  // #ifndef _TWINTK_PANEL_H_

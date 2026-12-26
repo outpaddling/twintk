@@ -5,7 +5,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void tww_get_string_putc(tw_win_t * win, int ch, twc_str_t string_type)
+void tww_get_string_putc(tww_win_t * win, int ch, twc_str_t string_type)
 {
     if (string_type == TWC_SECURE)
 	tww_putc(win, '*');
@@ -14,7 +14,7 @@ void tww_get_string_putc(tw_win_t * win, int ch, twc_str_t string_type)
 }
 
 
-char *tww_get_string(tw_win_t * win, char *string, int maxlen, int field_width,
+char *tww_get_string(tww_win_t * win, char *string, int maxlen, int field_width,
     twc_str_t string_type, twt_event_t * event)
 {
     return tww_get_string_hist(win, string, maxlen, field_width, string_type,
@@ -22,7 +22,7 @@ char *tww_get_string(tw_win_t * win, char *string, int maxlen, int field_width,
 }
 
 
-char *tww_get_string_hist(tw_win_t * win, char *string, int maxlen,
+char *tww_get_string_hist(tww_win_t * win, char *string, int maxlen,
     int field_width, twc_str_t string_type, twt_event_t * event, char *history[])
 {
     int len, pos = 0, first_pos = 0, p, ch, line, col, touched = 0,

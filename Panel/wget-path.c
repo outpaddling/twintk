@@ -13,10 +13,10 @@
  * List files matching filespec and enter a filename
  ****************************************************/
 
-int twp_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
+int twp_get_pathname(tww_win_t * win, char *file_name, char *file_spec)
 {
-    tw_win_t *names_win, *dirs_win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t *names_win, *dirs_win;
+    twp_panel_t panel = TWP_PANEL_INIT;
     char old_file_spec[TWP_SPEC_LEN + 1] = "",
         old_dir[PATH_MAX + 1] = "",
         current_dir[PATH_MAX + 1] = "",

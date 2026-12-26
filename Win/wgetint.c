@@ -5,7 +5,7 @@
 #include "twintk.h"
 
 short
-tww_get_short(tw_win_t * win, int incoming, int min, int max, int base,
+tww_get_short(tww_win_t * win, int incoming, int min, int max, int base,
     twt_event_t * event)
 {
     return (short)tww_get_long(win, (long)incoming, (long)min, (long)max, base,
@@ -14,7 +14,7 @@ tww_get_short(tw_win_t * win, int incoming, int min, int max, int base,
 
 
 int
-tww_get_int(tw_win_t * win, int incoming, int min, int max, int base,
+tww_get_int(tww_win_t * win, int incoming, int min, int max, int base,
     twt_event_t * event)
 {
     return (int)tww_get_long(win, (long)incoming, (long)min, (long)max, base,
@@ -22,7 +22,7 @@ tww_get_int(tw_win_t * win, int incoming, int min, int max, int base,
 }
 
 
-unsigned short tww_get_ushort(tw_win_t * win, unsigned short incoming,
+unsigned short tww_get_ushort(tww_win_t * win, unsigned short incoming,
     unsigned short min, unsigned short max, int base, twt_event_t * event)
 {
     return (unsigned short)tww_get_ulong(win, (unsigned long)incoming,
@@ -30,7 +30,7 @@ unsigned short tww_get_ushort(tw_win_t * win, unsigned short incoming,
 }
 
 
-unsigned int tww_get_uint(tw_win_t * win, unsigned int incoming, unsigned int min,
+unsigned int tww_get_uint(tww_win_t * win, unsigned int incoming, unsigned int min,
     unsigned int max, int base, twt_event_t * event)
 {
     return (unsigned int)tww_get_ulong(win, (unsigned long)incoming,
@@ -38,7 +38,7 @@ unsigned int tww_get_uint(tw_win_t * win, unsigned int incoming, unsigned int mi
 }
 
 
-long tww_get_long(tw_win_t * win, long incoming, long min, long max, int base,
+long tww_get_long(tww_win_t * win, long incoming, long min, long max, int base,
     twt_event_t * event)
 {
     char temp[20], *tail;
@@ -67,7 +67,7 @@ long tww_get_long(tw_win_t * win, long incoming, long min, long max, int base,
 }
 
 
-unsigned long tww_get_ulong(tw_win_t * win, unsigned long incoming,
+unsigned long tww_get_ulong(tww_win_t * win, unsigned long incoming,
     unsigned long min, unsigned long max, int base, twt_event_t * event)
 {
     char temp[20], *tail;
@@ -96,7 +96,7 @@ unsigned long tww_get_ulong(tw_win_t * win, unsigned long incoming,
 }
 
 
-void tww_get_int_string(tw_win_t * win, int maxlen, int base, twt_event_t * event,
+void tww_get_int_string(tww_win_t * win, int maxlen, int base, twt_event_t * event,
     char *temp)
 {
     int len = strlen(temp), line, col, pos = 0, p, ch, touched = 0, cooked;

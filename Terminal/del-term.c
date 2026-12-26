@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "twintk-term.h"
 
-void tw_del_term(twt_term_t ** term)
+void twt_del_term(twt_term_t ** term)
 {
     twt_term_t *t = *term;
 

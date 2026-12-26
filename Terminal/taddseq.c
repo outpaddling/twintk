@@ -10,12 +10,12 @@ int twt_addseq(twt_term_t * term, char *new_str, int value)
 
     if (term->keymap == NULL)
         term->keymap = TWC_MALLOC(term->max_keys, twt_sequ_t);
-    status = tw_st_add_seq(term->keymap, new_str, value, term->max_keys);
+    status = twt_st_add_seq(term->keymap, new_str, value, term->max_keys);
     if (status == TWT_SEQ_TABLE_FULL)
     {
         term->max_keys += TWT_MORE_KEYS;
         term->keymap = TWC_REALLOC(term->keymap, term->max_keys, twt_sequ_t);
-        status = tw_st_add_seq(term->keymap, new_str, value, term->max_keys);
+        status = twt_st_add_seq(term->keymap, new_str, value, term->max_keys);
     }
     return status;
 }

@@ -2,7 +2,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-void twp_init_string(tw_panel_t * panel, int line, int col, int string_len,
+void twp_init_string(twp_panel_t * panel, int line, int col, int string_len,
     int field_len, twc_str_t tw_str_type, char *prompt, char *help,
     char *string_ptr)
 {

@@ -314,7 +314,7 @@ void twt_init_keymap(twt_term_t * terminal)
          * Database says, e.g. \EOC, Terminal sends \E-[C
          */
         (strcmp(terminal->term_type, "Terminal") == 0))
-        vtxxx_keys(terminal);
+        twt_vtxxx_keys(terminal);
 }
 
 
@@ -331,10 +331,10 @@ void twt_init_keymap(twt_term_t * terminal)
  *  the chosen entry.  E.g., if the terminfo entry says F1 is \033OP
  *  and the user's terminal emulator actually sends \033[11~, the
  *  twintk application will work since both are mapped to TWT_KEY_F1
- *  after running vtxxx_keys().
+ *  after running twt_vtxxx_keys().
  ***************************************************************************/
 
-void vtxxx_keys(twt_term_t * term)
+void twt_vtxxx_keys(twt_term_t * term)
 {
     /*
      * If DEL is not defined as the delete char, use it for backspace.

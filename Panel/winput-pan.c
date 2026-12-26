@@ -4,7 +4,7 @@
 #include <xtend/string.h>       // strlcpy() on Linux
 #include "twintk.h"
 
-void twp_goto_field(tw_win_t * win, twp_field_t * field, int original_mode)
+void twp_goto_field(tww_win_t * win, twp_field_t * field, int original_mode)
 {
     tww_move_to(win, (field)->line, (field)->col + strlen((field)->prompt));
     if (!TWT_NO_COLOR_VIDEO(win->terminal, TWC_NCV_BOLD))
@@ -15,7 +15,7 @@ void twp_goto_field(tw_win_t * win, twp_field_t * field, int original_mode)
 }
 
 
-int twp_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
+int twp_input_panel(tww_win_t * win, twp_panel_t * panel, int help_line)
 {
     int c, c2, ch, nfields = panel->count;
     char *help;
@@ -258,7 +258,7 @@ void twp_init_fields(twp_field_t fields[], int menu_str_link[], int nfields)
 
 
 // FIXME: Does this belong in Panel?
-int  twp_mouse_event(tw_win_t * win, twp_field_t fields[], twt_event_t * event, char *help,
+int  twp_mouse_event(tww_win_t * win, twp_field_t fields[], twt_event_t * event, char *help,
     int help_line, int nfields, int ch, int *c)
 {
     int done_col, cancel_col, c2;

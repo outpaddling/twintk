@@ -121,7 +121,7 @@ struct tinfo_header
 #define TWT_UNDEFINED_KEY   -2
 #define TWT_SEQ_TOO_LONG    -3
 
-/* tw_st_add_seq() errors */
+/* twt_st_add_seq() errors */
 #define TWT_SEQ_TABLE_FULL  -1
 #define TWT_NULL_SEQ_STR    -2
 #define TWT_SEQ_COLLISION   -3
@@ -359,14 +359,14 @@ typedef enum
 /* List of windows linked to this terminal */
 /* Used for redraw following xterm resize signal, etc. */
 
-typedef struct tw_win   tw_win_t;
-typedef struct winlist  twt_winlist_t;
-struct winlist
+typedef struct tww_win   tww_win_t;
+typedef struct tww_winlist  tww_winlist_t;
+struct tww_winlist
 {
-    tw_win_t       *win;
+    tww_win_t       *win;
     int         parent_line;
     int         parent_col;
-    twt_winlist_t   *next;
+    tww_winlist_t   *next;
 };
 
 #define TWT_MAX_EVENT_STACK 20
@@ -403,7 +403,7 @@ typedef struct
     twt_sequ_t  *keymap;
     int     max_keys;
     unsigned short       acs_map[256];
-    twt_winlist_t   *winlist_head, *winlist_tail;
+    tww_winlist_t   *winlist_head, *winlist_tail;
 
     /* Terminal settings */
     struct termios  tty_mode,startup_tty_mode;

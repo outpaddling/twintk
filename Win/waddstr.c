@@ -2,7 +2,7 @@
 #include <ctype.h>
 #include "twintk.h"
 
-void tww_add_string(tw_win_t * win, char *string, int maxlen)
+void tww_add_string(tww_win_t * win, char *string, int maxlen)
 {
     int c;
 

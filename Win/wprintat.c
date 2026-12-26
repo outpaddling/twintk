@@ -2,10 +2,10 @@
 #include "twintk.h"
 
 #if defined(__STDC__) || defined(SCO_SV) || defined(UnixWare)
-int tww_print_at(tw_win_t * win, int line, int col, char *format, ...)
+int tww_print_at(tww_win_t * win, int line, int col, char *format, ...)
 #else
 int tww_print_at(win, line, col, format)
-	tw_win_t *win;
+	tww_win_t *win;
 	int line, col;
 	char *format;
 #endif
