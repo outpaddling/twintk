@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void twt_clear_eol(tw_term_t * terminal)
+void twt_clear_eol(twt_term_t * terminal)
 {
     /*
      * Clear image to eol 

@@ -36,7 +36,7 @@
  * Set one or more tty modes using a termios call.
  */
 
-int twt_set_tty(tw_term_t * terminal, int flag, int mode)
+int twt_set_tty(twt_term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-image.h"
 
-int twi_move_to(tw_image_t * image, int line, int col)
+int twi_move_to(twi_image_t * image, int line, int col)
 {
     if (((unsigned)line < image->lines) && ((unsigned)col < image->cols))
     {

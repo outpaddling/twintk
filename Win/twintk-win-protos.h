@@ -1,8 +1,8 @@
 /* Win/del-win.c */
 void tww_del_win(tw_win_t **win);
 /* Win/new-win.c */
-tw_win_t *tww_new_win(tw_term_t *terminal, int lines, int cols, int screen_line, int screen_col, int traits);
-tw_win_t *tww_simple_win(tw_term_t *terminal, int lines, int cols, int screen_line, int screen_col, int traits);
+tw_win_t *tww_new_win(twt_term_t *terminal, int lines, int cols, int screen_line, int screen_col, int traits);
+tw_win_t *tww_simple_win(twt_term_t *terminal, int lines, int cols, int screen_line, int screen_col, int traits);
 void tww_check_position(int *line_ptr, int *col_ptr, int lines, int cols, int parent_lines, int parent_cols);
 void tww_default_attr(tw_win_t *win);
 void tww_init_win(tw_win_t *win, int lines, int cols);
@@ -77,7 +77,7 @@ void tww_insert_line(tw_win_t *win);
 /* Win/wlist-win.c */
 void tww_list(tw_win_t *win, int parent_line, int parent_col);
 /* Win/wmenu.c */
-tw_win_t *tww_menu(tw_term_t *terminal, int row, int col, char *text[], twc_border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
+tw_win_t *tww_menu(twt_term_t *terminal, int row, int col, char *text[], twc_border_t *border, int no_acs, int no_color, int foreground, int background, int hl_foreground, int hl_background);
 /* Win/wmouseinwin.c */
 int tww_mouse_in_win(tw_win_t *win, tw_win_t *event_win, twt_event_t *event);
 /* Win/wmove-down.c */
@@ -91,7 +91,7 @@ int tww_move_to(tw_win_t *win, int line, int col);
 /* Win/wmove-up.c */
 int tww_move_up(tw_win_t *win);
 /* Win/wmsg-win.c */
-tw_win_t *tww_message_win(tw_term_t *term, char *message[], int fg, int bg, int attr);
+tw_win_t *tww_message_win(twt_term_t *term, char *message[], int fg, int bg, int attr);
 /* Win/wout-border.c */
 void tww_outer_border(tw_win_t *win);
 /* Win/wprint-cen.c */
@@ -141,4 +141,4 @@ void tww_match_term_ch(tw_win_t *win, int line, int col);
 void tww_sync_modes(tw_win_t *win);
 /* Win/wunlist-win.c */
 void tww_unlist_win(tw_win_t *win);
-int _twt_print_win_list(tw_term_t *terminal);
+int _twt_print_win_list(twt_term_t *terminal);

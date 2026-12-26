@@ -33,10 +33,10 @@
 #include "twintk-term.h"
 
 #ifdef __STDC__
-int twt_printf(tw_term_t * terminal, char *format, ...)
+int twt_printf(twt_term_t * terminal, char *format, ...)
 #else
 int twt_printf(terminal, format)
-	tw_term_t *terminal;
+	twt_term_t *terminal;
 	char *format;
 #endif
 

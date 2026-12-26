@@ -3,7 +3,7 @@
 #include <unistd.h>
 #include "twintk-term.h"
 
-int twt_getc(tw_term_t * terminal)
+int twt_getc(twt_term_t * terminal)
 {
     int ch;
     char buff[2];

@@ -28,7 +28,7 @@
 
 #include "twintk-term.h"
 
-int twt_set_foreground(tw_term_t * terminal, int color)
+int twt_set_foreground(twt_term_t * terminal, int color)
 {
     if (TWT_MAX_COLORS(terminal) != -1)
     {

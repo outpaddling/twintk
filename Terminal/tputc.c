@@ -30,7 +30,7 @@
 #include <string.h>
 #include "twintk-term.h"
 
-void twt_putc(tw_term_t * terminal, int ch)
+void twt_putc(twt_term_t * terminal, int ch)
 {
     static int wrapped = 0;
 

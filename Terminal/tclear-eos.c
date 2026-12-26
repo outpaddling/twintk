@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void twt_clear_eos(tw_term_t * terminal)
+void twt_clear_eos(twt_term_t * terminal)
 {
     int l, start_line, start_col;
 

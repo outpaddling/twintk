@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void twi_putc(tw_image_t * image, int ch)
+void twi_putc(twi_image_t * image, int ch)
 {
     int line, col;
 

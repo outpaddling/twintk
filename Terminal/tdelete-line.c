@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void twt_delete_line(tw_term_t * terminal)
+void twt_delete_line(twt_term_t * terminal)
 {
     int curline = TWT_CUR_LINE(terminal), lastline = TWT_SCROLL_BOTTOM(terminal);
 

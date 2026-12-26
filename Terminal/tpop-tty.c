@@ -37,9 +37,9 @@
  * Restore all tty modes to a previous mode popped from the stack.
  */
 
-int twt_pop_tty(tw_term_t * terminal)
+int twt_pop_tty(twt_term_t * terminal)
 {
-    tw_mode_llist_t *temp;
+    twc_mode_list_t *temp;
     int stat;
 
     if (terminal->mode_stack != NULL)

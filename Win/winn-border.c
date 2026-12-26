@@ -5,7 +5,7 @@ void tww_draw_border(tw_win_t * win)
     int c, top_left, top, top_right, right,
         bottom_right, bottom, bottom_left, left;
     int original_mode = TWW_CUR_MODES(win);
-    tw_image_t *image = &(win->image);
+    twi_image_t *image = &(win->image);
 
     if (!TWW_NO_ACS(win))
     {

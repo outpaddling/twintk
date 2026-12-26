@@ -1,7 +1,7 @@
 #include <string.h>
 #include "twintk.h"
 
-tw_win_t *tww_message_win(tw_term_t * term, char *message[], int fg, int bg, int attr)
+tw_win_t *tww_message_win(twt_term_t * term, char *message[], int fg, int bg, int attr)
 {
     char **p;
     int lines = 0, cols = 0, len, line;

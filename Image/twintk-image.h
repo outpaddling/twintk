@@ -14,7 +14,7 @@ extern "C" {
 typedef struct
 {
     unsigned char **buff;       /* 2-D array for screen image */
-    tw_attr_t **attr;
+    twc_attr_t **attr;
 
     int lines;                  /* terminal screen/window dimensions */
     int cols;
@@ -26,12 +26,12 @@ typedef struct
     int scroll_bottom;
 
     twc_border_t border;         /* Border characters ASCII codes */
-    tw_attr_t cur_attr;         /* Current color and attributes */
-    boolean auto_scroll;        /* Scroll when bottom right reached */
-    boolean insert_mode;        /* Enable insert mode */
-    boolean wrap_on;            /* Enable wraparound right edge */
-    boolean sub_image;          /* Image is a sub image */
-} tw_image_t;
+    twc_attr_t cur_attr;         /* Current color and attributes */
+    twc_boolean auto_scroll;        /* Scroll when bottom right reached */
+    twc_boolean insert_mode;        /* Enable insert mode */
+    twc_boolean wrap_on;            /* Enable wraparound right edge */
+    twc_boolean sub_image;          /* Image is a sub image */
+} twi_image_t;
 
 /* Window and image traits */
 #define TWI_PLAIN             0x0000

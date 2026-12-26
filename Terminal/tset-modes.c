@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-int twt_set_modes(tw_term_t * terminal, int mode)
+int twt_set_modes(twt_term_t * terminal, int mode)
 {
     int count = 0, fg, bg, save_mode = mode, color;
 

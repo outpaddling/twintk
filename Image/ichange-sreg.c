@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-image.h"
 
-int twi_change_scroll_region(tw_image_t * image, int top, int bottom)
+int twi_change_scroll_region(twi_image_t * image, int top, int bottom)
 {
     if ((top < image->lines) && (bottom < image->lines))
     {

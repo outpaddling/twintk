@@ -4,7 +4,7 @@
 #include <time.h>
 #include "twintk-term.h"
 
-int twt_addseq(tw_term_t * term, char *new_str, int value)
+int twt_addseq(twt_term_t * term, char *new_str, int value)
 {
     int status;
 

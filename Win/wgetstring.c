@@ -7,7 +7,7 @@
 
 void tww_get_string_putc(tw_win_t * win, int ch, twc_str_t string_type)
 {
-    if (string_type == TWT_SECURE)
+    if (string_type == TWC_SECURE)
 	tww_putc(win, '*');
     else
 	tww_putc(win, ch);
@@ -28,12 +28,12 @@ char *tww_get_string_hist(tw_win_t * win, char *string, int maxlen,
     int len, pos = 0, first_pos = 0, p, ch, line, col, touched = 0,
         cooked, hist_index = 0, hist_count = 0;
     char *temp = (char *)malloc(maxlen + 1);
-    tw_term_t *term = win->terminal;
+    twt_term_t *term = win->terminal;
 
     /*
      * If secure (invisible) input, always start with a blank string. 
      */
-    if (string_type == TWT_SECURE)
+    if (string_type == TWC_SECURE)
 	*string = '\0';
 
     /*
@@ -223,10 +223,10 @@ char *tww_get_string_hist(tw_win_t * win, char *string, int maxlen,
 		    memmove(temp + pos + 1, temp + pos, len - pos);
 		    switch (string_type)
 		    {
-		    case TWT_UPPER_CASE:
+		    case TWC_UPPER_CASE:
 			temp[pos] = toupper(ch);
 			break;
-		    case TWT_CAPITALIZE:
+		    case TWC_CAPITALIZE:
 			if ((pos == 0) || ((pos > 0)
 			        && isspace(temp[pos - 1])))
 			{

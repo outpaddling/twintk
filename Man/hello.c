@@ -31,7 +31,7 @@
 int     main()
 
 {
-    tw_term_t  *terminal;
+    twt_term_t  *terminal;
     
     terminal = twt_init_term(stdin,stdout,stderr,NULL);
     

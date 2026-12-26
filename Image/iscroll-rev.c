@@ -1,11 +1,11 @@
 #include <string.h>
 #include "twintk-image.h"
 
-void twi_scroll_reverse(tw_image_t * image, int topline, int bottomline)
+void twi_scroll_reverse(twi_image_t * image, int topline, int bottomline)
 {
     int l, c;
     unsigned char *tempbuff;
-    tw_attr_t *tempattr;
+    twc_attr_t *tempattr;
 
     if (!TWI_S_SUB_IMAGE(image))
     {
@@ -27,7 +27,7 @@ void twi_scroll_reverse(tw_image_t * image, int topline, int bottomline)
 	{
 	    memcpy(image->buff[l], image->buff[l - 1], image->cols);
 	    memcpy(image->attr[l], image->attr[l - 1],
-	        image->cols * sizeof(tw_attr_t));
+	        image->cols * sizeof(twc_attr_t));
 	}
     }
 

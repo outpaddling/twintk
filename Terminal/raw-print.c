@@ -6,7 +6,7 @@
 #include <termios.h>
 #include "twintk-term.h"
 
-void twt_raw_print(tw_term_t * terminal, char *str)
+void twt_raw_print(twt_term_t * terminal, char *str)
 {
     struct termios new, old;
     char *p;

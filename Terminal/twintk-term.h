@@ -46,9 +46,9 @@ enum { TWT_C_IFLAG, TWT_C_OFLAG, TWT_C_CFLAG, TWT_C_LFLAG, TWT_C_LINE };
 
 typedef union
 {
-	int         num;
-	char        *str;
-}       tw_stack_frame_t;
+    int         num;
+    char        *str;
+}   twt_stack_item_t;
 
 /* Control chars that are modified on output in OPOST mode */
 #define TWT_EOT '\004'
@@ -185,11 +185,11 @@ typedef struct
 #define TWT_BUTTON_UP       1
 #define TWT_BUTTON_UNKNOWN  -1
 
-typedef int tw_event_category_t;
+typedef int twt_event_category_t;
 
 typedef struct
 {
-    tw_event_category_t  type;
+    twt_event_category_t  category;
     int         repeat;
     short       value;
     char        mouse_line;
@@ -371,7 +371,7 @@ struct winlist
 
 #define TWT_MAX_EVENT_STACK 20
 
-/* Don't change these without updating the tw_term_t structure! */
+/* Don't change these without updating the twt_term_t structure! */
 #define TWT_MAX_BOOLEANS    37
 #define TWT_MAX_NUMBERS     33
 #define TWT_MAX_STRINGS     392
@@ -407,53 +407,53 @@ typedef struct
 
     /* Terminal settings */
     struct termios  tty_mode,startup_tty_mode;
-    tw_mode_llist_t          *mode_stack;
+    twc_mode_list_t          *mode_stack;
 
     /* Screen image and control */
-    tw_image_t     image;
+    twi_image_t     image;
 
     /* border characters */
     int     ul,up,ur,ri,lr,lo,ll,le;
     
     /* Terminfo capabilities */
     /* Don't add or delete fields below without updating the constants above! */
-    boolean auto_left_margin;
-    boolean auto_right_margin;
-    boolean no_esc_ctlc;
-    boolean ceol_standout_glitch;
-    boolean eat_newline_glitch;
-    boolean erase_overstrike;
-    boolean generic_type;
-    boolean hard_copy;
-    boolean has_meta_key;
-    boolean has_status_line;
-    boolean insert_null_glitch;
-    boolean memory_above;
-    boolean memory_below;
-    boolean move_insert_mode;
-    boolean move_standout_mode;
-    boolean over_strike;
-    boolean status_line_esc_ok;
-    boolean dest_tabs_magic_smso;
-    boolean tilde_glitch;
-    boolean transparent_underline;
-    boolean xon_xoff;
-    boolean needs_xon_xoff;
-    boolean prtr_silent;
-    boolean hard_cursor;
-    boolean non_rev_rmcup;
-    boolean no_pad_char;
-    boolean non_dest_scroll_region;
-    boolean can_change;
-    boolean back_color_erase;
-    boolean hue_lightness_saturation;
-    boolean col_addr_glitch;
-    boolean cr_cancels_micro_mode;
-    boolean has_print_wheel;
-    boolean row_addr_glitch;
-    boolean semi_auto_right_margin;
-    boolean cpi_changes_res;
-    boolean lpi_changes_res;
+    twc_boolean auto_left_margin;
+    twc_boolean auto_right_margin;
+    twc_boolean no_esc_ctlc;
+    twc_boolean ceol_standout_glitch;
+    twc_boolean eat_newline_glitch;
+    twc_boolean erase_overstrike;
+    twc_boolean generic_type;
+    twc_boolean hard_copy;
+    twc_boolean has_meta_key;
+    twc_boolean has_status_line;
+    twc_boolean insert_null_glitch;
+    twc_boolean memory_above;
+    twc_boolean memory_below;
+    twc_boolean move_insert_mode;
+    twc_boolean move_standout_mode;
+    twc_boolean over_strike;
+    twc_boolean status_line_esc_ok;
+    twc_boolean dest_tabs_magic_smso;
+    twc_boolean tilde_glitch;
+    twc_boolean transparent_underline;
+    twc_boolean xon_xoff;
+    twc_boolean needs_xon_xoff;
+    twc_boolean prtr_silent;
+    twc_boolean hard_cursor;
+    twc_boolean non_rev_rmcup;
+    twc_boolean no_pad_char;
+    twc_boolean non_dest_scroll_region;
+    twc_boolean can_change;
+    twc_boolean back_color_erase;
+    twc_boolean hue_lightness_saturation;
+    twc_boolean col_addr_glitch;
+    twc_boolean cr_cancels_micro_mode;
+    twc_boolean has_print_wheel;
+    twc_boolean row_addr_glitch;
+    twc_boolean semi_auto_right_margin;
+    twc_boolean cpi_changes_res;
+    twc_boolean lpi_changes_res;
     int     columns;
     int     init_tabs;
     int     lines;
@@ -893,7 +893,7 @@ typedef struct
     char    *enter_button_motion_mode;  /* xterm button motion extensions */
     char    *exit_mouse_mode;           /* Turn off muose reporting */
 #endif
-}   tw_term_t;
+}   twt_term_t;
 
 /********************************
  * Terminfo macros 

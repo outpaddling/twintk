@@ -19,7 +19,7 @@ const short Split = 1;
 
 #define MUST_SWAP   *( ((char *)(&Split)) + 1)
 
-int twt_load_terminfo(char *term_name, tw_term_t * terminal)
+int twt_load_terminfo(char *term_name, twt_term_t * terminal)
 {
     int fd = -1, bytes_read, num_strings, i;
     struct tinfo_header header;
@@ -243,7 +243,7 @@ int twt_load_terminfo(char *term_name, tw_term_t * terminal)
 #endif
 
     /*
-     * Assign values to named fields in tw_term_t structure 
+     * Assign values to named fields in twt_term_t structure 
      */
     twt_init_names(terminal, booleans, numbers, strings);
     return (0);

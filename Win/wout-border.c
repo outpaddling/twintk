@@ -5,7 +5,7 @@ void tww_outer_border(tw_win_t * win)
     int c, c2, l, ul = 201, up = 205, ur = 187, ri = 186, ll = 200, lo =
         205, lr = 188, le = 186;
     int original_mode;
-    tw_image_t *image = &(win->image);
+    twi_image_t *image = &(win->image);
 
     TWW_SYNC_COLORS(win);
     tww_sync_modes(win);

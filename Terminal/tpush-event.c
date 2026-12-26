@@ -28,7 +28,7 @@
 
 #include "twintk-term.h"
 
-int twt_push_event_mask(tw_term_t * terminal)
+int twt_push_event_mask(twt_term_t * terminal)
 {
     if (terminal->event_top == TWT_MAX_EVENT_STACK)
 	return TWC_FAILURE;
@@ -37,7 +37,7 @@ int twt_push_event_mask(tw_term_t * terminal)
 }
 
 
-int twt_pop_event_mask(tw_term_t * terminal)
+int twt_pop_event_mask(twt_term_t * terminal)
 {
     if (terminal->event_top == 0)
 	return TWC_FAILURE;

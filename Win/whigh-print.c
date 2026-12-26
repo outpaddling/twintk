@@ -9,8 +9,8 @@
 void tww_high_print(tw_win_t * win, int fg, int bg, int hlfg, int hlbg, char *text)
 {
     int c, ch;
-    tw_term_t *terminal = win->terminal;
-    tw_image_t *image = &win->image;
+    twt_term_t *terminal = win->terminal;
+    twi_image_t *image = &win->image;
 
     if (TWT_COLOR_TERM(terminal) && !TWW_NO_COLOR(win))
     {

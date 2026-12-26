@@ -30,7 +30,7 @@
 #include "twintk-term.h"
 
 void
-twt_redraw_region(tw_term_t * terminal, int topline, int leftcol, int bottomline,
+twt_redraw_region(twt_term_t * terminal, int topline, int leftcol, int bottomline,
     int rightcol)
 {
     int l, save_top, save_bottom, save_line, save_col;

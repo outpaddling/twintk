@@ -25,13 +25,13 @@ struct tw_win
     tw_win_t   *rscroll_bar;
     tw_win_t   *tscroll_bar;
     tw_win_t   *lscroll_bar;
-    tw_term_t *terminal;           /* Link to parent terminal */
+    twt_term_t *terminal;           /* Link to parent terminal */
     int traits;            /* Window traits */
 
     /* Parameters to use for menus, etc., formerly bundled in win_attr_t */
-    tw_attr_t      normal;
-    tw_attr_t      highlight;
-    tw_image_t image;
+    twc_attr_t      normal;
+    twc_attr_t      highlight;
+    twi_image_t image;
 };
 
 /* tww_get_item() stuff */

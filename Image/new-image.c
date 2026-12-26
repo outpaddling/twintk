@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "twintk-image.h"
 
-void twi_new_image(tw_image_t * image, int lines, int cols, int traits)
+void twi_new_image(twi_image_t * image, int lines, int cols, int traits)
 {
     int line;
 
@@ -17,7 +17,7 @@ void twi_new_image(tw_image_t * image, int lines, int cols, int traits)
             lines);
         exit(1);
     }
-    image->attr = TWC_MALLOC(lines, tw_attr_t *);
+    image->attr = TWC_MALLOC(lines, twc_attr_t *);
     if (image->attr == NULL)
     {
         fprintf(stderr,
@@ -37,7 +37,7 @@ void twi_new_image(tw_image_t * image, int lines, int cols, int traits)
             fprintf(stderr, "twi_new_image(): Cannot allocate screen buffer.\n");
             exit(1);
         }
-        image->attr[line] = TWC_MALLOC(cols, tw_attr_t);
+        image->attr[line] = TWC_MALLOC(cols, twc_attr_t);
         if (image->attr[line] == NULL)
         {
             fprintf(stderr, "twi_new_image(): Cannot allocate screen buffer.\n");

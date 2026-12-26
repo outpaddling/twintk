@@ -1,6 +1,6 @@
 #include "twintk-term.h"
 
-void twt_home(tw_term_t * terminal)
+void twt_home(twt_term_t * terminal)
 {
     if (terminal->cursor_home != NULL)
     {

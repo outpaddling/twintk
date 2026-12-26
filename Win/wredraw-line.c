@@ -15,8 +15,8 @@ tww_redraw_line_leave_cursor(tw_win_t * win, int line, int leftcol, int rightcol
 {
     unsigned char *char_ptr, *last_char_ptr;
     int tcur_mode, tcur_fg, tcur_bg, color;
-    tw_attr_t *attr_ptr;
-    tw_term_t *terminal;
+    twc_attr_t *attr_ptr;
+    twt_term_t *terminal;
 
     terminal = win->terminal;
     color = TWT_COLOR_TERM(terminal);

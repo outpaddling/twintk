@@ -30,12 +30,12 @@
 #include <stdlib.h>
 #include "twintk-term.h"
 
-int twt_push_tty(tw_term_t * terminal)
+int twt_push_tty(twt_term_t * terminal)
 {
-    tw_mode_llist_t *temp;
+    twc_mode_list_t *temp;
 
     temp = terminal->mode_stack;
-    terminal->mode_stack = TWC_MALLOC(1, tw_mode_llist_t);
+    terminal->mode_stack = TWC_MALLOC(1, twc_mode_list_t);
     if (terminal->mode_stack == NULL)
     {
 	fprintf(stderr, "twt_push_tty(): Out of memory.\n");

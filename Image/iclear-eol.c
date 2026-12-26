@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void twi_clear_eol(tw_image_t * image)
+void twi_clear_eol(twi_image_t * image)
 {
     int l = image->cur_line, c;
 

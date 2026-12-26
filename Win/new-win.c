@@ -6,7 +6,7 @@
  *  Create a new window on the specified terminal screen.
  */
 
-tw_win_t *tww_new_win(tw_term_t * terminal,    /* The terminal in which the window should be created */
+tw_win_t *tww_new_win(twt_term_t * terminal,    /* The terminal in which the window should be created */
     int lines,                  /* Height of the new window */
     int cols,                   /* Width of the new window */
     int screen_line,            /* Location of top line of window on terminal */
@@ -62,7 +62,7 @@ tw_win_t *tww_new_win(tw_term_t * terminal,    /* The terminal in which the wind
 }
 
 
-tw_win_t *tww_simple_win(tw_term_t * terminal, int lines, int cols, int screen_line,
+tw_win_t *tww_simple_win(twt_term_t * terminal, int lines, int cols, int screen_line,
     int screen_col, int traits)
 {
     tw_win_t *win;

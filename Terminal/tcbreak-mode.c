@@ -1,6 +1,6 @@
 #include "twintk-term.h"
 
-void twt_cbreak_mode(tw_term_t * terminal)
+void twt_cbreak_mode(twt_term_t * terminal)
 {
     terminal->tty_mode.c_cc[VMIN] = 1;
     terminal->tty_mode.c_cc[VTIME] = 0;

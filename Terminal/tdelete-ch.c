@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk-term.h"
 
-void twt_delete_ch(tw_term_t * terminal)
+void twt_delete_ch(twt_term_t * terminal)
 {
     /*
      * Update screen image 

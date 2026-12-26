@@ -30,7 +30,7 @@
 
 #include "twintk-term.h"
 
-int twt_move_right(tw_term_t * terminal)
+int twt_move_right(twt_term_t * terminal)
 {
     int stat, line, col;
 

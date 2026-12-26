@@ -30,7 +30,7 @@
 #include <stdlib.h>
 #include "twintk-term.h"
 
-int twt_move_to(tw_term_t * terminal, int line, int col)
+int twt_move_to(twt_term_t * terminal, int line, int col)
 {
     int stat, old_modes;
 

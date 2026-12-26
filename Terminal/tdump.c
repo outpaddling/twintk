@@ -1,6 +1,6 @@
 #include "twintk-term.h"
 
-int twt_dump(tw_term_t * term, char *filename)
+int twt_dump(twt_term_t * term, char *filename)
 {
     FILE *fp;
     int line, col;

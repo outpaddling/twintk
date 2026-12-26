@@ -4,7 +4,7 @@
 void tww_unlist_win(tw_win_t * win)
 {
     twt_winlist_t *p, *parent;
-    tw_term_t *terminal = win->terminal;
+    twt_term_t *terminal = win->terminal;
 
     /*
      * Empty list? 
@@ -48,7 +48,7 @@ void tww_unlist_win(tw_win_t * win)
 }
 
 
-int _twt_print_win_list(tw_term_t * terminal)
+int _twt_print_win_list(twt_term_t * terminal)
 {
     twt_winlist_t *p;
 

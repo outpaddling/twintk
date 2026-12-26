@@ -1,6 +1,6 @@
 #include "twintk-term.h"
 
-void twt_addc(tw_term_t * terminal, int ch)
+void twt_addc(twt_term_t * terminal, int ch)
 {
     int line, col;
 

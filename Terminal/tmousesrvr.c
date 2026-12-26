@@ -9,7 +9,7 @@
 #include <time.h>
 #include "twintk-term.h"
 
-int twt_open_mouse_server(tw_term_t * terminal, char *server, char *device, int type)
+int twt_open_mouse_server(twt_term_t * terminal, char *server, char *device, int type)
 {
     char mouse_type[10];
     int mouse;
@@ -53,7 +53,7 @@ int twt_open_mouse_server(tw_term_t * terminal, char *server, char *device, int 
 }
 
 
-void twt_close_mouse_server(tw_term_t * terminal)
+void twt_close_mouse_server(twt_term_t * terminal)
 {
     if (MOUSE_FD(terminal->mouse) != -1)
     {

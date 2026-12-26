@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void twt_redraw_line(tw_term_t * terminal, int line, int leftcol, int rightcol)
+void twt_redraw_line(twt_term_t * terminal, int line, int leftcol, int rightcol)
 {
     int save_line, save_col;
 
@@ -40,11 +40,11 @@ void twt_redraw_line(tw_term_t * terminal, int line, int leftcol, int rightcol)
 
 
 void
-twt_redraw_line_leave_cursor(tw_term_t * terminal, int line, int leftcol,
+twt_redraw_line_leave_cursor(twt_term_t * terminal, int line, int leftcol,
     int rightcol)
 {
     unsigned char *cptr, *endcptr;
-    tw_attr_t *attrptr;
+    twc_attr_t *attrptr;
     int current_mode, current_fg, current_bg;
 
     twt_move_to(terminal, line, leftcol);

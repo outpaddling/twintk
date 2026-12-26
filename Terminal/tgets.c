@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-char *twt_gets(tw_term_t * terminal, char string[], int maxlen)
+char *twt_gets(twt_term_t * terminal, char string[], int maxlen)
 {
     char *p;
     int ch;

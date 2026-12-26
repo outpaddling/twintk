@@ -3,7 +3,7 @@
 //#include <xtend.h>
 #include "twintk-term.h"
 
-void twt_add_key_mouse(tw_term_t * terminal)
+void twt_add_key_mouse(twt_term_t * terminal)
 {
     if (((terminal->key_mouse == NULL) || (*terminal->key_mouse == '\0')) &&
         (getenv("WINDOWID") != NULL) &&

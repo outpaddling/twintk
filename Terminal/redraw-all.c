@@ -1,6 +1,6 @@
 #include "twintk.h"
 
-void twt_redraw_all_wins(tw_term_t * terminal)
+void twt_redraw_all_wins(twt_term_t * terminal)
 {
     twt_winlist_t *p;
     int parent_line, parent_col;

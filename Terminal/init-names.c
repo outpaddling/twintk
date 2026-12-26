@@ -2,11 +2,11 @@
 #include "twintk-term.h"
 
 void
-twt_init_names(tw_term_t * terminal, char booleans[], short numbers[],
+twt_init_names(twt_term_t * terminal, char booleans[], short numbers[],
     char *strings[])
 {
     int c;
-    boolean *bptr;
+    twc_boolean *bptr;
     int *nptr;
     char **sptr;
 

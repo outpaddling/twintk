@@ -164,7 +164,7 @@ int twp_input_panel(tw_win_t * win, tw_panel_t * panel, int help_line)
             c = (c + 1) % nfields;
             break;
         case TWT_KEY_MOUSE:
-            if (event.type != TWT_BUTTON1_PRESS)
+            if (event.category != TWT_BUTTON1_PRESS)
                 break;
             ch = twp_mouse_event(win, fields, &event, help, help_line,
                 nfields, ch, &c);

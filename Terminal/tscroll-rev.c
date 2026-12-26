@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include "twintk-term.h"
 
-void twt_scroll_reverse(tw_term_t * terminal)
+void twt_scroll_reverse(twt_term_t * terminal)
 {
     int hard_scroll;
 

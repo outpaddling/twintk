@@ -32,7 +32,7 @@
 #include <stdlib.h>
 #include "twintk-term.h"
 
-int twt_unset_tty(tw_term_t * terminal, int flag, int mode)
+int twt_unset_tty(twt_term_t * terminal, int flag, int mode)
 {
     switch (flag)
     {

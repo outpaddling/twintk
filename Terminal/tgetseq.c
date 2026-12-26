@@ -2,7 +2,7 @@
 #include <ctype.h>
 #include "twintk-term.h"
 
-int twt_getseq(tw_term_t * terminal, char seq[], size_t max_len)
+int twt_getseq(twt_term_t * terminal, char seq[], size_t max_len)
 {
     int ch, code;
 

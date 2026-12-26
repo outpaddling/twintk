@@ -2,7 +2,7 @@
 #include <string.h>
 #include "twintk-term.h"
 
-void twt_insert_ch(tw_term_t * terminal, int ch)
+void twt_insert_ch(twt_term_t * terminal, int ch)
 {
     /*
      * Update screen image 

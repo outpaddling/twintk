@@ -13,14 +13,14 @@
  * Modifications:
  ************************************************************************/
 
-int twt_getevent(tw_term_t * terminal, twt_event_t * event)
+int twt_getevent(twt_term_t * terminal, twt_event_t * event)
 {
     /*
      * All of the below must be static for auto-repeat, since
      * twt_getevent() is returned from and reentered between repeats 
      */
     static twt_event_t temp_event = TWT_EVENT_INIT;
-    static int button_event_type, old_line, old_col;
+    static int button_event_category, old_line, old_col;
     static struct timeval *timeout = NULL, delay;
     fd_set readfds;
     int fd_count, status, pointer_moved = 1;
@@ -94,7 +94,7 @@ int twt_getevent(tw_term_t * terminal, twt_event_t * event)
                     old_line = TWT_MOUSE_LINE(terminal);
                     old_col = TWT_MOUSE_COL(terminal);
                 } else
-                    temp_event.type &= ~TWT_MOTION;
+                    temp_event.category &= ~TWT_MOTION;
             }
 
             /*
@@ -103,14 +103,14 @@ int twt_getevent(tw_term_t * terminal, twt_event_t * event)
             /*
              * If just pressed, set initial timeout for auto-repeat 
              */
-            if (temp_event.type & TWT_BUTTON_PRESS)
+            if (temp_event.category & TWT_BUTTON_PRESS)
             {
                 /*
                  * sprintw(2,50,"Button press: button_down = %d",button_down);
                  */
                 if (terminal->button_status == TWT_BUTTON_UP)
                 {
-                    button_event_type = temp_event.type;
+                    button_event_category = temp_event.category;
                     /*
                      * Set button status only if release events are seen 
                      */
@@ -125,7 +125,7 @@ int twt_getevent(tw_term_t * terminal, twt_event_t * event)
             /*
              * If released, cancel timeout and reset repeat count 
              */
-            else if (temp_event.type & TWT_BUTTON_RELEASE)
+            else if (temp_event.category & TWT_BUTTON_RELEASE)
             {
                 terminal->button_status = TWT_BUTTON_UP;
                 timeout = NULL;
@@ -134,13 +134,13 @@ int twt_getevent(tw_term_t * terminal, twt_event_t * event)
         } else                  /* Timed out - set auto-repeat timeout */
         {
             delay.tv_sec = 0, delay.tv_usec = 50000;
-            temp_event.type = button_event_type;
+            temp_event.category = button_event_category;
         }
 
         if (terminal->button_status == TWT_BUTTON_DOWN)
             ++temp_event.repeat;
-    } while (((temp_event.type & terminal->event_mask) == 0) ||
-        ((temp_event.type & TWT_MOTION) && !pointer_moved));
+    } while (((temp_event.category & terminal->event_mask) == 0) ||
+        ((temp_event.category & TWT_MOTION) && !pointer_moved));
 
     /*
      * If event is NULL, caller only wants value 
@@ -160,7 +160,7 @@ int twt_getevent(tw_term_t * terminal, twt_event_t * event)
  * Modifications:
  ************************************************************************/
 
-int twt_get_key_event(tw_term_t * terminal, twt_event_t * event)
+int twt_get_key_event(twt_term_t * terminal, twt_event_t * event)
 {
     static int last_press = 0;
 
@@ -174,26 +174,26 @@ int twt_get_key_event(tw_term_t * terminal, twt_event_t * event)
         switch ((twt_getc(terminal) - 32) & 0x03)
         {
         case 0:
-            last_press = event->type = TWT_BUTTON1_PRESS;
+            last_press = event->category = TWT_BUTTON1_PRESS;
             break;
         case 1:
-            last_press = event->type = TWT_BUTTON2_PRESS;
+            last_press = event->category = TWT_BUTTON2_PRESS;
             break;
         case 2:
-            last_press = event->type = TWT_BUTTON3_PRESS;
+            last_press = event->category = TWT_BUTTON3_PRESS;
             break;
         case 3:                /* Some button release */
             /*
              * BUTTONX_RELEASE is #defined as BUTTONX_PRESS << 3 
              */
-            event->type = last_press << 3;
+            event->category = last_press << 3;
             break;
         }
         TWT_GET_TERMINFO_MOUSE_POS(terminal, event->mouse_line, event->mouse_col);
         break;
     default:
         event->repeat = 0;
-        event->type = TWT_KEY_PRESS;
+        event->category = TWT_KEY_PRESS;
         break;
     }
     return 0;
@@ -209,7 +209,7 @@ int twt_get_key_event(tw_term_t * terminal, twt_event_t * event)
  * Modifications:
  ************************************************************************/
 
-int twt_get_mouse_event(tw_term_t * terminal, twt_event_t * event)
+int twt_get_mouse_event(twt_term_t * terminal, twt_event_t * event)
 {
     int new_line = terminal->scaled_mouse_line,
         new_col = terminal->scaled_mouse_col, status;
@@ -247,7 +247,7 @@ int twt_get_mouse_event(tw_term_t * terminal, twt_event_t * event)
         event->mouse_col = TWT_MOUSE_COL(terminal);
         event->seq[0] = '\0';
 
-        event->type = 0;
+        event->category = 0;
         /*
          * Most mice send button status as long as the button is down 
          */
@@ -255,19 +255,19 @@ int twt_get_mouse_event(tw_term_t * terminal, twt_event_t * event)
          * We don't report the same button press more than once 
          */
         if (packet.button1_press)
-            event->type = TWT_BUTTON1_PRESS;
+            event->category = TWT_BUTTON1_PRESS;
         else if (packet.button2_press)
-            event->type = TWT_BUTTON2_PRESS;
+            event->category = TWT_BUTTON2_PRESS;
         else if (packet.button3_press)
-            event->type = TWT_BUTTON3_PRESS;
+            event->category = TWT_BUTTON3_PRESS;
         else if (packet.button1_release)
-            event->type = TWT_BUTTON1_RELEASE;
+            event->category = TWT_BUTTON1_RELEASE;
         else if (packet.button2_release)
-            event->type = TWT_BUTTON2_RELEASE;
+            event->category = TWT_BUTTON2_RELEASE;
         else if (packet.button3_release)
-            event->type = TWT_BUTTON3_RELEASE;
+            event->category = TWT_BUTTON3_RELEASE;
         if (packet.dx || packet.dy)
-            event->type |= TWT_MOTION;
+            event->category |= TWT_MOTION;
     }
     return status;
 }
@@ -282,7 +282,7 @@ int twt_get_mouse_event(tw_term_t * terminal, twt_event_t * event)
  * Modifications:
  ************************************************************************/
 
-void twt_display_mouse_pointer(tw_term_t * terminal)
+void twt_display_mouse_pointer(twt_term_t * terminal)
 {
     int mouse_line = TWT_MOUSE_LINE(terminal),
         mouse_col = TWT_MOUSE_COL(terminal), curline, curcol;
@@ -354,7 +354,7 @@ void twt_display_mouse_pointer(tw_term_t * terminal)
  * Modifications:
  ************************************************************************/
 
-void twt_erase_mouse_pointer(tw_term_t * terminal, int mouse_line, int mouse_col)
+void twt_erase_mouse_pointer(twt_term_t * terminal, int mouse_line, int mouse_col)
 {
     int curline, curcol;
     int save_modes, save_fg, save_bg, use_attr, fg = TWC_WHITE, bg = TWC_BLACK;

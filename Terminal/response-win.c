@@ -3,7 +3,7 @@
 #include "twintk.h"
 
 int
-twt_response_win(tw_term_t * term, int line, int col, char *message[],
+twt_response_win(twt_term_t * term, int line, int col, char *message[],
     char *buttons[], int extra_flags, twc_border_t * border)
 {
     tw_win_t *win;

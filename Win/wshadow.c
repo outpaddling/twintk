@@ -23,7 +23,7 @@ void tww_shadow(tw_win_t * win)
 void tww_checker_shadow(tw_win_t * win)
 {
     tw_win_t *shadow_win = win->parent_win;
-    tw_image_t *image = &win->parent_win->image;
+    twi_image_t *image = &win->parent_win->image;
     int c, shadow = TWT_ACS_CKBOARD(win->terminal);
     int original_mode = TWI_CUR_MODES(image);
 
@@ -119,7 +119,7 @@ void tww_checker_shadow(tw_win_t * win)
 void tww_blank_shadow(tw_win_t * win)
 {
     tw_win_t *shadow_win = win->parent_win;
-    tw_image_t *image = &win->parent_win->image;
+    twi_image_t *image = &win->parent_win->image;
     int c, shadow = ' ', save_bg = TWI_CUR_BACKGROUND(image);
     int original_mode = TWI_CUR_MODES(image);
 
@@ -165,8 +165,8 @@ void tww_blank_shadow(tw_win_t * win)
 void tww_dim_shadow(tw_win_t * win)
 {
     tw_win_t *shadow_win = win->parent_win;
-    tw_image_t *image = &win->parent_win->image;
-    tw_term_t *terminal = win->terminal;
+    twi_image_t *image = &win->parent_win->image;
+    twt_term_t *terminal = win->terminal;
     int c, tline, tcol;
     int original_mode = TWI_CUR_MODES(image);
 

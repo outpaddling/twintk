@@ -9,10 +9,10 @@
 #include <xtend/string.h>       // xt_strblank()
 #include "twintk-term.h"
 
-tw_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
+twt_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype,
     unsigned flags)
 {
-    tw_term_t *terminal;
+    twt_term_t *terminal;
     int error;
     char *buff;
 
@@ -27,7 +27,7 @@ tw_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype
     /*
      * Allocate terminal structure 
      */
-    if ((terminal = TWC_MALLOC(1, tw_term_t)) == NULL)
+    if ((terminal = TWC_MALLOC(1, twt_term_t)) == NULL)
     {
         fprintf(stderr, "twt_init_term(): Cannot allocate structure.\n");
         exit(EX_UNAVAILABLE);
@@ -171,7 +171,7 @@ tw_term_t *twt_init_term(FILE * fpin, FILE * fpout, FILE * fperr, char *termtype
 }
 
 
-void twt_init_acsmap(tw_term_t * terminal)
+void twt_init_acsmap(twt_term_t * terminal)
 {
     unsigned char *p;
 
@@ -234,7 +234,7 @@ void twt_init_acsmap(tw_term_t * terminal)
 }
 
 
-void resize_terminal(tw_term_t * terminal)
+void resize_terminal(twt_term_t * terminal)
 {
     int still_no_size;
     struct winsize wsize;

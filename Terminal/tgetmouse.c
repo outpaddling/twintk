@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include "twintk-term.h"
 
-int twt_get_mouse_packet(tw_term_t * terminal, packet_t * packet)
+int twt_get_mouse_packet(twt_term_t * terminal, packet_t * packet)
 {
     char buff[9];
 

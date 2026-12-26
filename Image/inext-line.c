@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void twi_next_line(tw_image_t * image)
+void twi_next_line(twi_image_t * image)
 {
     if (image->cur_line == image->scroll_bottom)
     {

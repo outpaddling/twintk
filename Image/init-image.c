@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-void twi_init_image(tw_image_t * image, int lines, int cols, int traits)
+void twi_init_image(twi_image_t * image, int lines, int cols, int traits)
 {
     /*
      * Initialize screen control variables 

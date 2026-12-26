@@ -1,6 +1,6 @@
 #include "twintk-image.h"
 
-int twi_move_down(tw_image_t * image)
+int twi_move_down(twi_image_t * image)
 {
     if (TWI_CUR_LINE(image) < TWI_LINES(image) - 1)
     {

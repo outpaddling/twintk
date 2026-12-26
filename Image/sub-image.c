@@ -2,7 +2,7 @@
 #include "twintk-image.h"
 
 void
-twi_sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols,
+twi_sub_image(twi_image_t * parent_image, twi_image_t * image, int lines, int cols,
     int parent_line, int parent_col, int traits)
 {
     int l;
@@ -12,7 +12,7 @@ twi_sub_image(tw_image_t * parent_image, tw_image_t * image, int lines, int cols
      */
     image->buff = TWC_MALLOC(lines, unsigned char *);
 
-    image->attr = TWC_MALLOC(lines, tw_attr_t *);
+    image->attr = TWC_MALLOC(lines, twc_attr_t *);
     for (l = 0; l < lines; ++l)
     {
         image->buff[l] = parent_image->buff[parent_line + l] + parent_col;

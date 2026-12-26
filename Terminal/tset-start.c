@@ -30,7 +30,7 @@
 
 #include "twintk-term.h"
 
-int twt_set_startup_tty(tw_term_t * terminal)
+int twt_set_startup_tty(twt_term_t * terminal)
 {
     int stat;
 

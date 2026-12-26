@@ -9,7 +9,7 @@
 void tww_list(tw_win_t * win, int parent_line, int parent_col)
 {
     twt_winlist_t *temp;
-    tw_term_t *terminal = win->terminal;
+    twt_term_t *terminal = win->terminal;
 
     /*
      * Empty list? 

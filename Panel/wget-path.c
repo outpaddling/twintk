@@ -98,7 +98,7 @@ int twp_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
          */
         strlcpy(request_dir, current_dir, PATH_MAX);
         twp_init_string(&panel, TWW_LINES(win) - 6, 3, PATH_MAX,
-            TWW_COLS(win) - 18, TWT_VERBATIM, "Filename? ",
+            TWW_COLS(win) - 18, TWC_VERBATIM, "Filename? ",
             "Enter the name of the file to load.", temp_name);
         twp_init_menu(&panel, names_win, PATH_MAX,
             file_names,
@@ -108,11 +108,11 @@ int twp_get_pathname(tw_win_t * win, char *file_name, char *file_spec)
             "Use arrows to move, <Ctrl>+d to open directory, TAB to exit menu.",
             menu_request_dir);
         twp_init_string(&panel, TWW_LINES(win) - 7, 3, PATH_MAX, 30,
-            TWT_VERBATIM, "Directory? ",
+            TWC_VERBATIM, "Directory? ",
             "Enter a full or relative directory name, then type <Ctrl>+d.",
             request_dir);
         twp_init_string(&panel, TWW_LINES(win) - 7, 46, TWP_SPEC_LEN,
-            TWW_COLS(win) - 61, TWT_VERBATIM, "File spec? ",
+            TWW_COLS(win) - 61, TWC_VERBATIM, "File spec? ",
             "Specify which files to list, then type <Ctrl>+d.", file_spec);
 
         /*

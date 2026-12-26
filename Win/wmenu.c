@@ -1,13 +1,13 @@
 #include <string.h>
 #include "twintk.h"
 
-tw_win_t *tww_menu(tw_term_t * terminal, int row, int col, char *text[],
+tw_win_t *tww_menu(twt_term_t * terminal, int row, int col, char *text[],
     twc_border_t * border, int no_acs, int no_color, int foreground,
     int background, int hl_foreground, int hl_background)
 {
     tw_win_t *win;
     int s, lines, c, len, maxlen, cur_modes, flags = TWI_NO_AUTO_SCROLL | TWI_SHADOW;
-    tw_image_t *image;
+    twi_image_t *image;
 
     maxlen = strlen(text[0]);
 

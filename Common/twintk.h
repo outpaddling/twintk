@@ -5,11 +5,11 @@
 extern "C" {
 #endif
 
-// FIXME: Put everythhing under include/twintk?
+// twintk-panel.h is the highest level header, and pulls in everything else.
 #include "twintk-panel.h"
 
 #ifdef  __cplusplus
 }
 #endif
 
-#endif  // #ifndef __H_
+#endif  // #ifndef _TWINTK_H_

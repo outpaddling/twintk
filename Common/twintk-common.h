@@ -21,27 +21,27 @@ extern "C" {
 #define TWC_SUCCESS 0
 #define TWC_FAILURE -1
 
-typedef int boolean;
+typedef int twc_boolean;
 
 // FIXME:
 //  Bundle with the character to something like tw_char_t.
-//  Currently using parallel arrays of char and tw_attr_t.
+//  Currently using parallel arrays of char and twc_attr_t.
 //  Move to a separate header with opaque structure and treat as a class.
 typedef struct
 {
     short mode;                 /* Underline, bright, etc. */
     char foreground;            /* Foreground color */
     char background;            /* Background color */
-} tw_attr_t;
+} twc_attr_t;
 
-typedef struct tw_mode_llist tw_mode_llist_t;
+typedef struct twc_mode_list twc_mode_list_t;
 
 // FIXME:
 //  Move to a separate header with opaque structure and treat as a class.
-struct tw_mode_llist
+struct twc_mode_list
 {
     struct termios mode;
-    tw_mode_llist_t *next;
+    twc_mode_list_t *next;
 };
 
 // FIXME:
@@ -116,8 +116,8 @@ typedef struct
 #define TWC_MODE_DIM         TWC_MODE_HALF_BRIGHT
 #define TWC_MODE_FLASH       TWC_MODE_BLINK
 
-typedef enum { TWT_VERBATIM, TWT_CAPITALIZE, TWT_UPPER_CASE, TWT_LOWER_CASE,
-	       TWT_SECURE
+typedef enum { TWC_VERBATIM, TWC_CAPITALIZE, TWC_UPPER_CASE, TWC_LOWER_CASE,
+	       TWC_SECURE
 	     } twc_str_t;
 
 #ifdef  __cplusplus

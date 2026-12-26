@@ -28,7 +28,7 @@
 
 #include "twintk-term.h"
 
-int twt_move_left(tw_term_t * terminal)
+int twt_move_left(twt_term_t * terminal)
 {
     int stat, line, col;
 
