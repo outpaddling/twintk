@@ -5,20 +5,12 @@
 extern "C" {
 #endif
 
-// #define TWC_MAX_VIEW_COLS 256
-
 #include "twintk-term.h"
-
-typedef struct
-{
-    tw_attr_t      normal;
-    tw_attr_t      highlight;
-}   tw_wattr_t;
 
 /* Window stuff */
 /* tw_win_t typedefed in twintk-term.h for winlist */
 struct tw_win
-{                               /* Virtual screen image information */
+{   /* Virtual screen image information */
     int     first_vis_line;     /* Position of view win on virtal win */
     int     first_vis_col;
 
@@ -35,14 +27,18 @@ struct tw_win
     tw_win_t   *lscroll_bar;
     tw_term_t *terminal;           /* Link to parent terminal */
     int traits;            /* Window traits */
-    tw_wattr_t  win_attr;          /* Parameters to use for menus, etc. */
+
+    /* Parameters to use for menus, etc., formerly bundled in win_attr_t */
+    tw_attr_t      normal;
+    tw_attr_t      highlight;
     tw_image_t image;
 };
 
 typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
-    TW_WSECURE } tw_wstr_t;
+	       TW_WSECURE
+	     } tw_wstr_t;
 
-/* tw_wget_item stuff */
+/* tw_wget_item() stuff */
 #define TW_WHLINE           "\001"
 #define TW_WOUTSIDE_WIN     -1
 #define TW_WHIT_HLINE       -2
@@ -54,7 +50,10 @@ typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
 #define TW_WINVALID_DIGIT   -1
 #define TW_WCLICK_MENU -2
 
-/* tw_wnew_win() chooses screen_line and screen_col if given for line or col */
+/*
+ *  Pass this to screen_line and/or screen_col args of tw_wnew_win() to
+ *  automatically center the new window.
+ */
 #define TW_WCENTER_WIN    32767
 
 /* screen_input() related definitions */
@@ -140,54 +139,54 @@ typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
 #define TW_SET_HIGHLIGHT(win)\
 	if ( !TW_WNO_COLOR(win) && TW_TCOLOR_TERM((win)->terminal) )\
 	{\
-	    tw_wset_foreground(win,(win)->win_attr.highlight.foreground);\
-	    tw_wset_background(win,(win)->win_attr.highlight.background);\
+	    tw_wset_foreground(win,(win)->highlight.foreground);\
+	    tw_wset_background(win,(win)->highlight.background);\
 	}\
 	else\
-	    TW_WSET_MODES(win,(win)->win_attr.highlight.mode)
+	    TW_WSET_MODES(win,(win)->highlight.mode)
 
 #define TW_WSET_NORMAL(win)\
 	if ( !TW_WNO_COLOR(win) && TW_TCOLOR_TERM((win)->terminal) )\
 	{\
-	    tw_wset_foreground((win),(win)->win_attr.normal.foreground);\
-	    tw_wset_background((win),(win)->win_attr.normal.background);\
+	    tw_wset_foreground((win),(win)->normal.foreground);\
+	    tw_wset_background((win),(win)->normal.background);\
 	}\
 	else\
-	    TW_WSET_MODES((win),(win)->win_attr.normal.mode)
+	    TW_WSET_MODES((win),(win)->normal.mode)
 
-#define TW_WNORMAL_MODE(win) ((win)->win_attr.normal.mode)
-#define TW_WHIGHLIGHT_MODE(win) ((win)->win_attr.highlight.mode)
-#define TW_WNORMAL_FG(win) ((win)->win_attr.normal.foreground)
-#define TW_WNORMAL_BG(win) ((win)->win_attr.normal.background)
-#define TW_WHIGHLIGHT_FG(win) ((win)->win_attr.highlight.foreground)
-#define TW_WHIGHLIGHT_BG(win) ((win)->win_attr.highlight.background)
+#define TW_WNORMAL_MODE(win) ((win)->normal.mode)
+#define TW_WHIGHLIGHT_MODE(win) ((win)->highlight.mode)
+#define TW_WNORMAL_FG(win) ((win)->normal.foreground)
+#define TW_WNORMAL_BG(win) ((win)->normal.background)
+#define TW_WHIGHLIGHT_FG(win) ((win)->highlight.foreground)
+#define TW_WHIGHLIGHT_BG(win) ((win)->highlight.background)
 
 #define TW_WFULL_WIDTH_VIEW(win) \
 	((win)->view_cols == TW_TCOLS((win)->terminal))
-	
+
 #define TW_WFULL_SCREEN_VIEW(win) \
 	( ((win)->view_cols == TW_TCOLS((win)->terminal)) && \
 	  ((win)->view_lines == TW_TLINES((win)->terminal)) )
-	  
+
 #define TW_WBOTTOM_OF_SCREEN(win) \
 	( (win)->screen_line + TW_WLINES(win) == TW_TLINES((win)->terminal) )
-	
+
 #define TW_WCURSOR_IN_VIEW(win) \
 	( ( TW_WCUR_LINE(win) <= (win)->first_vis_line + (win)->view_lines ) && \
 	  ( TW_WCUR_COL(win) <= (win)->first_vis_col + (win)->view_cols ) )
-	  
+
 #define TW_WSYNC_CURSOR(win) \
 	if ( (TW_WSCREEN_CUR_LINE((win)) != TW_TCUR_LINE((win)->terminal)) || \
 	     (TW_WSCREEN_CUR_COL((win)) != TW_TCUR_COL((win)->terminal)) ) \
 	    tw_tmove_to((win)->terminal,TW_WSCREEN_CUR_LINE((win)),\
 		    TW_WSCREEN_CUR_COL((win)))
-		    
+
 #define TW_WSYNC_COLORS(win)\
     if (TW_WCUR_FOREGROUND((win)) != TW_TCUR_FOREGROUND((win)->terminal))\
 	tw_tset_foreground(((win))->terminal,TW_WCUR_FOREGROUND((win)));\
     if (TW_WCUR_BACKGROUND((win)) != TW_TCUR_BACKGROUND((win)->terminal))\
 	tw_tset_background((win)->terminal,TW_WCUR_BACKGROUND((win)))
-    
+
 #define TW_WSET_BORDER(win,b)  ((win)->image.border = (b))
 #define TW_WBORDER(win)        ((win)->image.border)
 
@@ -195,7 +194,7 @@ typedef enum { TW_WVERBATIM, TW_WCAPS, TW_WUPPER_CASE, TW_WLOWER_CASE,
 
 /* Replace tw_tset_modes with individual macros */
 #define TW_WCURSOR_INVISIBLE(w)    TW_TCURSOR_INVISIBLE((w)->terminal)
-		
+
 #define TW_WCURSOR_NORMAL(w)\
 	if ( (w)->terminal->cursor_normal != NULL )\
 	    tw_traw_print((w)->terminal,(w)->terminal->cursor_normal);\

@@ -34,23 +34,23 @@ tw_win_t *tw_wnew_win(tw_term_t * terminal,    /* The terminal in which the wind
     switch (traits & (TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER))
     {
     case TW_IMAGE_SHADOW | TW_IMAGE_OUT_BORDER:
-	temp_win = tw_wsimple_win(terminal, lines + 3, cols + 3,
-	    border_line, border_col, shadow_traits);
-	win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
-	break;
+        temp_win = tw_wsimple_win(terminal, lines + 3, cols + 3,
+            border_line, border_col, shadow_traits);
+        win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
+        break;
     case TW_IMAGE_OUT_BORDER:
-	temp_win = tw_wsimple_win(terminal, lines + 2, cols + 2,
-	    border_line, border_col, shadow_traits);
-	win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
-	break;
+        temp_win = tw_wsimple_win(terminal, lines + 2, cols + 2,
+            border_line, border_col, shadow_traits);
+        win = tw_wsub_win(temp_win, lines, cols, 1, 1, traits);
+        break;
     case TW_IMAGE_SHADOW:
-	temp_win = tw_wsimple_win(terminal, lines + 1, cols + 1,
-	    screen_line, screen_col, shadow_traits);
-	win = tw_wsub_win(temp_win, lines, cols, 0, 0, traits);
-	break;
+        temp_win = tw_wsimple_win(terminal, lines + 1, cols + 1,
+            screen_line, screen_col, shadow_traits);
+        win = tw_wsub_win(temp_win, lines, cols, 0, 0, traits);
+        break;
     default:
-	win =
-	    tw_wsimple_win(terminal, lines, cols, screen_line, screen_col, traits);
+        win =
+            tw_wsimple_win(terminal, lines, cols, screen_line, screen_col, traits);
     }
 
     /*
@@ -77,8 +77,8 @@ tw_win_t *tw_wsimple_win(tw_term_t * terminal, int lines, int cols, int screen_l
     win = (tw_win_t *) malloc(sizeof(tw_win_t));
     if (win == NULL)
     {
-	fprintf(stderr, "tw_wnew_win(): out of memory.\n");
-	return (NULL);
+        fprintf(stderr, "tw_wnew_win(): out of memory.\n");
+        return (NULL);
     }
 
     /*
@@ -112,19 +112,19 @@ tw_win_t *tw_wsimple_win(tw_term_t * terminal, int lines, int cols, int screen_l
      */
     if (screen_line >= TW_TLINES(terminal))
     {
-	fprintf(stderr, "tw_wnew_win(): screen_line (%d) is off the screen.\n",
-	    screen_line);
-	return (NULL);
+        fprintf(stderr, "tw_wnew_win(): screen_line (%d) is off the screen.\n",
+            screen_line);
+        return (NULL);
     } else
-	win->screen_line = screen_line;
+        win->screen_line = screen_line;
 
     if (screen_col >= TW_TCOLS(terminal))
     {
-	fprintf(stderr, "tw_wnew_win(): screen_col (%d) is off the screen.\n",
-	    screen_col);
-	return (NULL);
+        fprintf(stderr, "tw_wnew_win(): screen_col (%d) is off the screen.\n",
+            screen_col);
+        return (NULL);
     } else
-	win->screen_col = screen_col;
+        win->screen_col = screen_col;
 
     /*
      * Set window position on buffer 
@@ -149,17 +149,17 @@ tw_check_position(int *line_ptr, int *col_ptr, int lines, int cols,
      * Check for CENTER option 
      */
     if (screen_line == TW_WCENTER_WIN)
-	screen_line = (parent_lines - lines) >> 1;
+        screen_line = (parent_lines - lines) >> 1;
     if (screen_col == TW_WCENTER_WIN)
-	screen_col = (parent_cols - cols) >> 1;
+        screen_col = (parent_cols - cols) >> 1;
 
     /*
      * Check for offset from right or bottom or parent win or term 
      */
     if (screen_line < 0)
-	screen_line = parent_lines + screen_line;
+        screen_line = parent_lines + screen_line;
     if (screen_col < 0)
-	screen_col = parent_cols + screen_col;
+        screen_col = parent_cols + screen_col;
 
     *line_ptr = screen_line;
     *col_ptr = screen_col;
@@ -168,19 +168,19 @@ tw_check_position(int *line_ptr, int *col_ptr, int lines, int cols,
 
 void tw_wdefault_attr(tw_win_t * win)
 {
-    win->win_attr.normal.foreground = TW_WHITE;
-    win->win_attr.normal.background = TW_BLACK;
-    win->win_attr.highlight.foreground = TW_BLUE;
-    win->win_attr.highlight.background = TW_BLACK;
+    win->normal.foreground = TW_WHITE;
+    win->normal.background = TW_BLACK;
+    win->highlight.foreground = TW_BLUE;
+    win->highlight.background = TW_BLACK;
 
     if (TW_THAS_BOLD_MODE(win->terminal))
-	win->win_attr.normal.mode = TW_MODE_BOLD;
+        win->normal.mode = TW_MODE_BOLD;
     else
-	win->win_attr.normal.mode = TW_MODE_NORMAL;
+        win->normal.mode = TW_MODE_NORMAL;
     if (TW_THAS_REVERSE_MODE(win->terminal))
-	win->win_attr.highlight.mode = TW_MODE_REVERSE;
+        win->highlight.mode = TW_MODE_REVERSE;
     else
-	win->win_attr.highlight.mode = TW_MODE_HIGHLIGHT;
+        win->highlight.mode = TW_MODE_HIGHLIGHT;
 }
 
 
