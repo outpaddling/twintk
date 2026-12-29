@@ -4,95 +4,22 @@ Goals:
 	functions.
 	Ex: tww_getc(), tww_new_win(), TWW_COLS(), TWC_MODE_UNDERLINE, etc.
 
-FIXME: Multistep changes below, clean these up
+Changes to more than just the prefix:
 
-Other:
-    event_type -> tw_event_category_t
-    tredraw -> tw_tredraw_region
-    tw_node_t -> tw_mode_t
-    tw_tw_attr_t -> tw_win_attr_t
-    tw_win_st -> tw_win
-    tw_node_st -> tw_mode
-tw_mode_t -> tw_mode_llist_t
-tw_mode -> tw_mode_llist
-TWC_HLINE -> TW_WHLINE
-TWC_OUTSIDE_WIN -> TW_WOUTSIDE_WIN
-TWC_HIT_HLINE -> TW_WHIT_HLINE
-TWC_MENU_TEXT_LEN -> TW_WMENU_TEXT_LEN
-TWC_INVALID_DIGIT -> TW_WINVALID_DIGIT
-TWC_CLICK_MENU -> TW_WCLICK_MENU
-TWC_CENTER_WIN -> TW_WCENTER_WIN
-TWC_INPUT_DONE -> TW_WINPUT_DONE
-TWC_INPUT_CANCEL -> TW_WINPUT_CANCEL
-TWC_VERBATIM -> TW_WVERBATIM
-TWC_CAPS -> TW_WCAPS
-TWC_UPPER_CASE -> TW_WUPPER_CASE
-TWC_LOWER_CASE -> TW_WLOWER_CASE
-TWC_SECURE -> TW_WSECURE
-TW_END_INPUT -> TW_WEND_INPUT
-TW_CENTER_STRING_COL -> TW_WCENTER_STRING_COL
-tw_win_attr_t -> tw_wattr_t
-tw_wdel_win -> tw_del_win
-simple_win -> tw_simple_win
-check_position -> tw_check_position
-default_win_attr -> tw_wdefault_attr
-init_win -> tw_init_win
-mouse_action -> tw_wmouse_action
-digit -> tw_digit
-display_strings -> tw_wdisplay_strings
-highlight_last_char -> tw_whighlight_last_char
-tw_home_win -> tw_home
-tw_list_win -> tw_wlist
-ptw_scroll_forward -> tw_wscroll_forward_physical
-ptw_scroll_reverse -> tw_wscroll_reverse_physical
-tw_set_win_attr -> tw_wset_attr
-tw_wclear_to_eol -> tw_wclear_eol
-list_files -> tw_plist_files
-goto_field -> tw_pgoto_field
-MOUSE_ON -> TW_TMOUSE_ON
-tww_redraw -> twt_redraw_all_wins
-twt_redraw_all_wins -> tww_redraw
-tww_redraw_all -> twt_redraw_all_wins
-tww_response_win -> twt_response_win
-tww_show_list -> twt_print_win_list
-tw_check_position -> tww_check_position
-tw_button_action_key -> tww_button_action_key
-tw_digit -> tww_digit
-tww_str_t -> tw_str_t
-TWW_VERBATIM -> TW_VERBATIM
-TWW_CAPS -> TW_CAPS
-TWW_UPPER_CASE -> TW_UPPER_CASE
-TWW_LOWER_CASE -> TW_LOWER_CASE
-TWW_SECURE -> TW_SECURE
-TW_CAPS -> TW_CAPITALIZE
-tw_str_t -> twc_str_t
-tw_border_t -> twc_border_t
-tw_sequ_t -> twt_sequ_t
-tw_event_t -> twt_event_t
-tw_keyseq_t -> twt_keyseq_t
-tw_winlist_t -> twt_winlist_t
-TWT_PSPEC_LEN -> TWP_SPEC_LEN
-TWT_PST_LEN -> TWP_ST_LEN
-boolean -> twc_boolean
-tw_attr_t -> twc_attr_t
-tw_mode_llist_t -> twc_mode_list_t
-tw_mode_llist -> twc_mode_list
-TWT_VERBATIM -> TWC_VERBATIM
-TWT_CAPITALIZE -> TWC_CAPITALIZE
-TWT_UPPER_CASE -> TWC_UPPER_CASE
-TWT_LOWER_CASE -> TWC_LOWER_CASE
-TWT_SECURE -> TWC_SECURE
-tw_image_t -> twi_image_t
-tw_stack_frame_t -> twt_stack_item_t
-tw_event_category_t -> twt_event_category_t
-tw_term_t -> twt_term_t
-tw_win_t -> tww_win_t
-tw_win -> tww_win
-twt_winlist_t -> tww_winlist_t
-winlist -> tww_winlist
-tw_st_add_seq -> twt_st_add_seq
-tw_del_term -> twt_del_term
-tw_st_get_seq -> twt_st_get_seq
-tw_update_pos -> twt_update_pos
-tw_panel_t -> twp_panel_t
-tw_panel_t -> twp_panel_t
+    event_type -> twt_event_category_t
+    node_t -> twc_mode_list_t
+    tredraw -> twt_redraw_region
+    TWC_CAPS -> TWC_CAPITALIZE
+    tw_show_list -> twt_print_win_list
+    tw_scroll_forward -> tww_scroll_forward
+    tw_scroll_reverse -> tww_scroll_reverse
+    ptw_scroll_forward -> tww_scroll_forward_physical
+    ptw_scroll_reverse -> tww_scroll_reverse_physical
+    tw_set_win_attr -> tww_set_attr
+    tw_clear_to_eol -> tww_clear_eol
+    goto_field -> twp_goto_field
+    MOUSE_ON -> TWT_MOUSE_ON
+    tw_redraw_all -> twt_redraw_all_wins
+    tw_response_win -> twt_response_win
+    stack_frame -> twt_stack_item_t
+
